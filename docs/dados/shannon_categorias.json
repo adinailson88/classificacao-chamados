@@ -161,17 +161,17 @@
       "maior_risco": "ambiguidade_moderada"
     },
     {
+      "categoria_historica": "Hidrossanitária > Hidráulica",
+      "modelos": 8,
+      "suporte_max": 1357,
+      "entropia_media_normalizada": 0.2841,
+      "maior_risco": "ambiguidade_moderada"
+    },
+    {
       "categoria_historica": "Elétrica > Iluminação",
       "modelos": 8,
       "suporte_max": 786,
       "entropia_media_normalizada": 0.2839,
-      "maior_risco": "ambiguidade_moderada"
-    },
-    {
-      "categoria_historica": "Hidrossanitária > Hidráulica",
-      "modelos": 8,
-      "suporte_max": 1354,
-      "entropia_media_normalizada": 0.283,
       "maior_risco": "ambiguidade_moderada"
     },
     {
@@ -1873,6 +1873,21 @@
       "risco": "ambiguidade_moderada"
     },
     {
+      "modelo": "lstm",
+      "categoria_historica": "Hidrossanitária > Hidráulica",
+      "suporte": 1352,
+      "categorias_previstas": 39,
+      "entropia_previsoes": 2.6803,
+      "entropia_normalizada": 0.5071,
+      "categorias_efetivas": 6.4098,
+      "top_1_previsto": "Hidrossanitária > Hidráulica",
+      "top_1_pct": 0.6087,
+      "top_2_previsto": "Manutenção Preventiva > Esgoto",
+      "top_2_pct": 0.0577,
+      "concordancia_historico": 0.6087,
+      "risco": "ambiguidade_moderada"
+    },
+    {
       "modelo": "linear_svc",
       "categoria_historica": "Estrutura Predial > Infiltração",
       "suporte": 232,
@@ -1885,21 +1900,6 @@
       "top_2_previsto": "Hidrossanitária > Hidráulica",
       "top_2_pct": 0.1207,
       "concordancia_historico": 0.6293,
-      "risco": "ambiguidade_moderada"
-    },
-    {
-      "modelo": "lstm",
-      "categoria_historica": "Hidrossanitária > Hidráulica",
-      "suporte": 1349,
-      "categorias_previstas": 39,
-      "entropia_previsoes": 2.667,
-      "entropia_normalizada": 0.5046,
-      "categorias_efetivas": 6.3512,
-      "top_1_previsto": "Hidrossanitária > Hidráulica",
-      "top_1_pct": 0.6101,
-      "top_2_previsto": "Manutenção Preventiva > Esgoto",
-      "top_2_pct": 0.0578,
-      "concordancia_historico": 0.6101,
       "risco": "ambiguidade_moderada"
     },
     {
@@ -2580,16 +2580,16 @@
     {
       "modelo": "regressao_logistica",
       "categoria_historica": "Hidrossanitária > Hidráulica",
-      "suporte": 1354,
+      "suporte": 1357,
       "categorias_previstas": 27,
-      "entropia_previsoes": 1.6681,
-      "entropia_normalizada": 0.3508,
-      "categorias_efetivas": 3.178,
+      "entropia_previsoes": 1.6756,
+      "entropia_normalizada": 0.3524,
+      "categorias_efetivas": 3.1946,
       "top_1_previsto": "Hidrossanitária > Hidráulica",
-      "top_1_pct": 0.7666,
+      "top_1_pct": 0.7657,
       "top_2_previsto": "Manutenção Preventiva > Reservatório",
-      "top_2_pct": 0.0539,
-      "concordancia_historico": 0.7666,
+      "top_2_pct": 0.0538,
+      "concordancia_historico": 0.7657,
       "risco": "estavel"
     },
     {
@@ -2713,6 +2713,21 @@
       "risco": "estavel"
     },
     {
+      "modelo": "sgd",
+      "categoria_historica": "Hidrossanitária > Hidráulica",
+      "suporte": 1356,
+      "categorias_previstas": 29,
+      "entropia_previsoes": 1.5778,
+      "entropia_normalizada": 0.3248,
+      "categorias_efetivas": 2.9852,
+      "top_1_previsto": "Hidrossanitária > Hidráulica",
+      "top_1_pct": 0.7869,
+      "top_2_previsto": "Manutenção Preventiva > Reservatório",
+      "top_2_pct": 0.0546,
+      "concordancia_historico": 0.7869,
+      "risco": "estavel"
+    },
+    {
       "modelo": "lstm",
       "categoria_historica": "Manutenção Preventiva > Vistoria em Instalações",
       "suporte": 284,
@@ -2725,21 +2740,6 @@
       "top_2_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
       "top_2_pct": 0.0211,
       "concordancia_historico": 0.8134,
-      "risco": "estavel"
-    },
-    {
-      "modelo": "sgd",
-      "categoria_historica": "Hidrossanitária > Hidráulica",
-      "suporte": 1353,
-      "categorias_previstas": 29,
-      "entropia_previsoes": 1.5706,
-      "entropia_normalizada": 0.3233,
-      "categorias_efetivas": 2.9702,
-      "top_1_previsto": "Hidrossanitária > Hidráulica",
-      "top_1_pct": 0.7879,
-      "top_2_previsto": "Manutenção Preventiva > Reservatório",
-      "top_2_pct": 0.0547,
-      "concordancia_historico": 0.7879,
       "risco": "estavel"
     },
     {
@@ -2940,16 +2940,16 @@
     {
       "modelo": "naive_bayes",
       "categoria_historica": "Hidrossanitária > Hidráulica",
-      "suporte": 1354,
+      "suporte": 1357,
       "categorias_previstas": 9,
-      "entropia_previsoes": 0.8877,
-      "entropia_normalizada": 0.28,
-      "categorias_efetivas": 1.8503,
+      "entropia_previsoes": 0.8894,
+      "entropia_normalizada": 0.2806,
+      "categorias_efetivas": 1.8525,
       "top_1_previsto": "Hidrossanitária > Hidráulica",
-      "top_1_pct": 0.853,
+      "top_1_pct": 0.8526,
       "top_2_previsto": "Manutenção Preventiva > Reservatório",
-      "top_2_pct": 0.0539,
-      "concordancia_historico": 0.853,
+      "top_2_pct": 0.0538,
+      "concordancia_historico": 0.8526,
       "risco": "estavel"
     },
     {
@@ -3210,16 +3210,16 @@
     {
       "modelo": "random_forest",
       "categoria_historica": "Hidrossanitária > Hidráulica",
-      "suporte": 1354,
+      "suporte": 1357,
       "categorias_previstas": 17,
-      "entropia_previsoes": 0.8949,
-      "entropia_normalizada": 0.2189,
-      "categorias_efetivas": 1.8595,
+      "entropia_previsoes": 0.904,
+      "entropia_normalizada": 0.2212,
+      "categorias_efetivas": 1.8712,
       "top_1_previsto": "Hidrossanitária > Hidráulica",
-      "top_1_pct": 0.8597,
+      "top_1_pct": 0.8585,
       "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_2_pct": 0.0908,
-      "concordancia_historico": 0.8597,
+      "top_2_pct": 0.0906,
+      "concordancia_historico": 0.8585,
       "risco": "estavel"
     },
     {
@@ -3298,18 +3298,33 @@
       "risco": "estavel"
     },
     {
+      "modelo": "linear_svc",
+      "categoria_historica": "Hidrossanitária > Hidráulica",
+      "suporte": 1357,
+      "categorias_previstas": 30,
+      "entropia_previsoes": 0.9772,
+      "entropia_normalizada": 0.1992,
+      "categorias_efetivas": 1.9687,
+      "top_1_previsto": "Hidrossanitária > Hidráulica",
+      "top_1_pct": 0.8858,
+      "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
+      "top_2_pct": 0.0295,
+      "concordancia_historico": 0.8858,
+      "risco": "estavel"
+    },
+    {
       "modelo": "extra_trees",
       "categoria_historica": "Hidrossanitária > Hidráulica",
-      "suporte": 1354,
-      "categorias_previstas": 17,
-      "entropia_previsoes": 0.8232,
-      "entropia_normalizada": 0.2014,
-      "categorias_efetivas": 1.7694,
+      "suporte": 1357,
+      "categorias_previstas": 18,
+      "entropia_previsoes": 0.8305,
+      "entropia_normalizada": 0.1992,
+      "categorias_efetivas": 1.7783,
       "top_1_previsto": "Hidrossanitária > Hidráulica",
-      "top_1_pct": 0.8693,
+      "top_1_pct": 0.8688,
       "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_2_pct": 0.0894,
-      "concordancia_historico": 0.8693,
+      "top_2_pct": 0.0892,
+      "concordancia_historico": 0.8688,
       "risco": "estavel"
     },
     {
@@ -3325,21 +3340,6 @@
       "top_2_previsto": "Estrutura Predial > Forro",
       "top_2_pct": 0.0561,
       "concordancia_historico": 0.9159,
-      "risco": "estavel"
-    },
-    {
-      "modelo": "linear_svc",
-      "categoria_historica": "Hidrossanitária > Hidráulica",
-      "suporte": 1354,
-      "categorias_previstas": 30,
-      "entropia_previsoes": 0.9673,
-      "entropia_normalizada": 0.1971,
-      "categorias_efetivas": 1.9552,
-      "top_1_previsto": "Hidrossanitária > Hidráulica",
-      "top_1_pct": 0.887,
-      "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_2_pct": 0.0295,
-      "concordancia_historico": 0.887,
       "risco": "estavel"
     },
     {
