@@ -94,6 +94,8 @@ def _get_json(url, tentativas=3):
             time.sleep(5 * (i + 1))
 
 
+MODELO_OM = "era5"
+
 def baixar_open_meteo(nome, lat, lon, inicio=INICIO, fim=FIM):
     params = {
         "latitude": lat,
@@ -108,7 +110,7 @@ def baixar_open_meteo(nome, lat, lon, inicio=INICIO, fim=FIM):
             "et0_fao_evapotranspiration",
             "wind_gusts_10m_max",
         ]),
-        "models": "era5_land",
+        "models": MODELO_OM,
         "timezone": "America/Bahia",
     }
     url = "https://archive-api.open-meteo.com/v1/archive?" + urllib.parse.urlencode(params)
@@ -124,7 +126,7 @@ def baixar_open_meteo(nome, lat, lon, inicio=INICIO, fim=FIM):
     })
     df["data"] = pd.to_datetime(df["data"])
     df["campus"] = nome
-    df["fonte"] = "ERA5-Land (Open-Meteo)"
+    df["fonte"] = f"{MODELO_OM.upper()} (Open-Meteo)"
     return df
 
 
