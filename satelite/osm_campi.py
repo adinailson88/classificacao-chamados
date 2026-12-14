@@ -7,16 +7,22 @@ def overpass(q):
         for _ in range(3):
             try:
                 r = urllib.request.urlopen(u, data=urllib.parse.urlencode({"data": q}).encode(), timeout=180)
-                return json.load(r)
+                j = json.load(r)
+                if "elements" in j: return j
+                print("resposta sem elements:", str(j)[:300]); time.sleep(10)
             except Exception as e:
                 print("falha", u, e); time.sleep(10)
     raise SystemExit("Overpass indisponível")
 BB = "(-18.6,-41.6,-13.0,-38.6)"
 q1 = f"""[out:json][timeout:120];
-(nwr["name"~"Sul da Bahia|UFSB|Sosígenes Costa|Paulo Freire|Jorge Amado|Maria Felipa",i]{BB};);
+(nwr["amenity"~"university|college"]{BB};nwr["office"="educational_institution"]{BB};);
 out tags center bb;"""
 cand = overpass(q1)["elements"]
-cand = [e for e in cand if any(k in e.get("tags", {}) for k in ("amenity", "building", "landuse", "office"))]
+import re
+pad = re.compile("Sul da Bahia|UFSB|Sos[ií]genes|Paulo Freire|Jorge Amado|Maria Felipa|Reitoria", re.I)
+print("universidades no recorte:", len(cand))
+for e in cand: print("  ", e["type"], e["id"], e.get("tags", {}).get("name"))
+cand = [e for e in cand if pad.search(" ".join(str(v) for v in e.get("tags", {}).values()))]
 json.dump(cand, open(f"{OUT}/candidatos_osm.json", "w"), ensure_ascii=False, indent=1)
 for e in cand:
     t = e["tags"]; c = e.get("center", {"lat": e.get("lat"), "lon": e.get("lon")})
