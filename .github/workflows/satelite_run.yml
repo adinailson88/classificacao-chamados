@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install numpy pandas shapely pyproj rasterio pystac-client planetary-computer matplotlib overturemaps
-      - run: python satelite/osm_campi.py
+      - run: if [ ! -f satelite/saida/campi_candidatos.geojson ]; then python satelite/osm_campi.py; fi
       - run: if [ -f satelite/sat_campi.py ]; then python satelite/sat_campi.py; fi
       - name: Gravar saídas no ramo
         if: always()

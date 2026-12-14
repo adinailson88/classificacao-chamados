@@ -34,7 +34,11 @@ pred = []
 for k, poly in CAMPI.items():
     g = shp_transform(to_geo, poly.buffer(150)); bb = ",".join(f"{v:.6f}" for v in g.bounds)
     arq = f"/tmp/pred_{k.replace(' ', '_')}.geojson"
-    subprocess.run(["overturemaps", "download", f"--bbox={bb}", "-f", "geojson", "--type=building", "-o", arq], check=True)
+    import time
+    for tent in range(6):
+        if subprocess.run(["overturemaps", "download", f"--bbox={bb}", "-f", "geojson", "--type=building", "-o", arq]).returncode == 0: break
+        print("overture indisponível, nova tentativa"); time.sleep(60 * (tent + 1))
+    else: raise SystemExit("Overture indisponível")
     for f in json.load(open(arq))["features"]:
         s = shp_transform(to_utm, shape(f["geometry"]))
         if s.is_empty or s.area < 15 or s.centroid.distance(poly) > 0: continue
