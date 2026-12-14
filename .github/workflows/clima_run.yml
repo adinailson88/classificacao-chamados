@@ -1,0 +1,24 @@
+name: baixar-clima-campi
+on:
+  push:
+    branches: [clima-run]
+    paths: ["clima/*.py", ".github/workflows/clima_run.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clima:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install pandas numpy
+      - run: python clima/baixar_clima.py
+      - name: Gravar CSV no ramo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clima/clima_diario_campi.csv
+          git commit -m "Clima diário dos campi (ERA5-Land)" || echo "nada novo"
+          git push
