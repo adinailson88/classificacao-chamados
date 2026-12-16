@@ -114,8 +114,8 @@
     {
       "categoria_historica": "Hidrossanitária > Bomba",
       "modelos": 8,
-      "suporte_max": 41,
-      "entropia_media_normalizada": 0.4397,
+      "suporte_max": 42,
+      "entropia_media_normalizada": 0.4463,
       "maior_risco": "ambiguidade_moderada"
     },
     {
@@ -212,8 +212,8 @@
     {
       "categoria_historica": "Climatização > Ar condicionado split",
       "modelos": 8,
-      "suporte_max": 1740,
-      "entropia_media_normalizada": 0.1952,
+      "suporte_max": 1741,
+      "entropia_media_normalizada": 0.1957,
       "maior_risco": "estavel"
     },
     {
@@ -1198,6 +1198,21 @@
       "risco": "alta_ambiguidade"
     },
     {
+      "modelo": "random_forest",
+      "categoria_historica": "Hidrossanitária > Bomba",
+      "suporte": 41,
+      "categorias_previstas": 5,
+      "entropia_previsoes": 1.5161,
+      "entropia_normalizada": 0.6529,
+      "categorias_efetivas": 2.8601,
+      "top_1_previsto": "Hidrossanitária > Bomba",
+      "top_1_pct": 0.6585,
+      "top_2_previsto": "Hidrossanitária > Hidráulica",
+      "top_2_pct": 0.1463,
+      "concordancia_historico": 0.6585,
+      "risco": "ambiguidade_moderada"
+    },
+    {
       "modelo": "naive_bayes",
       "categoria_historica": "Estrutura Predial > Infiltração",
       "suporte": 232,
@@ -1241,21 +1256,6 @@
       "top_2_pct": 0.2963,
       "concordancia_historico": 0.3519,
       "risco": "alta_ambiguidade"
-    },
-    {
-      "modelo": "random_forest",
-      "categoria_historica": "Hidrossanitária > Bomba",
-      "suporte": 40,
-      "categorias_previstas": 5,
-      "entropia_previsoes": 1.4819,
-      "entropia_normalizada": 0.6382,
-      "categorias_efetivas": 2.7932,
-      "top_1_previsto": "Hidrossanitária > Bomba",
-      "top_1_pct": 0.675,
-      "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_2_pct": 0.125,
-      "concordancia_historico": 0.675,
-      "risco": "ambiguidade_moderada"
     },
     {
       "modelo": "linear_svc",
@@ -1423,21 +1423,6 @@
       "risco": "alta_ambiguidade"
     },
     {
-      "modelo": "lstm",
-      "categoria_historica": "Hidrossanitária > Bomba",
-      "suporte": 40,
-      "categorias_previstas": 13,
-      "entropia_previsoes": 2.2506,
-      "entropia_normalizada": 0.6082,
-      "categorias_efetivas": 4.759,
-      "top_1_previsto": "Hidrossanitária > Bomba",
-      "top_1_pct": 0.625,
-      "top_2_previsto": "Manutenção Preventiva > Esgoto",
-      "top_2_pct": 0.075,
-      "concordancia_historico": 0.625,
-      "risco": "ambiguidade_moderada"
-    },
-    {
       "modelo": "regressao_logistica",
       "categoria_historica": "Manutenção Preventiva > Telhados, calhas, rufos, etc.",
       "suporte": 44,
@@ -1481,6 +1466,21 @@
       "top_2_pct": 0.1622,
       "concordancia_historico": 0.5405,
       "risco": "alta_ambiguidade"
+    },
+    {
+      "modelo": "lstm",
+      "categoria_historica": "Hidrossanitária > Bomba",
+      "suporte": 41,
+      "categorias_previstas": 13,
+      "entropia_previsoes": 2.212,
+      "entropia_normalizada": 0.5978,
+      "categorias_efetivas": 4.6333,
+      "top_1_previsto": "Hidrossanitária > Bomba",
+      "top_1_pct": 0.6341,
+      "top_2_previsto": "Manutenção Preventiva > Esgoto",
+      "top_2_pct": 0.0732,
+      "concordancia_historico": 0.6341,
+      "risco": "ambiguidade_moderada"
     },
     {
       "modelo": "sgd",
@@ -1555,6 +1555,21 @@
       "top_2_previsto": "Hidrossanitária > Hidráulica",
       "top_2_pct": 0.0687,
       "concordancia_historico": 0.5708,
+      "risco": "ambiguidade_moderada"
+    },
+    {
+      "modelo": "naive_bayes",
+      "categoria_historica": "Hidrossanitária > Bomba",
+      "suporte": 41,
+      "categorias_previstas": 7,
+      "entropia_previsoes": 1.645,
+      "entropia_normalizada": 0.586,
+      "categorias_efetivas": 3.1274,
+      "top_1_previsto": "Hidrossanitária > Hidráulica",
+      "top_1_pct": 0.6829,
+      "top_2_previsto": "Climatização > Ar condicionado split",
+      "top_2_pct": 0.122,
+      "concordancia_historico": 0.0,
       "risco": "ambiguidade_moderada"
     },
     {
@@ -1648,18 +1663,18 @@
       "risco": "alta_ambiguidade"
     },
     {
-      "modelo": "naive_bayes",
+      "modelo": "extra_trees",
       "categoria_historica": "Hidrossanitária > Bomba",
-      "suporte": 40,
-      "categorias_previstas": 7,
-      "entropia_previsoes": 1.5665,
-      "entropia_normalizada": 0.558,
-      "categorias_efetivas": 2.9619,
-      "top_1_previsto": "Hidrossanitária > Hidráulica",
-      "top_1_pct": 0.7,
-      "top_2_previsto": "Climatização > Ar condicionado split",
-      "top_2_pct": 0.125,
-      "concordancia_historico": 0.0,
+      "suporte": 41,
+      "categorias_previstas": 5,
+      "entropia_previsoes": 1.2913,
+      "entropia_normalizada": 0.5561,
+      "categorias_efetivas": 2.4475,
+      "top_1_previsto": "Hidrossanitária > Bomba",
+      "top_1_pct": 0.7317,
+      "top_2_previsto": "Hidrossanitária > Hidráulica",
+      "top_2_pct": 0.1463,
+      "concordancia_historico": 0.7317,
       "risco": "ambiguidade_moderada"
     },
     {
@@ -1705,21 +1720,6 @@
       "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
       "top_2_pct": 0.15,
       "concordancia_historico": 0.7,
-      "risco": "ambiguidade_moderada"
-    },
-    {
-      "modelo": "extra_trees",
-      "categoria_historica": "Hidrossanitária > Bomba",
-      "suporte": 40,
-      "categorias_previstas": 5,
-      "entropia_previsoes": 1.2515,
-      "entropia_normalizada": 0.539,
-      "categorias_efetivas": 2.3809,
-      "top_1_previsto": "Hidrossanitária > Bomba",
-      "top_1_pct": 0.75,
-      "top_2_previsto": "Hidrossanitária > Hidráulica",
-      "top_2_pct": 0.125,
-      "concordancia_historico": 0.75,
       "risco": "ambiguidade_moderada"
     },
     {
@@ -2293,21 +2293,6 @@
       "risco": "ambiguidade_moderada"
     },
     {
-      "modelo": "sgd",
-      "categoria_historica": "Hidrossanitária > Bomba",
-      "suporte": 41,
-      "categorias_previstas": 6,
-      "entropia_previsoes": 1.1327,
-      "entropia_normalizada": 0.4382,
-      "categorias_efetivas": 2.1927,
-      "top_1_previsto": "Hidrossanitária > Bomba",
-      "top_1_pct": 0.8049,
-      "top_2_previsto": "Manutenção Preventiva > Esgoto",
-      "top_2_pct": 0.0732,
-      "concordancia_historico": 0.8049,
-      "risco": "estavel"
-    },
-    {
       "modelo": "linear_svc",
       "categoria_historica": "Elétrica > Instalações elétricas",
       "suporte": 986,
@@ -2321,6 +2306,21 @@
       "top_2_pct": 0.0548,
       "concordancia_historico": 0.6795,
       "risco": "ambiguidade_moderada"
+    },
+    {
+      "modelo": "sgd",
+      "categoria_historica": "Hidrossanitária > Bomba",
+      "suporte": 42,
+      "categorias_previstas": 6,
+      "entropia_previsoes": 1.1131,
+      "entropia_normalizada": 0.4306,
+      "categorias_efetivas": 2.163,
+      "top_1_previsto": "Hidrossanitária > Bomba",
+      "top_1_pct": 0.8095,
+      "top_2_previsto": "Manutenção Preventiva > Esgoto",
+      "top_2_pct": 0.0714,
+      "concordancia_historico": 0.8095,
+      "risco": "estavel"
     },
     {
       "modelo": "random_forest",
@@ -2383,6 +2383,21 @@
       "risco": "ambiguidade_moderada"
     },
     {
+      "modelo": "linear_svc",
+      "categoria_historica": "Hidrossanitária > Bomba",
+      "suporte": 41,
+      "categorias_previstas": 6,
+      "entropia_previsoes": 1.0227,
+      "entropia_normalizada": 0.3956,
+      "categorias_efetivas": 2.0317,
+      "top_1_previsto": "Hidrossanitária > Bomba",
+      "top_1_pct": 0.8293,
+      "top_2_previsto": "Manutenção Preventiva > Esgoto",
+      "top_2_pct": 0.0732,
+      "concordancia_historico": 0.8293,
+      "risco": "estavel"
+    },
+    {
       "modelo": "regressao_logistica",
       "categoria_historica": "Estrutura Predial > Forro",
       "suporte": 155,
@@ -2440,21 +2455,6 @@
       "top_2_previsto": "Projetos e Reformas > Reforma",
       "top_2_pct": 0.0747,
       "concordancia_historico": 0.7083,
-      "risco": "estavel"
-    },
-    {
-      "modelo": "linear_svc",
-      "categoria_historica": "Hidrossanitária > Bomba",
-      "suporte": 40,
-      "categorias_previstas": 5,
-      "entropia_previsoes": 0.8787,
-      "entropia_normalizada": 0.3784,
-      "categorias_efetivas": 1.8387,
-      "top_1_previsto": "Hidrossanitária > Bomba",
-      "top_1_pct": 0.85,
-      "top_2_previsto": "Manutenção Preventiva > Esgoto",
-      "top_2_pct": 0.075,
-      "concordancia_historico": 0.85,
       "risco": "estavel"
     },
     {
@@ -2533,21 +2533,6 @@
       "risco": "estavel"
     },
     {
-      "modelo": "regressao_logistica",
-      "categoria_historica": "Hidrossanitária > Bomba",
-      "suporte": 40,
-      "categorias_previstas": 4,
-      "entropia_previsoes": 0.7149,
-      "entropia_normalizada": 0.3575,
-      "categorias_efetivas": 1.6414,
-      "top_1_previsto": "Hidrossanitária > Bomba",
-      "top_1_pct": 0.875,
-      "top_2_previsto": "Manutenção Preventiva > Esgoto",
-      "top_2_pct": 0.075,
-      "concordancia_historico": 0.875,
-      "risco": "estavel"
-    },
-    {
       "modelo": "lstm",
       "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
       "suporte": 66,
@@ -2590,6 +2575,21 @@
       "top_2_previsto": "Manutenção Preventiva > Reservatório",
       "top_2_pct": 0.0537,
       "concordancia_historico": 0.766,
+      "risco": "estavel"
+    },
+    {
+      "modelo": "regressao_logistica",
+      "categoria_historica": "Hidrossanitária > Bomba",
+      "suporte": 41,
+      "categorias_previstas": 4,
+      "entropia_previsoes": 0.7021,
+      "entropia_normalizada": 0.3511,
+      "categorias_efetivas": 1.6269,
+      "top_1_previsto": "Hidrossanitária > Bomba",
+      "top_1_pct": 0.878,
+      "top_2_previsto": "Manutenção Preventiva > Esgoto",
+      "top_2_pct": 0.0732,
+      "concordancia_historico": 0.878,
       "risco": "estavel"
     },
     {
@@ -2938,6 +2938,21 @@
       "risco": "estavel"
     },
     {
+      "modelo": "lstm",
+      "categoria_historica": "Climatização > Ar condicionado split",
+      "suporte": 1740,
+      "categorias_previstas": 35,
+      "entropia_previsoes": 1.442,
+      "entropia_normalizada": 0.2811,
+      "categorias_efetivas": 2.7169,
+      "top_1_previsto": "Climatização > Ar condicionado split",
+      "top_1_pct": 0.7793,
+      "top_2_previsto": "Manutenção Preventiva > Ar condicionado split",
+      "top_2_pct": 0.1098,
+      "concordancia_historico": 0.7793,
+      "risco": "estavel"
+    },
+    {
       "modelo": "naive_bayes",
       "categoria_historica": "Hidrossanitária > Hidráulica",
       "suporte": 1359,
@@ -2950,21 +2965,6 @@
       "top_2_previsto": "Manutenção Preventiva > Reservatório",
       "top_2_pct": 0.0537,
       "concordancia_historico": 0.8528,
-      "risco": "estavel"
-    },
-    {
-      "modelo": "lstm",
-      "categoria_historica": "Climatização > Ar condicionado split",
-      "suporte": 1738,
-      "categorias_previstas": 35,
-      "entropia_previsoes": 1.4346,
-      "entropia_normalizada": 0.2797,
-      "categorias_efetivas": 2.703,
-      "top_1_previsto": "Climatização > Ar condicionado split",
-      "top_1_pct": 0.7802,
-      "top_2_previsto": "Manutenção Preventiva > Ar condicionado split",
-      "top_2_pct": 0.1099,
-      "concordancia_historico": 0.7802,
       "risco": "estavel"
     },
     {
@@ -3195,16 +3195,16 @@
     {
       "modelo": "naive_bayes",
       "categoria_historica": "Climatização > Ar condicionado split",
-      "suporte": 1739,
+      "suporte": 1741,
       "categorias_previstas": 7,
-      "entropia_previsoes": 0.628,
-      "entropia_normalizada": 0.2237,
-      "categorias_efetivas": 1.5454,
+      "entropia_previsoes": 0.6275,
+      "entropia_normalizada": 0.2235,
+      "categorias_efetivas": 1.5449,
       "top_1_previsto": "Climatização > Ar condicionado split",
-      "top_1_pct": 0.8764,
+      "top_1_pct": 0.8765,
       "top_2_previsto": "Manutenção Preventiva > Ar condicionado split",
-      "top_2_pct": 0.1087,
-      "concordancia_historico": 0.8764,
+      "top_2_pct": 0.1086,
+      "concordancia_historico": 0.8765,
       "risco": "estavel"
     },
     {
@@ -3313,6 +3313,21 @@
       "risco": "estavel"
     },
     {
+      "modelo": "regressao_logistica",
+      "categoria_historica": "Climatização > Ar condicionado split",
+      "suporte": 1669,
+      "categorias_previstas": 23,
+      "entropia_previsoes": 0.9019,
+      "entropia_normalizada": 0.1994,
+      "categorias_efetivas": 1.8685,
+      "top_1_previsto": "Climatização > Ar condicionado split",
+      "top_1_pct": 0.8736,
+      "top_2_previsto": "Manutenção Preventiva > Ar condicionado split",
+      "top_2_pct": 0.0677,
+      "concordancia_historico": 0.8736,
+      "risco": "estavel"
+    },
+    {
       "modelo": "linear_svc",
       "categoria_historica": "Hidrossanitária > Hidráulica",
       "suporte": 1359,
@@ -3325,21 +3340,6 @@
       "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
       "top_2_pct": 0.0294,
       "concordancia_historico": 0.8859,
-      "risco": "estavel"
-    },
-    {
-      "modelo": "regressao_logistica",
-      "categoria_historica": "Climatização > Ar condicionado split",
-      "suporte": 1667,
-      "categorias_previstas": 23,
-      "entropia_previsoes": 0.8947,
-      "entropia_normalizada": 0.1978,
-      "categorias_efetivas": 1.8592,
-      "top_1_previsto": "Climatização > Ar condicionado split",
-      "top_1_pct": 0.8746,
-      "top_2_previsto": "Manutenção Preventiva > Ar condicionado split",
-      "top_2_pct": 0.0678,
-      "concordancia_historico": 0.8746,
       "risco": "estavel"
     },
     {
@@ -3405,16 +3405,16 @@
     {
       "modelo": "random_forest",
       "categoria_historica": "Climatização > Ar condicionado split",
-      "suporte": 1739,
+      "suporte": 1741,
       "categorias_previstas": 12,
-      "entropia_previsoes": 0.6749,
-      "entropia_normalizada": 0.1883,
-      "categorias_efetivas": 1.5965,
+      "entropia_previsoes": 0.6744,
+      "entropia_normalizada": 0.1881,
+      "categorias_efetivas": 1.5959,
       "top_1_previsto": "Climatização > Ar condicionado split",
-      "top_1_pct": 0.8913,
+      "top_1_pct": 0.8914,
       "top_2_previsto": "Manutenção Preventiva > Ar condicionado split",
-      "top_2_pct": 0.0765,
-      "concordancia_historico": 0.8913,
+      "top_2_pct": 0.0764,
+      "concordancia_historico": 0.8914,
       "risco": "estavel"
     },
     {
@@ -3478,6 +3478,21 @@
       "risco": "estavel"
     },
     {
+      "modelo": "sgd",
+      "categoria_historica": "Climatização > Ar condicionado split",
+      "suporte": 1669,
+      "categorias_previstas": 23,
+      "entropia_previsoes": 0.8139,
+      "entropia_normalizada": 0.1799,
+      "categorias_efetivas": 1.7579,
+      "top_1_previsto": "Climatização > Ar condicionado split",
+      "top_1_pct": 0.8844,
+      "top_2_previsto": "Manutenção Preventiva > Ar condicionado split",
+      "top_2_pct": 0.0689,
+      "concordancia_historico": 0.8844,
+      "risco": "estavel"
+    },
+    {
       "modelo": "etapa1_oficial",
       "categoria_historica": "Outros > Outros",
       "suporte": 37,
@@ -3490,21 +3505,6 @@
       "top_2_previsto": "SISTEMAS > OUTRAS SOLICITAÇÕES",
       "top_2_pct": 0.027,
       "concordancia_historico": 0.973,
-      "risco": "estavel"
-    },
-    {
-      "modelo": "sgd",
-      "categoria_historica": "Climatização > Ar condicionado split",
-      "suporte": 1667,
-      "categorias_previstas": 23,
-      "entropia_previsoes": 0.8064,
-      "entropia_normalizada": 0.1783,
-      "categorias_efetivas": 1.7489,
-      "top_1_previsto": "Climatização > Ar condicionado split",
-      "top_1_pct": 0.8854,
-      "top_2_previsto": "Manutenção Preventiva > Ar condicionado split",
-      "top_2_pct": 0.069,
-      "concordancia_historico": 0.8854,
       "risco": "estavel"
     },
     {
@@ -3585,16 +3585,16 @@
     {
       "modelo": "linear_svc",
       "categoria_historica": "Climatização > Ar condicionado split",
-      "suporte": 1739,
+      "suporte": 1741,
       "categorias_previstas": 21,
-      "entropia_previsoes": 0.7416,
-      "entropia_normalizada": 0.1688,
-      "categorias_efetivas": 1.672,
+      "entropia_previsoes": 0.7409,
+      "entropia_normalizada": 0.1687,
+      "categorias_efetivas": 1.6712,
       "top_1_previsto": "Climatização > Ar condicionado split",
-      "top_1_pct": 0.8867,
+      "top_1_pct": 0.8868,
       "top_2_previsto": "Manutenção Preventiva > Ar condicionado split",
-      "top_2_pct": 0.0788,
-      "concordancia_historico": 0.8867,
+      "top_2_pct": 0.0787,
+      "concordancia_historico": 0.8868,
       "risco": "estavel"
     },
     {
@@ -3645,16 +3645,16 @@
     {
       "modelo": "extra_trees",
       "categoria_historica": "Climatização > Ar condicionado split",
-      "suporte": 1667,
+      "suporte": 1669,
       "categorias_previstas": 10,
-      "entropia_previsoes": 0.5204,
-      "entropia_normalizada": 0.1566,
-      "categorias_efetivas": 1.4343,
+      "entropia_previsoes": 0.5199,
+      "entropia_normalizada": 0.1565,
+      "categorias_efetivas": 1.4338,
       "top_1_previsto": "Climatização > Ar condicionado split",
-      "top_1_pct": 0.928,
+      "top_1_pct": 0.9281,
       "top_2_previsto": "Manutenção Preventiva > Ar condicionado split",
-      "top_2_pct": 0.0396,
-      "concordancia_historico": 0.928,
+      "top_2_pct": 0.0395,
+      "concordancia_historico": 0.9281,
       "risco": "estavel"
     },
     {
