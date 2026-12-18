@@ -1,5 +1,5 @@
 {
-  "gerado_em": "17/12/2026 19:19",
+  "gerado_em": "18/12/2026 02:41",
   "schema_version": "1.0",
   "run_id": "EXP_CLASSIFICACAO_CHAMADOS_2026_06_001",
   "script_origem": "src/analise_estatistica.py",
@@ -7,7 +7,7 @@
   "fonte_dados": "CLASSIF__{modelo}",
   "escopo_validacao": "concordância contra categoria histórica; não equivale a validação humana",
   "estado_bertimbau": "ok",
-  "n_linhas_comuns": 14924,
+  "n_linhas_comuns": 14926,
   "modelos": [
     "naive_bayes",
     "regressao_logistica",
@@ -34,25 +34,25 @@
     },
     {
       "modelo": "regressao_logistica",
-      "pointbiserial_r": 0.439,
+      "pointbiserial_r": 0.4389,
       "p_pb": 0.0,
-      "spearman_r": 0.4536,
+      "spearman_r": 0.4535,
       "p_sp": 0.0,
       "interpretacao": "positiva = mais confianca -> mais acerto"
     },
     {
       "modelo": "linear_svc",
-      "pointbiserial_r": 0.4327,
+      "pointbiserial_r": 0.4328,
       "p_pb": 0.0,
-      "spearman_r": 0.4811,
+      "spearman_r": 0.4812,
       "p_sp": 0.0,
       "interpretacao": "positiva = mais confianca -> mais acerto"
     },
     {
       "modelo": "sgd",
-      "pointbiserial_r": 0.4337,
+      "pointbiserial_r": 0.4336,
       "p_pb": 0.0,
-      "spearman_r": 0.4596,
+      "spearman_r": 0.4594,
       "p_sp": 0.0,
       "interpretacao": "positiva = mais confianca -> mais acerto"
     },
@@ -60,13 +60,13 @@
       "modelo": "extra_trees",
       "pointbiserial_r": 0.5413,
       "p_pb": 0.0,
-      "spearman_r": 0.5269,
+      "spearman_r": 0.527,
       "p_sp": 0.0,
       "interpretacao": "positiva = mais confianca -> mais acerto"
     },
     {
       "modelo": "random_forest",
-      "pointbiserial_r": 0.5428,
+      "pointbiserial_r": 0.5429,
       "p_pb": 0.0,
       "spearman_r": 0.5358,
       "p_sp": 0.0,
@@ -74,9 +74,9 @@
     },
     {
       "modelo": "lstm",
-      "pointbiserial_r": 0.6333,
+      "pointbiserial_r": 0.6334,
       "p_pb": 0.0,
-      "spearman_r": 0.6133,
+      "spearman_r": 0.6134,
       "p_sp": 0.0,
       "interpretacao": "positiva = mais confianca -> mais acerto"
     }
@@ -84,116 +84,116 @@
   "normalidade_concordancia_turno": [
     {
       "modelo": "naive_bayes",
-      "n_turnos": 3972,
+      "n_turnos": 3973,
       "shapiro_W": 0.9581,
-      "p": 2.18e-32,
+      "p": 2.22e-32,
       "normal_5pct": false
     },
     {
       "modelo": "regressao_logistica",
-      "n_turnos": 2066,
+      "n_turnos": 2067,
       "shapiro_W": 0.9124,
-      "p": 5.91e-33,
+      "p": 5.72e-33,
       "normal_5pct": false
     },
     {
       "modelo": "linear_svc",
-      "n_turnos": 3016,
-      "shapiro_W": 0.8989,
-      "p": 9.2e-41,
+      "n_turnos": 3017,
+      "shapiro_W": 0.899,
+      "p": 9.58e-41,
       "normal_5pct": false
     },
     {
       "modelo": "sgd",
-      "n_turnos": 3031,
-      "shapiro_W": 0.9171,
-      "p": 6.48e-38,
+      "n_turnos": 3032,
+      "shapiro_W": 0.917,
+      "p": 6.32e-38,
       "normal_5pct": false
     },
     {
       "modelo": "extra_trees",
-      "n_turnos": 3972,
-      "shapiro_W": 0.9078,
-      "p": 6.95e-44,
+      "n_turnos": 3973,
+      "shapiro_W": 0.9079,
+      "p": 7.16e-44,
       "normal_5pct": false
     },
     {
       "modelo": "random_forest",
-      "n_turnos": 3011,
-      "shapiro_W": 0.9051,
-      "p": 8.72e-40,
+      "n_turnos": 3012,
+      "shapiro_W": 0.9052,
+      "p": 9.06e-40,
       "normal_5pct": false
     },
     {
       "modelo": "lstm",
-      "n_turnos": 1085,
-      "shapiro_W": 0.9436,
-      "p": 6.49e-20,
+      "n_turnos": 1086,
+      "shapiro_W": 0.9429,
+      "p": 4.95e-20,
       "normal_5pct": false
     }
   ],
   "residuos_tendencia": [
     {
       "modelo": "naive_bayes",
-      "n_turnos": 3972,
+      "n_turnos": 3973,
       "slope": -1e-06,
       "r2": 0.0001,
-      "p_tendencia": 0.645,
-      "durbin_watson": 1.455,
+      "p_tendencia": 0.627,
+      "durbin_watson": 1.456,
       "tendencia": "estavel"
     },
     {
       "modelo": "regressao_logistica",
-      "n_turnos": 2066,
+      "n_turnos": 2067,
       "slope": 3e-05,
-      "r2": 0.0091,
-      "p_tendencia": 1.41e-05,
-      "durbin_watson": 1.428,
+      "r2": 0.0093,
+      "p_tendencia": 1.15e-05,
+      "durbin_watson": 1.427,
       "tendencia": "sobe"
     },
     {
       "modelo": "linear_svc",
-      "n_turnos": 3016,
+      "n_turnos": 3017,
       "slope": 1.2e-05,
-      "r2": 0.004,
-      "p_tendencia": 0.000495,
-      "durbin_watson": 1.433,
+      "r2": 0.0039,
+      "p_tendencia": 0.000622,
+      "durbin_watson": 1.434,
       "tendencia": "sobe"
     },
     {
       "modelo": "sgd",
-      "n_turnos": 3031,
-      "slope": 1.4e-05,
-      "r2": 0.0051,
-      "p_tendencia": 8.29e-05,
+      "n_turnos": 3032,
+      "slope": 1.5e-05,
+      "r2": 0.0052,
+      "p_tendencia": 7.06e-05,
       "durbin_watson": 1.433,
       "tendencia": "sobe"
     },
     {
       "modelo": "extra_trees",
-      "n_turnos": 3972,
+      "n_turnos": 3973,
       "slope": 2e-06,
       "r2": 0.0002,
-      "p_tendencia": 0.389,
-      "durbin_watson": 1.302,
+      "p_tendencia": 0.414,
+      "durbin_watson": 1.303,
       "tendencia": "estavel"
     },
     {
       "modelo": "random_forest",
-      "n_turnos": 3011,
-      "slope": 2e-06,
-      "r2": 0.0001,
-      "p_tendencia": 0.673,
-      "durbin_watson": 1.3,
+      "n_turnos": 3012,
+      "slope": 1e-06,
+      "r2": 0.0,
+      "p_tendencia": 0.706,
+      "durbin_watson": 1.302,
       "tendencia": "estavel"
     },
     {
       "modelo": "lstm",
-      "n_turnos": 1085,
-      "slope": -6.6e-05,
-      "r2": 0.0079,
-      "p_tendencia": 0.00336,
-      "durbin_watson": 1.341,
+      "n_turnos": 1086,
+      "slope": -7e-05,
+      "r2": 0.0087,
+      "p_tendencia": 0.00215,
+      "durbin_watson": 1.349,
       "tendencia": "cai"
     }
   ],
@@ -218,26 +218,26 @@
     {
       "modelo": "linear_svc",
       "acuracia": 0.8042,
-      "ic95_min": 0.7981,
-      "ic95_max": 0.8105
+      "ic95_min": 0.7979,
+      "ic95_max": 0.8106
     },
     {
       "modelo": "extra_trees",
       "acuracia": 0.7879,
-      "ic95_min": 0.7811,
-      "ic95_max": 0.7944
+      "ic95_min": 0.7815,
+      "ic95_max": 0.7949
     },
     {
       "modelo": "sgd",
       "acuracia": 0.778,
-      "ic95_min": 0.7712,
-      "ic95_max": 0.7848
+      "ic95_min": 0.7716,
+      "ic95_max": 0.7849
     },
     {
       "modelo": "regressao_logistica",
       "acuracia": 0.7745,
-      "ic95_min": 0.7677,
-      "ic95_max": 0.7812
+      "ic95_min": 0.7681,
+      "ic95_max": 0.7815
     },
     {
       "modelo": "random_forest",
@@ -248,14 +248,14 @@
     {
       "modelo": "naive_bayes",
       "acuracia": 0.692,
-      "ic95_min": 0.6851,
-      "ic95_max": 0.6997
+      "ic95_min": 0.6846,
+      "ic95_max": 0.6994
     },
     {
       "modelo": "lstm",
       "acuracia": 0.6806,
-      "ic95_min": 0.673,
-      "ic95_max": 0.6883
+      "ic95_min": 0.6727,
+      "ic95_max": 0.6881
     }
   ],
   "kappa_cohen_historico": [
@@ -265,11 +265,11 @@
     },
     {
       "modelo": "extra_trees",
-      "kappa": 0.7659
+      "kappa": 0.7658
     },
     {
       "modelo": "sgd",
-      "kappa": 0.7562
+      "kappa": 0.7563
     },
     {
       "modelo": "random_forest",
@@ -281,16 +281,16 @@
     },
     {
       "modelo": "naive_bayes",
-      "kappa": 0.663
+      "kappa": 0.6629
     },
     {
       "modelo": "lstm",
-      "kappa": 0.6601
+      "kappa": 0.66
     }
   ],
   "fleiss_kappa_entre_ias": 0.7594,
   "cochran_q": {
-    "Q": 2787.886,
+    "Q": 2790.004,
     "p": 0.0,
     "df": 6,
     "conclusao": "acuracias diferentes (p<0,05)"
@@ -308,65 +308,65 @@
     "p": [
       [
         null,
-        3.25e-97,
+        2.42e-97,
         6.31e-201,
-        4.41e-111,
+        3.22e-111,
         1.02e-174,
         1.2e-129,
-        0.00342
+        0.00324
       ],
       [
-        3.25e-97,
+        2.42e-97,
         null,
-        7.02e-31,
+        9.95e-31,
         0.0189,
-        1.12e-05,
-        0.596,
-        2.97e-170
+        1.24e-05,
+        0.581,
+        1.33e-170
       ],
       [
         6.31e-201,
-        7.02e-31,
+        9.95e-31,
         null,
-        3.47e-25,
+        4.77e-25,
         7.33e-09,
         2.5e-29,
-        3.03e-279
+        1.93e-279
       ],
       [
-        4.41e-111,
+        3.22e-111,
         0.0189,
-        3.47e-25,
+        4.77e-25,
         null,
-        0.000835,
-        0.0903,
-        4.97e-182
+        0.000909,
+        0.0864,
+        2.2e-182
       ],
       [
         1.02e-174,
-        1.12e-05,
+        1.24e-05,
         7.33e-09,
-        0.000835,
+        0.000909,
         null,
         2.34e-16,
-        1.58e-189
+        1.07e-189
       ],
       [
         1.2e-129,
-        0.596,
+        0.581,
         2.5e-29,
-        0.0903,
+        0.0864,
         2.34e-16,
         null,
-        5.73e-146
+        3.97e-146
       ],
       [
-        0.00342,
-        2.97e-170,
-        3.03e-279,
-        4.97e-182,
-        1.58e-189,
-        5.73e-146,
+        0.00324,
+        1.33e-170,
+        1.93e-279,
+        2.2e-182,
+        1.07e-189,
+        3.97e-146,
         null
       ]
     ]
@@ -381,7 +381,7 @@
           "linear_svc",
           "lstm"
         ],
-        "p": 3.03e-279,
+        "p": 1.93e-279,
         "limiar_holm": 0.00238,
         "significativo": true
       },
@@ -399,7 +399,7 @@
           "extra_trees",
           "lstm"
         ],
-        "p": 1.58e-189,
+        "p": 1.07e-189,
         "limiar_holm": 0.00263,
         "significativo": true
       },
@@ -408,7 +408,7 @@
           "sgd",
           "lstm"
         ],
-        "p": 4.97e-182,
+        "p": 2.2e-182,
         "limiar_holm": 0.00278,
         "significativo": true
       },
@@ -426,7 +426,7 @@
           "regressao_logistica",
           "lstm"
         ],
-        "p": 2.97e-170,
+        "p": 1.33e-170,
         "limiar_holm": 0.00313,
         "significativo": true
       },
@@ -435,7 +435,7 @@
           "random_forest",
           "lstm"
         ],
-        "p": 5.73e-146,
+        "p": 3.97e-146,
         "limiar_holm": 0.00333,
         "significativo": true
       },
@@ -453,7 +453,7 @@
           "naive_bayes",
           "sgd"
         ],
-        "p": 4.41e-111,
+        "p": 3.22e-111,
         "limiar_holm": 0.00385,
         "significativo": true
       },
@@ -462,7 +462,7 @@
           "naive_bayes",
           "regressao_logistica"
         ],
-        "p": 3.25e-97,
+        "p": 2.42e-97,
         "limiar_holm": 0.00417,
         "significativo": true
       },
@@ -471,7 +471,7 @@
           "regressao_logistica",
           "linear_svc"
         ],
-        "p": 7.02e-31,
+        "p": 9.95e-31,
         "limiar_holm": 0.00455,
         "significativo": true
       },
@@ -489,7 +489,7 @@
           "linear_svc",
           "sgd"
         ],
-        "p": 3.47e-25,
+        "p": 4.77e-25,
         "limiar_holm": 0.00556,
         "significativo": true
       },
@@ -516,7 +516,7 @@
           "regressao_logistica",
           "extra_trees"
         ],
-        "p": 1.12e-05,
+        "p": 1.24e-05,
         "limiar_holm": 0.00833,
         "significativo": true
       },
@@ -525,7 +525,7 @@
           "sgd",
           "extra_trees"
         ],
-        "p": 0.000835,
+        "p": 0.000909,
         "limiar_holm": 0.01,
         "significativo": true
       },
@@ -534,7 +534,7 @@
           "naive_bayes",
           "lstm"
         ],
-        "p": 0.00342,
+        "p": 0.00324,
         "limiar_holm": 0.0125,
         "significativo": true
       },
@@ -552,7 +552,7 @@
           "sgd",
           "random_forest"
         ],
-        "p": 0.0903,
+        "p": 0.0864,
         "limiar_holm": 0.025,
         "significativo": false
       },
@@ -561,7 +561,7 @@
           "regressao_logistica",
           "random_forest"
         ],
-        "p": 0.596,
+        "p": 0.581,
         "limiar_holm": 0.05,
         "significativo": false
       }
@@ -645,92 +645,92 @@
   "f1_macro_bootstrap": [
     {
       "modelo": "sgd",
-      "f1_macro": 0.5072,
+      "f1_macro": 0.5073,
       "f1_ic95": [
-        0.4829,
-        0.5425
+        0.4813,
+        0.5391
       ],
       "recall_macro": 0.5575,
       "recall_ic95": [
-        0.5344,
-        0.5985
+        0.5327,
+        0.5972
       ]
     },
     {
       "modelo": "regressao_logistica",
-      "f1_macro": 0.5064,
+      "f1_macro": 0.5065,
       "f1_ic95": [
-        0.4831,
-        0.5459
+        0.4856,
+        0.545
       ],
       "recall_macro": 0.5377,
       "recall_ic95": [
-        0.5189,
-        0.5831
+        0.519,
+        0.5827
       ]
     },
     {
       "modelo": "extra_trees",
       "f1_macro": 0.4789,
       "f1_ic95": [
-        0.459,
-        0.5232
+        0.4576,
+        0.5194
       ],
       "recall_macro": 0.4534,
       "recall_ic95": [
-        0.4391,
-        0.5008
+        0.4375,
+        0.4975
       ]
     },
     {
       "modelo": "linear_svc",
       "f1_macro": 0.457,
       "f1_ic95": [
-        0.4541,
-        0.5021
+        0.4556,
+        0.5054
       ],
       "recall_macro": 0.4725,
       "recall_ic95": [
-        0.4714,
-        0.5179
+        0.4734,
+        0.5232
       ]
     },
     {
       "modelo": "random_forest",
       "f1_macro": 0.3916,
       "f1_ic95": [
-        0.3907,
-        0.4359
+        0.3879,
+        0.4327
       ],
       "recall_macro": 0.371,
       "recall_ic95": [
-        0.372,
-        0.4148
+        0.37,
+        0.4103
       ]
     },
     {
       "modelo": "lstm",
       "f1_macro": 0.3282,
       "f1_ic95": [
-        0.328,
-        0.3621
+        0.3265,
+        0.3583
       ],
       "recall_macro": 0.3681,
       "recall_ic95": [
-        0.3655,
-        0.4084
+        0.363,
+        0.4096
       ]
     },
     {
       "modelo": "naive_bayes",
       "f1_macro": 0.2144,
       "f1_ic95": [
-        0.2142,
-        0.2366
+        0.2155,
+        0.2374
       ],
       "recall_macro": 0.2111,
       "recall_ic95": [
-        0.21,
+        0.2118,
         0.234
       ]
     }
@@ -1178,7 +1178,7 @@
           "por_modelo": [
             {
               "modelo": "naive_bayes",
-              "n": 14924,
+              "n": 14926,
               "min": 0.1058,
               "max": 1.0,
               "q1": 0.4777,
@@ -1188,37 +1188,37 @@
             },
             {
               "modelo": "regressao_logistica",
-              "n": 14924,
+              "n": 14926,
               "min": 0.0437,
               "max": 0.9939,
-              "q1": 0.1787,
+              "q1": 0.1786,
               "q3": 0.8507,
               "outliers_baixos": 0,
               "outliers_altos": 0
             },
             {
               "modelo": "linear_svc",
-              "n": 14924,
+              "n": 14926,
               "min": 0.0214,
               "max": 0.6702,
-              "q1": 0.0509,
+              "q1": 0.0508,
               "q3": 0.1518,
               "outliers_baixos": 0,
               "outliers_altos": 46
             },
             {
               "modelo": "sgd",
-              "n": 14924,
+              "n": 14926,
               "min": 0.0322,
               "max": 0.9291,
-              "q1": 0.1414,
+              "q1": 0.1413,
               "q3": 0.7421,
               "outliers_baixos": 0,
               "outliers_altos": 0
             },
             {
               "modelo": "extra_trees",
-              "n": 14924,
+              "n": 14926,
               "min": 0.14,
               "max": 1.0,
               "q1": 0.43,
@@ -1228,7 +1228,7 @@
             },
             {
               "modelo": "random_forest",
-              "n": 14924,
+              "n": 14926,
               "min": 0.115,
               "max": 1.0,
               "q1": 0.405,
@@ -1238,10 +1238,10 @@
             },
             {
               "modelo": "lstm",
-              "n": 14924,
+              "n": 14926,
               "min": 0.0663,
               "max": 0.9998,
-              "q1": 0.4327,
+              "q1": 0.4326,
               "q3": 0.9719,
               "outliers_baixos": 0,
               "outliers_altos": 0
@@ -1295,27 +1295,27 @@
           "vif": [
             {
               "covariavel": "naive_bayes",
-              "vif": 3.268
+              "vif": 3.266
             },
             {
               "covariavel": "regressao_logistica",
-              "vif": 22.811
+              "vif": 22.814
             },
             {
               "covariavel": "linear_svc",
-              "vif": 3.265
+              "vif": 3.266
             },
             {
               "covariavel": "sgd",
-              "vif": 23.276
+              "vif": 23.278
             },
             {
               "covariavel": "extra_trees",
-              "vif": 15.195
+              "vif": 15.197
             },
             {
               "covariavel": "random_forest",
-              "vif": 16.862
+              "vif": 16.865
             },
             {
               "covariavel": "lstm",
@@ -1355,10 +1355,10 @@
           "acf_por_modelo": [
             {
               "modelo": "naive_bayes",
-              "n_turnos": 3972,
+              "n_turnos": 3973,
               "acf_lags_1_5": [
-                0.271,
-                0.163,
+                0.272,
+                0.164,
                 0.174,
                 0.184,
                 0.154
@@ -1366,68 +1366,68 @@
             },
             {
               "modelo": "regressao_logistica",
-              "n_turnos": 2066,
+              "n_turnos": 2067,
               "acf_lags_1_5": [
-                0.292,
-                0.206,
-                0.204,
+                0.293,
+                0.205,
+                0.205,
                 0.18,
-                0.21
+                0.208
               ]
             },
             {
               "modelo": "linear_svc",
-              "n_turnos": 3016,
+              "n_turnos": 3017,
               "acf_lags_1_5": [
-                0.286,
+                0.285,
                 0.195,
-                0.171,
-                0.174,
+                0.17,
+                0.173,
                 0.167
               ]
             },
             {
               "modelo": "sgd",
-              "n_turnos": 3031,
+              "n_turnos": 3032,
               "acf_lags_1_5": [
                 0.287,
                 0.192,
-                0.193,
+                0.194,
                 0.176,
-                0.184
+                0.182
               ]
             },
             {
               "modelo": "extra_trees",
-              "n_turnos": 3972,
+              "n_turnos": 3973,
               "acf_lags_1_5": [
-                0.349,
+                0.348,
                 0.219,
                 0.218,
-                0.237,
+                0.236,
                 0.227
               ]
             },
             {
               "modelo": "random_forest",
-              "n_turnos": 3011,
+              "n_turnos": 3012,
               "acf_lags_1_5": [
-                0.35,
-                0.236,
-                0.231,
-                0.257,
+                0.349,
+                0.238,
+                0.23,
+                0.256,
                 0.2
               ]
             },
             {
               "modelo": "lstm",
-              "n_turnos": 1085,
+              "n_turnos": 1086,
               "acf_lags_1_5": [
-                0.334,
+                0.328,
                 0.192,
-                0.196,
-                0.199,
-                0.149
+                0.191,
+                0.194,
+                0.152
               ]
             }
           ],
