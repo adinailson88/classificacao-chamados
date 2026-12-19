@@ -1,7 +1,7 @@
 {
-  "gerado_em": "30/10/2026 02:02",
+  "gerado_em": "19/12/2026 01:32",
   "natureza": "analise exploratoria de erros da IA contra a conferencia humana; orienta a qualidade da ABERTURA do chamado, nao e metrica de producao",
-  "n_conferidos_ia": 10435,
+  "n_conferidos_ia": 10792,
   "minimo_recomendado": 30,
   "campos_formulario_sugeridos": [
     {
@@ -22,179 +22,235 @@
     }
   ],
   "status": "ok",
-  "n_erros_ia": 456,
-  "n_acertos_ia": 9979,
+  "n_erros_ia": 531,
+  "n_acertos_ia": 10261,
   "comparacao_erros_vs_acertos": [
     {
       "caracteristica": "comprimento_titulo",
-      "n_erros": 456,
-      "n_acertos": 9979,
+      "n_erros": 531,
+      "n_acertos": 10261,
       "mediana_erros": 48.0,
       "mediana_acertos": 54.0,
-      "p_mann_whitney": 0.021593220995351207,
-      "delta_cliff": -0.0635
+      "p_mann_whitney": 0.0048666823806810915,
+      "delta_cliff": -0.0723
     },
     {
       "caracteristica": "comprimento_descricao",
-      "n_erros": 456,
-      "n_acertos": 9979,
-      "mediana_erros": 232.0,
-      "mediana_acertos": 262.0,
-      "p_mann_whitney": 8.070951812756917e-07,
-      "delta_cliff": -0.1364
+      "n_erros": 531,
+      "n_acertos": 10261,
+      "mediana_erros": 239.0,
+      "mediana_acertos": 265.0,
+      "p_mann_whitney": 0.00021785014814643697,
+      "delta_cliff": -0.095
     },
     {
       "caracteristica": "n_tokens",
-      "n_erros": 456,
-      "n_acertos": 9979,
-      "mediana_erros": 45.0,
+      "n_erros": 531,
+      "n_acertos": 10261,
+      "mediana_erros": 46.0,
       "mediana_acertos": 49.0,
-      "p_mann_whitney": 9.576808267734206e-06,
-      "delta_cliff": -0.1224
+      "p_mann_whitney": 0.0008039390246212902,
+      "delta_cliff": -0.0861
     },
     {
       "caracteristica": "campos_preenchidos",
-      "n_erros": 456,
-      "n_acertos": 9979,
+      "n_erros": 531,
+      "n_acertos": 10261,
       "mediana_erros": 1.0,
       "mediana_acertos": 1.0,
-      "p_mann_whitney": 6.395047913412465e-06,
-      "delta_cliff": -0.0795
+      "p_mann_whitney": 0.00016985025259898219,
+      "delta_cliff": -0.0614
     },
     {
       "caracteristica": "cobertura_termos_categoria",
-      "n_erros": 456,
-      "n_acertos": 9675,
-      "mediana_erros": 0.12,
+      "n_erros": 531,
+      "n_acertos": 9957,
+      "mediana_erros": 0.08,
       "mediana_acertos": 0.16,
-      "p_mann_whitney": 3.695951085860241e-35,
-      "delta_cliff": -0.3406
+      "p_mann_whitney": 7.741190759956742e-45,
+      "delta_cliff": -0.3595
     }
   ],
   "leitura": "Se 'cobertura_termos_categoria' e comprimentos forem significativamente menores nos ERROS (p<0,05 e |delta de Cliff|>=0,147), a hipotese se confirma: texto pobre -> erro de categoria. O checklist por categoria lista os termos discriminativos ausentes nos erros — e a informacao que o formulario deve induzir o solicitante a fornecer, sem nunca pedir a categoria em si.",
   "por_categoria": [
     {
-      "categoria": "Hidrossanitária > ETA / ETE",
-      "n_conferidos": 12,
+      "categoria": "Projeto > Fotovoltaico",
+      "n_conferidos": 2,
+      "erros_ia": 2,
+      "taxa_erro_ia": 1.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Projeto > Subestação",
+      "n_conferidos": 1,
+      "erros_ia": 1,
+      "taxa_erro_ia": 1.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Projeto > Elétrico (tomada e iluminação)",
+      "n_conferidos": 7,
+      "erros_ia": 6,
+      "taxa_erro_ia": 0.8571,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Projeto > Combate à Incêndio",
+      "n_conferidos": 5,
       "erros_ia": 3,
-      "taxa_erro_ia": 0.25,
+      "taxa_erro_ia": 0.6,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Hidrossanitária > ETA / ETE",
+      "n_conferidos": 16,
+      "erros_ia": 6,
+      "taxa_erro_ia": 0.375,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "ete",
-          "ausente_em": 3
+          "ausente_em": 6
         },
         {
           "termo": "tratamento agua",
-          "ausente_em": 3
+          "ausente_em": 6
         },
         {
           "termo": "bomba",
-          "ausente_em": 3
+          "ausente_em": 6
         },
         {
           "termo": "wetland",
-          "ausente_em": 3
-        },
-        {
-          "termo": "eta",
-          "ausente_em": 3
+          "ausente_em": 6
         },
         {
           "termo": "insumos",
-          "ausente_em": 3
+          "ausente_em": 6
         },
         {
           "termo": "compra kit",
-          "ausente_em": 3
+          "ausente_em": 6
         },
         {
           "termo": "resolucao",
-          "ausente_em": 3
+          "ausente_em": 6
+        },
+        {
+          "termo": "dpd dpd",
+          "ausente_em": 6
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: ete, tratamento agua, bomba, wetland, eta)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: ete, tratamento agua, bomba, wetland, insumos)."
+    },
+    {
+      "categoria": "Projeto > Hidrossanitário",
+      "n_conferidos": 6,
+      "erros_ia": 2,
+      "taxa_erro_ia": 0.3333,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Projeto > Arquitetônico",
+      "n_conferidos": 7,
+      "erros_ia": 2,
+      "taxa_erro_ia": 0.2857,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Projeto > Telecomunicações",
+      "n_conferidos": 4,
+      "erros_ia": 1,
+      "taxa_erro_ia": 0.25,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
     },
     {
       "categoria": "Outros > Erro de chamado",
-      "n_conferidos": 181,
-      "erros_ia": 38,
-      "taxa_erro_ia": 0.2099,
+      "n_conferidos": 186,
+      "erros_ia": 42,
+      "taxa_erro_ia": 0.2258,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "edu br",
-          "ausente_em": 38
+          "ausente_em": 42
         },
         {
           "termo": "solucao enviado",
-          "ausente_em": 38
+          "ausente_em": 42
         },
         {
           "termo": "knowbaseitem form",
-          "ausente_em": 38
+          "ausente_em": 42
         },
         {
           "termo": "front knowbaseitem",
-          "ausente_em": 38
+          "ausente_em": 42
         },
         {
           "termo": "saber enviar",
-          "ausente_em": 38
+          "ausente_em": 42
         },
         {
           "termo": "br front",
-          "ausente_em": 38
-        },
-        {
-          "termo": "form php",
-          "ausente_em": 38
+          "ausente_em": 42
         },
         {
           "termo": "php id",
-          "ausente_em": 38
+          "ausente_em": 42
+        },
+        {
+          "termo": "form php",
+          "ausente_em": 42
         }
       ],
       "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: edu br, solucao enviado, knowbaseitem form, front knowbaseitem, saber enviar)."
     },
     {
       "categoria": "Instalação de Acessórios e Mobiliário > Instalação/reparo de equipamentos (Suportes de TV, acessórios de banheiro e quadro branco)",
-      "n_conferidos": 257,
-      "erros_ia": 49,
-      "taxa_erro_ia": 0.1907,
+      "n_conferidos": 280,
+      "erros_ia": 57,
+      "taxa_erro_ia": 0.2036,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "liquido",
-          "ausente_em": 49
+          "ausente_em": 57
         },
         {
           "termo": "instalacao suporte",
-          "ausente_em": 49
+          "ausente_em": 57
         },
         {
           "termo": "sabonete liquido",
-          "ausente_em": 49
-        },
-        {
-          "termo": "tvs",
-          "ausente_em": 49
-        },
-        {
-          "termo": "tampa vaso",
-          "ausente_em": 49
-        },
-        {
-          "termo": "assento sanitario",
-          "ausente_em": 49
-        },
-        {
-          "termo": "suporte papel",
-          "ausente_em": 49
+          "ausente_em": 57
         },
         {
           "termo": "substituicao assento",
-          "ausente_em": 49
+          "ausente_em": 57
+        },
+        {
+          "termo": "tvs",
+          "ausente_em": 57
+        },
+        {
+          "termo": "tampa vaso",
+          "ausente_em": 57
+        },
+        {
+          "termo": "suporte sabonete",
+          "ausente_em": 57
+        },
+        {
+          "termo": "suporte papel",
+          "ausente_em": 57
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: liquido, instalacao suporte, sabonete liquido, tvs, tampa vaso)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: liquido, instalacao suporte, sabonete liquido, substituicao assento, tvs)."
     },
     {
       "categoria": "Projetos e Reformas > Reforma",
@@ -238,10 +294,51 @@
       "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: iluminacao emergencia, fisica, cameras, atendimento numero, instalacao iluminacao)."
     },
     {
+      "categoria": "Elétrica > Instalações elétricas",
+      "n_conferidos": 688,
+      "erros_ia": 85,
+      "taxa_erro_ia": 0.1235,
+      "termos_que_faltaram_nos_erros": [
+        {
+          "termo": "instalacao tomada",
+          "ausente_em": 85
+        },
+        {
+          "termo": "instalacao tomadas",
+          "ausente_em": 85
+        },
+        {
+          "termo": "pontos energia",
+          "ausente_em": 85
+        },
+        {
+          "termo": "estao funcionando",
+          "ausente_em": 85
+        },
+        {
+          "termo": "instalacao pontos",
+          "ausente_em": 85
+        },
+        {
+          "termo": "nobreak",
+          "ausente_em": 84
+        },
+        {
+          "termo": "transformador",
+          "ausente_em": 84
+        },
+        {
+          "termo": "ventilador",
+          "ausente_em": 82
+        }
+      ],
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: instalacao tomada, instalacao tomadas, pontos energia, estao funcionando, instalacao pontos)."
+    },
+    {
       "categoria": "Instalação de Acessórios e Mobiliário > Placas de identificação",
-      "n_conferidos": 52,
+      "n_conferidos": 53,
       "erros_ia": 6,
-      "taxa_erro_ia": 0.1154,
+      "taxa_erro_ia": 0.1132,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "placa identificacao",
@@ -252,11 +349,11 @@
           "ausente_em": 6
         },
         {
-          "termo": "executado placa",
+          "termo": "instalacao placa",
           "ausente_em": 6
         },
         {
-          "termo": "instalacao placa",
+          "termo": "executado placa",
           "ausente_em": 6
         },
         {
@@ -272,58 +369,107 @@
           "ausente_em": 6
         },
         {
-          "termo": "rede cuni",
+          "termo": "medicas",
           "ausente_em": 6
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: placa identificacao, placas identificacao, executado placa, instalacao placa, confeccao placa)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: placa identificacao, placas identificacao, instalacao placa, executado placa, confeccao placa)."
     },
     {
-      "categoria": "Elétrica > Instalações elétricas",
-      "n_conferidos": 670,
-      "erros_ia": 76,
-      "taxa_erro_ia": 0.1134,
+      "categoria": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "n_conferidos": 20,
+      "erros_ia": 2,
+      "taxa_erro_ia": 0.1,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Climatização > Ar condicionado central",
+      "n_conferidos": 32,
+      "erros_ia": 3,
+      "taxa_erro_ia": 0.0938,
       "termos_que_faltaram_nos_erros": [
         {
-          "termo": "instalacao tomada",
-          "ausente_em": 76
+          "termo": "evento",
+          "ausente_em": 3
         },
         {
-          "termo": "instalacao tomadas",
-          "ausente_em": 76
+          "termo": "torre",
+          "ausente_em": 3
         },
         {
-          "termo": "estao funcionando",
-          "ausente_em": 76
+          "termo": "resfriamento",
+          "ausente_em": 3
         },
         {
-          "termo": "pontos energia",
-          "ausente_em": 76
+          "termo": "bombas",
+          "ausente_em": 3
         },
         {
-          "termo": "funcionando",
-          "ausente_em": 76
+          "termo": "central csc",
+          "ausente_em": 3
         },
         {
-          "termo": "nobreak",
-          "ausente_em": 75
+          "termo": "refrigeracao",
+          "ausente_em": 3
         },
         {
-          "termo": "transformador",
-          "ausente_em": 75
+          "termo": "climatizacao",
+          "ausente_em": 3
         },
         {
-          "termo": "disjuntor",
-          "ausente_em": 74
+          "termo": "telas",
+          "ausente_em": 3
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: instalacao tomada, instalacao tomadas, estao funcionando, pontos energia, funcionando)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: evento, torre, resfriamento, bombas, central csc)."
+    },
+    {
+      "categoria": "Estrutura Predial > Pintura",
+      "n_conferidos": 43,
+      "erros_ia": 4,
+      "taxa_erro_ia": 0.093,
+      "termos_que_faltaram_nos_erros": [
+        {
+          "termo": "executado pintura",
+          "ausente_em": 4
+        },
+        {
+          "termo": "tinta",
+          "ausente_em": 4
+        },
+        {
+          "termo": "complementar pintura",
+          "ausente_em": 4
+        },
+        {
+          "termo": "varanda",
+          "ausente_em": 4
+        },
+        {
+          "termo": "latas",
+          "ausente_em": 4
+        },
+        {
+          "termo": "pintura parede",
+          "ausente_em": 4
+        },
+        {
+          "termo": "pintura paredes",
+          "ausente_em": 4
+        },
+        {
+          "termo": "piso",
+          "ausente_em": 4
+        }
+      ],
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: executado pintura, tinta, complementar pintura, varanda, latas)."
     },
     {
       "categoria": "Hidrossanitária > Bomba",
-      "n_conferidos": 34,
+      "n_conferidos": 35,
       "erros_ia": 3,
-      "taxa_erro_ia": 0.0882,
+      "taxa_erro_ia": 0.0857,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "reparo bomba",
@@ -346,371 +492,322 @@
           "ausente_em": 3
         },
         {
+          "termo": "bomba agua",
+          "ausente_em": 3
+        },
+        {
           "termo": "poco artesiano",
           "ausente_em": 3
         },
         {
           "termo": "artesiano",
           "ausente_em": 3
-        },
-        {
-          "termo": "complementar",
-          "ausente_em": 3
         }
       ],
       "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: reparo bomba, fossa, limpeza fossa, bomba poco, poco)."
     },
     {
-      "categoria": "Elétrica > Subestação",
-      "n_conferidos": 12,
+      "categoria": "Suprimentos / Apoio Técnico > Limpeza de equipamentos, ambiente e mobiliário",
+      "n_conferidos": 13,
       "erros_ia": 1,
-      "taxa_erro_ia": 0.0833,
+      "taxa_erro_ia": 0.0769,
       "termos_que_faltaram_nos_erros": [],
       "informacao_a_solicitar": null
     },
     {
-      "categoria": "Estrutura Predial > Pintura",
-      "n_conferidos": 41,
-      "erros_ia": 3,
-      "taxa_erro_ia": 0.0732,
-      "termos_que_faltaram_nos_erros": [
-        {
-          "termo": "executado pintura",
-          "ausente_em": 3
-        },
-        {
-          "termo": "tinta",
-          "ausente_em": 3
-        },
-        {
-          "termo": "complementar pintura",
-          "ausente_em": 3
-        },
-        {
-          "termo": "varanda",
-          "ausente_em": 3
-        },
-        {
-          "termo": "pintura parede",
-          "ausente_em": 3
-        },
-        {
-          "termo": "latas",
-          "ausente_em": 3
-        },
-        {
-          "termo": "piso",
-          "ausente_em": 3
-        },
-        {
-          "termo": "pintura paredes",
-          "ausente_em": 3
-        }
-      ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: executado pintura, tinta, complementar pintura, varanda, pintura parede)."
+      "categoria": "Elétrica > Subestação",
+      "n_conferidos": 13,
+      "erros_ia": 1,
+      "taxa_erro_ia": 0.0769,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
     },
     {
       "categoria": "Estrutura Predial > Telhados, calhas, rufos, etc.",
-      "n_conferidos": 149,
-      "erros_ia": 10,
-      "taxa_erro_ia": 0.0671,
+      "n_conferidos": 152,
+      "erros_ia": 11,
+      "taxa_erro_ia": 0.0724,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "manutencao telhado",
-          "ausente_em": 10
+          "ausente_em": 11
         },
         {
           "termo": "calhas",
-          "ausente_em": 10
-        },
-        {
-          "termo": "telhados",
-          "ausente_em": 10
-        },
-        {
-          "termo": "telhado laboratorio",
-          "ausente_em": 10
-        },
-        {
-          "termo": "reparo telhado",
-          "ausente_em": 10
+          "ausente_em": 11
         },
         {
           "termo": "estrutura",
-          "ausente_em": 10
+          "ausente_em": 11
+        },
+        {
+          "termo": "telhado laboratorio",
+          "ausente_em": 11
+        },
+        {
+          "termo": "reparo telhado",
+          "ausente_em": 11
         },
         {
           "termo": "drenagem",
-          "ausente_em": 10
+          "ausente_em": 11
         },
         {
           "termo": "pingueira",
-          "ausente_em": 10
+          "ausente_em": 11
+        },
+        {
+          "termo": "lona",
+          "ausente_em": 11
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: manutencao telhado, calhas, telhados, telhado laboratorio, reparo telhado)."
-    },
-    {
-      "categoria": "TI / Dados / Rede > Ponto de rede / fibra ótica / Wi-fi",
-      "n_conferidos": 275,
-      "erros_ia": 17,
-      "taxa_erro_ia": 0.0618,
-      "termos_que_faltaram_nos_erros": [
-        {
-          "termo": "ponto rede",
-          "ausente_em": 17
-        },
-        {
-          "termo": "edu br",
-          "ausente_em": 17
-        },
-        {
-          "termo": "pontos rede",
-          "ausente_em": 17
-        },
-        {
-          "termo": "saber enviar",
-          "ausente_em": 17
-        },
-        {
-          "termo": "https helpdesk",
-          "ausente_em": 17
-        },
-        {
-          "termo": "helpdesk edu",
-          "ausente_em": 17
-        },
-        {
-          "termo": "front knowbaseitem",
-          "ausente_em": 17
-        },
-        {
-          "termo": "knowbaseitem form",
-          "ausente_em": 17
-        }
-      ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: ponto rede, edu br, pontos rede, saber enviar, https helpdesk)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: manutencao telhado, calhas, estrutura, telhado laboratorio, reparo telhado)."
     },
     {
       "categoria": "Estrutura Predial > Esquadrias, porta, portão e janelas",
-      "n_conferidos": 707,
-      "erros_ia": 42,
-      "taxa_erro_ia": 0.0594,
+      "n_conferidos": 721,
+      "erros_ia": 49,
+      "taxa_erro_ia": 0.068,
       "termos_que_faltaram_nos_erros": [
         {
-          "termo": "portao",
-          "ausente_em": 42
-        },
-        {
           "termo": "conserto",
-          "ausente_em": 42
+          "ausente_em": 49
         },
         {
           "termo": "fechadura porta",
-          "ausente_em": 42
+          "ausente_em": 49
         },
         {
           "termo": "troca fechadura",
-          "ausente_em": 42
+          "ausente_em": 49
         },
         {
           "termo": "porta banheiro",
-          "ausente_em": 42
-        },
-        {
-          "termo": "biblioteca",
-          "ausente_em": 42
-        },
-        {
-          "termo": "substituicao fechadura",
-          "ausente_em": 42
+          "ausente_em": 49
         },
         {
           "termo": "pelicula",
-          "ausente_em": 42
+          "ausente_em": 49
+        },
+        {
+          "termo": "porta entrada",
+          "ausente_em": 49
+        },
+        {
+          "termo": "janelas",
+          "ausente_em": 48
+        },
+        {
+          "termo": "abrir",
+          "ausente_em": 48
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: portao, conserto, fechadura porta, troca fechadura, porta banheiro)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: conserto, fechadura porta, troca fechadura, porta banheiro, pelicula)."
+    },
+    {
+      "categoria": "TI / Dados / Rede > Ponto de rede / fibra ótica / Wi-fi",
+      "n_conferidos": 295,
+      "erros_ia": 19,
+      "taxa_erro_ia": 0.0644,
+      "termos_que_faltaram_nos_erros": [
+        {
+          "termo": "ponto rede",
+          "ausente_em": 19
+        },
+        {
+          "termo": "edu br",
+          "ausente_em": 19
+        },
+        {
+          "termo": "saber enviar",
+          "ausente_em": 19
+        },
+        {
+          "termo": "https helpdesk",
+          "ausente_em": 19
+        },
+        {
+          "termo": "helpdesk edu",
+          "ausente_em": 19
+        },
+        {
+          "termo": "front knowbaseitem",
+          "ausente_em": 19
+        },
+        {
+          "termo": "knowbaseitem form",
+          "ausente_em": 19
+        },
+        {
+          "termo": "php id",
+          "ausente_em": 19
+        }
+      ],
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: ponto rede, edu br, saber enviar, https helpdesk, helpdesk edu)."
     },
     {
       "categoria": "Elétrica > Iluminação",
-      "n_conferidos": 566,
-      "erros_ia": 33,
-      "taxa_erro_ia": 0.0583,
+      "n_conferidos": 581,
+      "erros_ia": 34,
+      "taxa_erro_ia": 0.0585,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "descricao troca",
-          "ausente_em": 33
+          "ausente_em": 34
         },
         {
           "termo": "postes",
-          "ausente_em": 33
+          "ausente_em": 34
         },
         {
           "termo": "troca lampadas",
-          "ausente_em": 33
+          "ausente_em": 34
         },
         {
           "termo": "substituicao lampadas",
-          "ausente_em": 33
+          "ausente_em": 34
         },
         {
           "termo": "descricao substituicao",
-          "ausente_em": 33
+          "ausente_em": 34
         },
         {
           "termo": "externa",
-          "ausente_em": 32
+          "ausente_em": 33
         },
         {
           "termo": "led",
-          "ausente_em": 32
+          "ausente_em": 33
         },
         {
           "termo": "queimados",
-          "ausente_em": 31
+          "ausente_em": 32
         }
       ],
       "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: descricao troca, postes, troca lampadas, substituicao lampadas, descricao substituicao)."
     },
     {
-      "categoria": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "n_conferidos": 19,
-      "erros_ia": 1,
-      "taxa_erro_ia": 0.0526,
-      "termos_que_faltaram_nos_erros": [],
-      "informacao_a_solicitar": null
-    },
-    {
       "categoria": "Climatização > Ar condicionado split",
-      "n_conferidos": 1060,
-      "erros_ia": 53,
-      "taxa_erro_ia": 0.05,
+      "n_conferidos": 1111,
+      "erros_ia": 61,
+      "taxa_erro_ia": 0.0549,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "aparelhos ar",
-          "ausente_em": 53
+          "ausente_em": 61
         },
         {
           "termo": "manutencao ar",
-          "ausente_em": 53
+          "ausente_em": 61
         },
         {
           "termo": "instalacao ar",
-          "ausente_em": 53
+          "ausente_em": 61
         },
         {
           "termo": "reparo ar",
-          "ausente_em": 53
+          "ausente_em": 61
         },
         {
           "termo": "condicionado laboratorio",
-          "ausente_em": 53
+          "ausente_em": 61
         },
         {
           "termo": "parou funcionar",
-          "ausente_em": 53
-        },
-        {
-          "termo": "condicionado split",
-          "ausente_em": 53
+          "ausente_em": 61
         },
         {
           "termo": "aparelho ar",
-          "ausente_em": 52
+          "ausente_em": 60
+        },
+        {
+          "termo": "defeito",
+          "ausente_em": 60
         }
       ],
       "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: aparelhos ar, manutencao ar, instalacao ar, reparo ar, condicionado laboratorio)."
     },
     {
       "categoria": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "n_conferidos": 757,
-      "erros_ia": 37,
-      "taxa_erro_ia": 0.0489,
+      "n_conferidos": 763,
+      "erros_ia": 40,
+      "taxa_erro_ia": 0.0524,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "pintura",
-          "ausente_em": 37
+          "ausente_em": 40
         },
         {
           "termo": "placas",
-          "ausente_em": 37
+          "ausente_em": 40
         },
         {
           "termo": "instalacao quadro",
-          "ausente_em": 37
+          "ausente_em": 40
         },
         {
           "termo": "tampa",
-          "ausente_em": 37
+          "ausente_em": 40
         },
         {
           "termo": "sinalizacao",
-          "ausente_em": 37
+          "ausente_em": 40
         },
         {
           "termo": "descricao prezados",
-          "ausente_em": 37
+          "ausente_em": 40
         },
         {
           "termo": "tampas",
-          "ausente_em": 37
+          "ausente_em": 40
         },
         {
-          "termo": "tatil",
-          "ausente_em": 37
+          "termo": "suportes",
+          "ausente_em": 40
         }
       ],
       "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: pintura, placas, instalacao quadro, tampa, sinalizacao)."
     },
     {
       "categoria": "Hidrossanitária > Hidráulica",
-      "n_conferidos": 864,
-      "erros_ia": 35,
-      "taxa_erro_ia": 0.0405,
+      "n_conferidos": 883,
+      "erros_ia": 42,
+      "taxa_erro_ia": 0.0476,
       "termos_que_faltaram_nos_erros": [
         {
-          "termo": "pia",
-          "ausente_em": 35
-        },
-        {
           "termo": "copa",
-          "ausente_em": 35
-        },
-        {
-          "termo": "proximo",
-          "ausente_em": 35
-        },
-        {
-          "termo": "mictorio",
-          "ausente_em": 35
+          "ausente_em": 42
         },
         {
           "termo": "vazamento agua",
-          "ausente_em": 35
+          "ausente_em": 42
+        },
+        {
+          "termo": "mictorio",
+          "ausente_em": 42
+        },
+        {
+          "termo": "pia",
+          "ausente_em": 41
         },
         {
           "termo": "vazando",
-          "ausente_em": 34
+          "ausente_em": 41
         },
         {
           "termo": "registro",
-          "ausente_em": 34
+          "ausente_em": 41
+        },
+        {
+          "termo": "proximo",
+          "ausente_em": 41
         },
         {
           "termo": "banheiro masculino",
-          "ausente_em": 33
+          "ausente_em": 40
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: pia, copa, proximo, mictorio, vazamento agua)."
-    },
-    {
-      "categoria": "Climatização > Ar condicionado central",
-      "n_conferidos": 26,
-      "erros_ia": 1,
-      "taxa_erro_ia": 0.0385,
-      "termos_que_faltaram_nos_erros": [],
-      "informacao_a_solicitar": null
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: copa, vazamento agua, mictorio, pia, vazando)."
     },
     {
       "categoria": "Manutenção Preventiva > Esgoto",
@@ -755,15 +852,15 @@
           "ausente_em": 3
         },
         {
+          "termo": "caiu",
+          "ausente_em": 3
+        },
+        {
           "termo": "teto",
           "ausente_em": 3
         },
         {
           "termo": "mineral",
-          "ausente_em": 3
-        },
-        {
-          "termo": "caiu",
           "ausente_em": 3
         },
         {
@@ -775,13 +872,13 @@
           "ausente_em": 3
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: placas forro, reparo forro, placa forro, teto, mineral)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: placas forro, reparo forro, placa forro, caiu, teto)."
     },
     {
       "categoria": "Estrutura Predial > Infiltração",
-      "n_conferidos": 151,
+      "n_conferidos": 154,
       "erros_ia": 4,
-      "taxa_erro_ia": 0.0265,
+      "taxa_erro_ia": 0.026,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "infiltracoes",
@@ -789,6 +886,10 @@
         },
         {
           "termo": "mofo",
+          "ausente_em": 4
+        },
+        {
+          "termo": "goteira",
           "ausente_em": 4
         },
         {
@@ -804,19 +905,15 @@
           "ausente_em": 4
         },
         {
-          "termo": "goteira",
-          "ausente_em": 4
-        },
-        {
           "termo": "parede",
           "ausente_em": 4
         },
         {
-          "termo": "agua",
+          "termo": "reparo telhado",
           "ausente_em": 4
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: infiltracoes, mofo, ocorrencia, laje, empresa)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: infiltracoes, mofo, goteira, ocorrencia, laje)."
     },
     {
       "categoria": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
@@ -828,7 +925,7 @@
     },
     {
       "categoria": "Manutenção Preventiva > Vistoria em Instalações",
-      "n_conferidos": 250,
+      "n_conferidos": 251,
       "erros_ia": 3,
       "taxa_erro_ia": 0.012,
       "termos_que_faltaram_nos_erros": [
@@ -849,43 +946,35 @@
           "ausente_em": 3
         },
         {
-          "termo": "vistoria instalacoes",
-          "ausente_em": 3
-        },
-        {
           "termo": "esquadrias",
-          "ausente_em": 3
-        },
-        {
-          "termo": "pias",
           "ausente_em": 3
         },
         {
           "termo": "relatorio",
           "ausente_em": 3
+        },
+        {
+          "termo": "vistoria instalacoes",
+          "ausente_em": 3
+        },
+        {
+          "termo": "pias",
+          "ausente_em": 3
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: devera informada, acordo documento, descricao vistoria, documento anexo, vistoria instalacoes)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: devera informada, acordo documento, descricao vistoria, documento anexo, esquadrias)."
     },
     {
       "categoria": "Elétrica > Nobreak",
-      "n_conferidos": 101,
+      "n_conferidos": 102,
       "erros_ia": 1,
-      "taxa_erro_ia": 0.0099,
-      "termos_que_faltaram_nos_erros": [],
-      "informacao_a_solicitar": null
-    },
-    {
-      "categoria": "Manutenção Preventiva > Reservatório",
-      "n_conferidos": 224,
-      "erros_ia": 2,
-      "taxa_erro_ia": 0.0089,
+      "taxa_erro_ia": 0.0098,
       "termos_que_faltaram_nos_erros": [],
       "informacao_a_solicitar": null
     },
     {
       "categoria": "Manutenção Preventiva > Gerador",
-      "n_conferidos": 929,
+      "n_conferidos": 930,
       "erros_ia": 8,
       "taxa_erro_ia": 0.0086,
       "termos_que_faltaram_nos_erros": [
@@ -906,7 +995,7 @@
           "ausente_em": 8
         },
         {
-          "termo": "algum servicos",
+          "termo": "anomalia algum",
           "ausente_em": 8
         },
         {
@@ -914,15 +1003,23 @@
           "ausente_em": 8
         },
         {
-          "termo": "anomalia algum",
+          "termo": "algum servicos",
           "ausente_em": 8
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: coordenacao manutencao, documento anexo, manutencao coordenacao, informar coordenacao, algum servicos)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: coordenacao manutencao, documento anexo, manutencao coordenacao, informar coordenacao, anomalia algum)."
+    },
+    {
+      "categoria": "Manutenção Preventiva > Reservatório",
+      "n_conferidos": 250,
+      "erros_ia": 2,
+      "taxa_erro_ia": 0.008,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
     },
     {
       "categoria": "Manutenção Preventiva > Quadros Elétricos",
-      "n_conferidos": 449,
+      "n_conferidos": 450,
       "erros_ia": 3,
       "taxa_erro_ia": 0.0067,
       "termos_que_faltaram_nos_erros": [
@@ -963,16 +1060,12 @@
     },
     {
       "categoria": "Manutenção Preventiva > Ar condicionado split",
-      "n_conferidos": 1415,
+      "n_conferidos": 1478,
       "erros_ia": 8,
-      "taxa_erro_ia": 0.0057,
+      "taxa_erro_ia": 0.0054,
       "termos_que_faltaram_nos_erros": [
         {
           "termo": "acordo anexo",
-          "ausente_em": 8
-        },
-        {
-          "termo": "equipamentos ar",
           "ausente_em": 8
         },
         {
@@ -980,11 +1073,11 @@
           "ausente_em": 8
         },
         {
-          "termo": "anexo acompanhamento",
+          "termo": "acompanhamento servicos",
           "ausente_em": 8
         },
         {
-          "termo": "acompanhamento servicos",
+          "termo": "anexo acompanhamento",
           "ausente_em": 8
         },
         {
@@ -996,23 +1089,19 @@
           "ausente_em": 8
         },
         {
+          "termo": "arquivo anexo",
+          "ausente_em": 8
+        },
+        {
           "termo": "mensal ar",
           "ausente_em": 8
         }
       ],
-      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: acordo anexo, equipamentos ar, anexo pagina, anexo acompanhamento, acompanhamento servicos)."
+      "informacao_a_solicitar": "Pedir que o solicitante descreva o problema citando o objeto e o sintoma (vocabulario tipico desta categoria: acordo anexo, anexo pagina, acompanhamento servicos, anexo acompanhamento, feito acordo)."
     },
     {
       "categoria": "Projetos e Reformas > Projeto",
       "n_conferidos": 21,
-      "erros_ia": 0,
-      "taxa_erro_ia": 0.0,
-      "termos_que_faltaram_nos_erros": [],
-      "informacao_a_solicitar": null
-    },
-    {
-      "categoria": "Suprimentos / Apoio Técnico > Limpeza de equipamentos, ambiente e mobiliário",
-      "n_conferidos": 12,
       "erros_ia": 0,
       "taxa_erro_ia": 0.0,
       "termos_que_faltaram_nos_erros": [],
@@ -1036,7 +1125,7 @@
     },
     {
       "categoria": "Área Externa e Ambiental > Manutenção área externa / meio ambiente / Poda de árvore / Roçagem",
-      "n_conferidos": 73,
+      "n_conferidos": 79,
       "erros_ia": 0,
       "taxa_erro_ia": 0.0,
       "termos_que_faltaram_nos_erros": [],
@@ -1084,7 +1173,7 @@
     },
     {
       "categoria": "Manutenção Preventiva > Ar condicionado central",
-      "n_conferidos": 103,
+      "n_conferidos": 107,
       "erros_ia": 0,
       "taxa_erro_ia": 0.0,
       "termos_que_faltaram_nos_erros": [],
@@ -1092,7 +1181,7 @@
     },
     {
       "categoria": "Manutenção Preventiva > Elevador",
-      "n_conferidos": 53,
+      "n_conferidos": 59,
       "erros_ia": 0,
       "taxa_erro_ia": 0.0,
       "termos_que_faltaram_nos_erros": [],
@@ -1149,6 +1238,78 @@
     {
       "categoria": "Manutenção Preventiva > Poços artesianos",
       "n_conferidos": 8,
+      "erros_ia": 0,
+      "taxa_erro_ia": 0.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Revisão > Telecomunicações",
+      "n_conferidos": 1,
+      "erros_ia": 0,
+      "taxa_erro_ia": 0.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Projeto > Climatização",
+      "n_conferidos": 7,
+      "erros_ia": 0,
+      "taxa_erro_ia": 0.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Revisão > Comunicação Visual e Sinalização Tátil",
+      "n_conferidos": 1,
+      "erros_ia": 0,
+      "taxa_erro_ia": 0.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Memorial > Memorial Descritivo",
+      "n_conferidos": 2,
+      "erros_ia": 0,
+      "taxa_erro_ia": 0.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Memorial > Memorial de Especificações",
+      "n_conferidos": 3,
+      "erros_ia": 0,
+      "taxa_erro_ia": 0.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Orçamento",
+      "n_conferidos": 4,
+      "erros_ia": 0,
+      "taxa_erro_ia": 0.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Projeto > Infraestrutura",
+      "n_conferidos": 1,
+      "erros_ia": 0,
+      "taxa_erro_ia": 0.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Projeto > Superestrutura",
+      "n_conferidos": 2,
+      "erros_ia": 0,
+      "taxa_erro_ia": 0.0,
+      "termos_que_faltaram_nos_erros": [],
+      "informacao_a_solicitar": null
+    },
+    {
+      "categoria": "Projeto > Comunicação Visual e Sinalização Tátil",
+      "n_conferidos": 1,
       "erros_ia": 0,
       "taxa_erro_ia": 0.0,
       "termos_que_faltaram_nos_erros": [],

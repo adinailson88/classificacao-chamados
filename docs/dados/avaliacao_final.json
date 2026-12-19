@@ -1,5 +1,5 @@
 {
-  "gerado_em": "30/10/2026 02:02",
+  "gerado_em": "19/12/2026 01:32",
   "schema_version": "1.0",
   "run_id": "EXP_CLASSIFICACAO_CHAMADOS_2026_06_001",
   "script_origem": "src/avaliacao_final.py",
@@ -10,11 +10,11 @@
   "natureza": "acerto contra a VERDADE VALIDADA pela conferencia humana (M/N/P/Q); NAO e concordancia com o historico",
   "fonte_verdade": "glpi",
   "fonte_verdade_regra": "conferencia do GLPI (coluna M): 'Correto' trava a categoria historica; 'Errado' trava a categoria manual (coluna Q) quando preenchida. As colunas N (CONFERENCIA IA) e P nao entram.",
-  "validados": 14559,
+  "validados": 14929,
   "minimo_recomendado": 50,
   "conferencias": {
-    "com_conferencia": 14559,
-    "decididos": 14559,
+    "com_conferencia": 14929,
+    "decididos": 14929,
     "restritos": 0,
     "conflitos": 0
   },
@@ -31,129 +31,129 @@
     "sgd"
   ],
   "protocolo_bertimbau": "treino concluido, mas sem CLASSIF__transformer_ft OOF na base completa; avaliado separadamente em docs/dados/avaliacao_bertimbau_holdout.json",
-  "n_avaliado": 14559,
+  "n_avaliado": 14929,
   "status": "ok",
   "por_modelo": [
     {
       "modelo": "linear_svc",
-      "n": 14559,
-      "acerto_validado": 0.8146,
+      "n": 14929,
+      "acerto_validado": 0.8129,
       "ic95": [
-        0.8082,
-        0.8209
+        0.807,
+        0.8192
       ],
-      "peso_log_odds": 1.4803,
-      "peso_normalizado": 0.1513
+      "peso_log_odds": 1.4691,
+      "peso_normalizado": 0.1515
     },
     {
       "modelo": "sgd",
-      "n": 14559,
-      "acerto_validado": 0.7957,
+      "n": 14929,
+      "acerto_validado": 0.7968,
       "ic95": [
-        0.7893,
-        0.8021
+        0.7901,
+        0.8033
       ],
-      "peso_log_odds": 1.3594,
-      "peso_normalizado": 0.1478
-    },
-    {
-      "modelo": "extra_trees",
-      "n": 14559,
-      "acerto_validado": 0.7913,
-      "ic95": [
-        0.7847,
-        0.7977
-      ],
-      "peso_log_odds": 1.3326,
-      "peso_normalizado": 0.147
+      "peso_log_odds": 1.3662,
+      "peso_normalizado": 0.1485
     },
     {
       "modelo": "regressao_logistica",
-      "n": 14559,
-      "acerto_validado": 0.7899,
+      "n": 14929,
+      "acerto_validado": 0.7944,
       "ic95": [
-        0.7834,
-        0.7968
+        0.7877,
+        0.8009
       ],
-      "peso_log_odds": 1.3243,
-      "peso_normalizado": 0.1467
+      "peso_log_odds": 1.3518,
+      "peso_normalizado": 0.148
+    },
+    {
+      "modelo": "extra_trees",
+      "n": 14929,
+      "acerto_validado": 0.7869,
+      "ic95": [
+        0.7804,
+        0.7936
+      ],
+      "peso_log_odds": 1.3065,
+      "peso_normalizado": 0.1466
     },
     {
       "modelo": "random_forest",
-      "n": 14559,
-      "acerto_validado": 0.7827,
+      "n": 14929,
+      "acerto_validado": 0.7761,
       "ic95": [
-        0.7761,
-        0.7893
+        0.7692,
+        0.7828
       ],
-      "peso_log_odds": 1.2813,
-      "peso_normalizado": 0.1454
+      "peso_log_odds": 1.2429,
+      "peso_normalizado": 0.1446
     },
     {
       "modelo": "naive_bayes",
-      "n": 14559,
-      "acerto_validado": 0.7074,
+      "n": 14929,
+      "acerto_validado": 0.7017,
       "ic95": [
-        0.7003,
-        0.7148
+        0.6944,
+        0.7092
       ],
-      "peso_log_odds": 0.8828,
-      "peso_normalizado": 0.1314
+      "peso_log_odds": 0.8555,
+      "peso_normalizado": 0.1307
     },
     {
       "modelo": "lstm",
-      "n": 14559,
-      "acerto_validado": 0.7022,
+      "n": 14929,
+      "acerto_validado": 0.698,
       "ic95": [
-        0.6951,
-        0.7099
+        0.691,
+        0.7054
       ],
-      "peso_log_odds": 0.8577,
-      "peso_normalizado": 0.1304
+      "peso_log_odds": 0.838,
+      "peso_normalizado": 0.1301
     }
   ],
   "melhor_ia": "linear_svc",
   "melhor_vs_segundo": {
     "segundo": "sgd",
-    "delta": 0.0189,
-    "p_mcnemar": 8.132121952904986e-15
+    "delta": 0.0161,
+    "p_mcnemar": 5.514662767821356e-11
   },
   "ensembles": [
     {
-      "metodo": "confianca_calibrada_max",
-      "acerto_validado": 0.8206,
-      "ic95": [
-        0.8141,
-        0.8267
-      ],
-      "delta_vs_melhor_ia": 0.006,
-      "p_mcnemar_vs_melhor_ia": 0.006917593667049347
-    },
-    {
       "metodo": "maioria_ponderada",
-      "acerto_validado": 0.8166,
+      "acerto_validado": 0.8198,
       "ic95": [
-        0.8099,
-        0.8228
+        0.8134,
+        0.826
       ],
-      "delta_vs_melhor_ia": 0.002,
-      "p_mcnemar_vs_melhor_ia": 0.3546334876381773
+      "delta_vs_melhor_ia": 0.0069,
+      "p_mcnemar_vs_melhor_ia": 0.0005901898260069916
     },
     {
       "metodo": "maioria_simples",
-      "acerto_validado": 0.8152,
+      "acerto_validado": 0.8189,
       "ic95": [
-        0.8087,
-        0.8214
+        0.8126,
+        0.8252
       ],
-      "delta_vs_melhor_ia": 0.0006,
-      "p_mcnemar_vs_melhor_ia": 0.8119866900036319
+      "delta_vs_melhor_ia": 0.006,
+      "p_mcnemar_vs_melhor_ia": 0.007048358027790926
+    },
+    {
+      "metodo": "confianca_calibrada_max",
+      "acerto_validado": 0.8183,
+      "ic95": [
+        0.8119,
+        0.8242
+      ],
+      "delta_vs_melhor_ia": 0.0054,
+      "p_mcnemar_vs_melhor_ia": 0.015303783121392004
     }
   ],
   "vale_combinar": {
     "veredicto": true,
-    "recomendacao": "confianca_calibrada_max",
-    "justificativa": "O ensemble 'confianca_calibrada_max' supera a melhor IA isolada (linear_svc) em +0.0060 com McNemar p=0.0069 (<0,05)."
+    "recomendacao": "maioria_ponderada",
+    "justificativa": "O ensemble 'maioria_ponderada' supera a melhor IA isolada (linear_svc) em +0.0069 com McNemar p=0.0006 (<0,05)."
   },
   "observacoes": [
     "Pesos do voto ponderado aprendidos out-of-fold (k-fold nos validados).",
