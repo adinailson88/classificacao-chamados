@@ -192,7 +192,7 @@
       "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
       "modelos": 8,
       "suporte_max": 68,
-      "entropia_media_normalizada": 0.2707,
+      "entropia_media_normalizada": 0.2651,
       "maior_risco": "ambiguidade_moderada"
     },
     {
@@ -1048,21 +1048,6 @@
       "risco": "alta_ambiguidade"
     },
     {
-      "modelo": "naive_bayes",
-      "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 66,
-      "categorias_previstas": 6,
-      "entropia_previsoes": 1.7609,
-      "entropia_normalizada": 0.6812,
-      "categorias_efetivas": 3.389,
-      "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.5909,
-      "top_2_previsto": "Climatização > Ar condicionado split",
-      "top_2_pct": 0.1667,
-      "concordancia_historico": 0.5909,
-      "risco": "ambiguidade_moderada"
-    },
-    {
       "modelo": "linear_svc",
       "categoria_historica": "Estrutura Predial > Telhados, calhas, rufos, etc.",
       "suporte": 217,
@@ -1121,6 +1106,21 @@
       "top_2_pct": 0.1149,
       "concordancia_historico": 0.5057,
       "risco": "alta_ambiguidade"
+    },
+    {
+      "modelo": "naive_bayes",
+      "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "suporte": 68,
+      "categorias_previstas": 6,
+      "entropia_previsoes": 1.731,
+      "entropia_normalizada": 0.6696,
+      "categorias_efetivas": 3.3195,
+      "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_1_pct": 0.6029,
+      "top_2_previsto": "Climatização > Ar condicionado split",
+      "top_2_pct": 0.1618,
+      "concordancia_historico": 0.6029,
+      "risco": "ambiguidade_moderada"
     },
     {
       "modelo": "extra_trees",
@@ -2533,21 +2533,6 @@
       "risco": "estavel"
     },
     {
-      "modelo": "lstm",
-      "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 66,
-      "categorias_previstas": 6,
-      "entropia_previsoes": 0.9237,
-      "entropia_normalizada": 0.3573,
-      "categorias_efetivas": 1.897,
-      "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.8485,
-      "top_2_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_2_pct": 0.0606,
-      "concordancia_historico": 0.8485,
-      "risco": "estavel"
-    },
-    {
       "modelo": "etapa1_oficial",
       "categoria_historica": "Climatização > Ar condicionado central",
       "suporte": 45,
@@ -2604,6 +2589,21 @@
       "top_1_pct": 0.8529,
       "top_2_previsto": "Climatização > Ar condicionado split",
       "top_2_pct": 0.049,
+      "concordancia_historico": 0.8529,
+      "risco": "estavel"
+    },
+    {
+      "modelo": "lstm",
+      "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "suporte": 68,
+      "categorias_previstas": 6,
+      "entropia_previsoes": 0.9034,
+      "entropia_normalizada": 0.3495,
+      "categorias_efetivas": 1.8704,
+      "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_1_pct": 0.8529,
+      "top_2_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_2_pct": 0.0588,
       "concordancia_historico": 0.8529,
       "risco": "estavel"
     },
@@ -2684,21 +2684,6 @@
     },
     {
       "modelo": "random_forest",
-      "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 66,
-      "categorias_previstas": 3,
-      "entropia_previsoes": 0.5304,
-      "entropia_normalizada": 0.3346,
-      "categorias_efetivas": 1.4443,
-      "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.9091,
-      "top_2_previsto": "Hidrossanitária > Hidráulica",
-      "top_2_pct": 0.0455,
-      "concordancia_historico": 0.9091,
-      "risco": "estavel"
-    },
-    {
-      "modelo": "random_forest",
       "categoria_historica": "Estrutura Predial > Esquadrias, porta, portão e janelas",
       "suporte": 1018,
       "categorias_previstas": 15,
@@ -2710,6 +2695,21 @@
       "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
       "top_2_pct": 0.2033,
       "concordancia_historico": 0.722,
+      "risco": "estavel"
+    },
+    {
+      "modelo": "random_forest",
+      "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "suporte": 68,
+      "categorias_previstas": 3,
+      "entropia_previsoes": 0.5188,
+      "entropia_normalizada": 0.3273,
+      "categorias_efetivas": 1.4328,
+      "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_1_pct": 0.9118,
+      "top_2_previsto": "Hidrossanitária > Hidráulica",
+      "top_2_pct": 0.0441,
+      "concordancia_historico": 0.9118,
       "risco": "estavel"
     },
     {
@@ -2848,21 +2848,6 @@
       "risco": "estavel"
     },
     {
-      "modelo": "extra_trees",
-      "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 66,
-      "categorias_previstas": 3,
-      "entropia_previsoes": 0.4606,
-      "entropia_normalizada": 0.2906,
-      "categorias_efetivas": 1.3761,
-      "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.9242,
-      "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_2_pct": 0.0455,
-      "concordancia_historico": 0.9242,
-      "risco": "estavel"
-    },
-    {
       "modelo": "regressao_logistica",
       "categoria_historica": "Elétrica > Gerador",
       "suporte": 40,
@@ -2920,6 +2905,21 @@
       "top_2_previsto": "Projeto > Telecomunicações",
       "top_2_pct": 0.05,
       "concordancia_historico": 0.925,
+      "risco": "estavel"
+    },
+    {
+      "modelo": "extra_trees",
+      "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "suporte": 68,
+      "categorias_previstas": 3,
+      "entropia_previsoes": 0.4504,
+      "entropia_normalizada": 0.2841,
+      "categorias_efetivas": 1.3664,
+      "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_1_pct": 0.9265,
+      "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
+      "top_2_pct": 0.0441,
+      "concordancia_historico": 0.9265,
       "risco": "estavel"
     },
     {
@@ -3375,31 +3375,31 @@
     {
       "modelo": "sgd",
       "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 66,
+      "suporte": 68,
       "categorias_previstas": 3,
-      "entropia_previsoes": 0.3085,
-      "entropia_normalizada": 0.1946,
-      "categorias_efetivas": 1.2384,
+      "entropia_previsoes": 0.3014,
+      "entropia_normalizada": 0.1901,
+      "categorias_efetivas": 1.2323,
       "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.9545,
+      "top_1_pct": 0.9559,
       "top_2_previsto": "Hidrossanitária > Hidráulica",
-      "top_2_pct": 0.0303,
-      "concordancia_historico": 0.9545,
+      "top_2_pct": 0.0294,
+      "concordancia_historico": 0.9559,
       "risco": "estavel"
     },
     {
       "modelo": "regressao_logistica",
       "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 66,
+      "suporte": 68,
       "categorias_previstas": 5,
-      "entropia_previsoes": 0.4511,
-      "entropia_normalizada": 0.1943,
-      "categorias_efetivas": 1.367,
+      "entropia_previsoes": 0.4404,
+      "entropia_normalizada": 0.1897,
+      "categorias_efetivas": 1.357,
       "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.9394,
+      "top_1_pct": 0.9412,
       "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_2_pct": 0.0152,
-      "concordancia_historico": 0.9394,
+      "top_2_pct": 0.0147,
+      "concordancia_historico": 0.9412,
       "risco": "estavel"
     },
     {
@@ -3825,16 +3825,16 @@
     {
       "modelo": "linear_svc",
       "categoria_historica": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 66,
+      "suporte": 68,
       "categorias_previstas": 2,
-      "entropia_previsoes": 0.1133,
-      "entropia_normalizada": 0.1133,
-      "categorias_efetivas": 1.0817,
+      "entropia_previsoes": 0.1106,
+      "entropia_normalizada": 0.1106,
+      "categorias_efetivas": 1.0797,
       "top_1_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.9848,
+      "top_1_pct": 0.9853,
       "top_2_previsto": "Hidrossanitária > Hidráulica",
-      "top_2_pct": 0.0152,
-      "concordancia_historico": 0.9848,
+      "top_2_pct": 0.0147,
+      "concordancia_historico": 0.9853,
       "risco": "estavel"
     },
     {
