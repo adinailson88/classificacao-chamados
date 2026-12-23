@@ -1,74 +1,74 @@
 {
  "total_chamados": 14934,
- "com_conferencia_glpi": 14929,
- "verdade_glpi": 14306,
+ "com_conferencia_glpi": 14933,
+ "verdade_glpi": 14310,
  "verdade_manual": 623,
  "pendente_glpi_errado_sem_q": 0,
- "sem_conferencia": 5,
+ "sem_conferencia": 1,
  "correto_com_q_preenchida": 7,
  "errado_com_q_igual_a_c": 132,
  "por_modelo": {
   "naive_bayes": {
-   "correto": 10476,
+   "correto": 10480,
    "errado": 4453,
    "pendente": 0,
    "sem_predicao": 0,
-   "avaliados": 14929,
-   "acuracia": 0.7017
+   "avaliados": 14933,
+   "acuracia": 0.7018
   },
   "regressao_logistica": {
-   "correto": 11860,
-   "errado": 3069,
+   "correto": 11863,
+   "errado": 3070,
    "pendente": 0,
    "sem_predicao": 0,
-   "avaliados": 14929,
+   "avaliados": 14933,
    "acuracia": 0.7944
   },
   "linear_svc": {
-   "correto": 12136,
+   "correto": 12140,
    "errado": 2793,
    "pendente": 0,
    "sem_predicao": 0,
-   "avaliados": 14929,
-   "acuracia": 0.8129
+   "avaliados": 14933,
+   "acuracia": 0.813
   },
   "sgd": {
-   "correto": 11895,
+   "correto": 11899,
    "errado": 3034,
    "pendente": 0,
    "sem_predicao": 0,
-   "avaliados": 14929,
+   "avaliados": 14933,
    "acuracia": 0.7968
   },
   "extra_trees": {
-   "correto": 11748,
+   "correto": 11752,
    "errado": 3181,
    "pendente": 0,
    "sem_predicao": 0,
-   "avaliados": 14929,
-   "acuracia": 0.7869
+   "avaliados": 14933,
+   "acuracia": 0.787
   },
   "random_forest": {
-   "correto": 11586,
+   "correto": 11590,
    "errado": 3343,
    "pendente": 0,
    "sem_predicao": 0,
-   "avaliados": 14929,
+   "avaliados": 14933,
    "acuracia": 0.7761
   },
   "lstm": {
-   "correto": 10421,
-   "errado": 4508,
+   "correto": 10424,
+   "errado": 4509,
    "pendente": 0,
    "sem_predicao": 0,
-   "avaliados": 14929,
-   "acuracia": 0.698
+   "avaliados": 14933,
+   "acuracia": 0.6981
   },
   "transformer_ft": {
    "correto": 5738,
    "errado": 3769,
    "pendente": 0,
-   "sem_predicao": 5422,
+   "sem_predicao": 5426,
    "avaliados": 9507,
    "acuracia": 0.6036
   }
@@ -165,7 +165,7 @@
   "2018090213",
   "2018090215"
  ],
- "gerado_em": "23/12/2026 03:22",
+ "gerado_em": "23/12/2026 11:11",
  "aba": "CONFERENCIA_MULTIMODELO",
  "regra": "M='Correto' -> verdade = C; M='Errado' + Q preenchida -> verdade = Q; M='Errado' sem Q -> pendente; M vazio -> ignorado"
 }
