@@ -31,7 +31,7 @@
       "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
       "modelos": 8,
       "suporte_max": 34,
-      "entropia_media_normalizada": 0.6536,
+      "entropia_media_normalizada": 0.6547,
       "maior_risco": "alta_ambiguidade"
     },
     {
@@ -107,8 +107,8 @@
     {
       "categoria_historica": "Elétrica > Instalações elétricas",
       "modelos": 8,
-      "suporte_max": 989,
-      "entropia_media_normalizada": 0.4646,
+      "suporte_max": 990,
+      "entropia_media_normalizada": 0.4644,
       "maior_risco": "alta_ambiguidade"
     },
     {
@@ -285,16 +285,16 @@
     {
       "modelo": "lstm",
       "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 33,
+      "suporte": 34,
       "categorias_previstas": 16,
-      "entropia_previsoes": 3.5509,
-      "entropia_normalizada": 0.8877,
-      "categorias_efetivas": 11.7203,
+      "entropia_previsoes": 3.5,
+      "entropia_normalizada": 0.875,
+      "categorias_efetivas": 11.3136,
       "top_1_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.2727,
+      "top_1_pct": 0.2941,
       "top_2_previsto": "Estrutura Predial > Instalações Especiais (gás, ar comprimido, etc.)",
-      "top_2_pct": 0.1212,
-      "concordancia_historico": 0.2727,
+      "top_2_pct": 0.1176,
+      "concordancia_historico": 0.2941,
       "risco": "alta_ambiguidade"
     },
     {
@@ -463,6 +463,21 @@
       "risco": "alta_ambiguidade"
     },
     {
+      "modelo": "random_forest",
+      "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "suporte": 32,
+      "categorias_previstas": 7,
+      "entropia_previsoes": 2.2088,
+      "entropia_normalizada": 0.7868,
+      "categorias_efetivas": 4.6228,
+      "top_1_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
+      "top_1_pct": 0.4375,
+      "top_2_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_2_pct": 0.2188,
+      "concordancia_historico": 0.2188,
+      "risco": "alta_ambiguidade"
+    },
+    {
       "modelo": "naive_bayes",
       "categoria_historica": "TI / Dados / Rede > Ponto de rede / fibra ótica / Wi-fi",
       "suporte": 458,
@@ -505,21 +520,6 @@
       "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
       "top_2_pct": 0.2059,
       "concordancia_historico": 0.1765,
-      "risco": "alta_ambiguidade"
-    },
-    {
-      "modelo": "random_forest",
-      "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 31,
-      "categorias_previstas": 7,
-      "entropia_previsoes": 2.1894,
-      "entropia_normalizada": 0.7799,
-      "categorias_efetivas": 4.5611,
-      "top_1_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_1_pct": 0.4516,
-      "top_2_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_2_pct": 0.2258,
-      "concordancia_historico": 0.2258,
       "risco": "alta_ambiguidade"
     },
     {
@@ -703,6 +703,21 @@
       "risco": "alta_ambiguidade"
     },
     {
+      "modelo": "sgd",
+      "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "suporte": 31,
+      "categorias_previstas": 11,
+      "entropia_previsoes": 2.5878,
+      "entropia_normalizada": 0.748,
+      "categorias_efetivas": 6.0118,
+      "top_1_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_1_pct": 0.4839,
+      "top_2_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_2_pct": 0.129,
+      "concordancia_historico": 0.4839,
+      "risco": "alta_ambiguidade"
+    },
+    {
       "modelo": "random_forest",
       "categoria_historica": "Manutenção Preventiva > Telhados, calhas, rufos, etc.",
       "suporte": 44,
@@ -733,21 +748,6 @@
       "risco": "ambiguidade_moderada"
     },
     {
-      "modelo": "sgd",
-      "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 30,
-      "categorias_previstas": 10,
-      "entropia_previsoes": 2.4616,
-      "entropia_normalizada": 0.741,
-      "categorias_efetivas": 5.5083,
-      "top_1_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.5,
-      "top_2_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_2_pct": 0.1333,
-      "concordancia_historico": 0.5,
-      "risco": "alta_ambiguidade"
-    },
-    {
       "modelo": "naive_bayes",
       "categoria_historica": "Elétrica > Gerador",
       "suporte": 40,
@@ -760,6 +760,21 @@
       "top_2_previsto": "Climatização > Ar condicionado split",
       "top_2_pct": 0.225,
       "concordancia_historico": 0.0,
+      "risco": "alta_ambiguidade"
+    },
+    {
+      "modelo": "regressao_logistica",
+      "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "suporte": 31,
+      "categorias_previstas": 12,
+      "entropia_previsoes": 2.6523,
+      "entropia_normalizada": 0.7398,
+      "categorias_efetivas": 6.2868,
+      "top_1_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_1_pct": 0.4839,
+      "top_2_previsto": "Instalação de Acessórios e Mobiliário > Instalação/reparo de equipamentos (Suportes de TV, acessórios de banheiro e quadro branco)",
+      "top_2_pct": 0.129,
+      "concordancia_historico": 0.4839,
       "risco": "alta_ambiguidade"
     },
     {
@@ -778,19 +793,19 @@
       "risco": "alta_ambiguidade"
     },
     {
-      "modelo": "regressao_logistica",
+      "modelo": "naive_bayes",
       "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 30,
-      "categorias_previstas": 12,
-      "entropia_previsoes": 2.6365,
-      "entropia_normalizada": 0.7354,
-      "categorias_efetivas": 6.218,
-      "top_1_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.5,
-      "top_2_previsto": "Instalação de Acessórios e Mobiliário > Instalação/reparo de equipamentos (Suportes de TV, acessórios de banheiro e quadro branco)",
-      "top_2_pct": 0.1,
-      "concordancia_historico": 0.5,
-      "risco": "alta_ambiguidade"
+      "suporte": 32,
+      "categorias_previstas": 4,
+      "entropia_previsoes": 1.4778,
+      "entropia_normalizada": 0.7389,
+      "categorias_efetivas": 2.7852,
+      "top_1_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
+      "top_1_pct": 0.5938,
+      "top_2_previsto": "Climatização > Ar condicionado split",
+      "top_2_pct": 0.25,
+      "concordancia_historico": 0.0,
+      "risco": "ambiguidade_moderada"
     },
     {
       "modelo": "sgd",
@@ -821,21 +836,6 @@
       "top_2_pct": 0.1364,
       "concordancia_historico": 0.4318,
       "risco": "alta_ambiguidade"
-    },
-    {
-      "modelo": "naive_bayes",
-      "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 31,
-      "categorias_previstas": 4,
-      "entropia_previsoes": 1.4586,
-      "entropia_normalizada": 0.7293,
-      "categorias_efetivas": 2.7485,
-      "top_1_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_1_pct": 0.6129,
-      "top_2_previsto": "Climatização > Ar condicionado split",
-      "top_2_pct": 0.2258,
-      "concordancia_historico": 0.0,
-      "risco": "ambiguidade_moderada"
     },
     {
       "modelo": "lstm",
@@ -958,6 +958,21 @@
       "risco": "alta_ambiguidade"
     },
     {
+      "modelo": "extra_trees",
+      "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "suporte": 31,
+      "categorias_previstas": 9,
+      "entropia_previsoes": 2.236,
+      "entropia_normalizada": 0.7054,
+      "categorias_efetivas": 4.7108,
+      "top_1_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
+      "top_1_pct": 0.5161,
+      "top_2_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_2_pct": 0.1935,
+      "concordancia_historico": 0.1935,
+      "risco": "alta_ambiguidade"
+    },
+    {
       "modelo": "linear_svc",
       "categoria_historica": "Manutenção Preventiva > Esgoto",
       "suporte": 34,
@@ -970,21 +985,6 @@
       "top_2_previsto": "Hidrossanitária > Hidráulica",
       "top_2_pct": 0.3529,
       "concordancia_historico": 0.4118,
-      "risco": "alta_ambiguidade"
-    },
-    {
-      "modelo": "extra_trees",
-      "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 30,
-      "categorias_previstas": 8,
-      "entropia_previsoes": 2.0981,
-      "entropia_normalizada": 0.6994,
-      "categorias_efetivas": 4.2814,
-      "top_1_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_1_pct": 0.5333,
-      "top_2_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_2_pct": 0.2,
-      "concordancia_historico": 0.2,
       "risco": "alta_ambiguidade"
     },
     {
@@ -1153,21 +1153,6 @@
       "risco": "alta_ambiguidade"
     },
     {
-      "modelo": "linear_svc",
-      "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "suporte": 31,
-      "categorias_previstas": 8,
-      "entropia_previsoes": 1.9681,
-      "entropia_normalizada": 0.656,
-      "categorias_efetivas": 3.9126,
-      "top_1_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_1_pct": 0.5806,
-      "top_2_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-      "top_2_pct": 0.1935,
-      "concordancia_historico": 0.5806,
-      "risco": "ambiguidade_moderada"
-    },
-    {
       "modelo": "regressao_logistica",
       "categoria_historica": "Estrutura Predial > Telhados, calhas, rufos, etc.",
       "suporte": 216,
@@ -1241,6 +1226,21 @@
       "top_2_pct": 0.3409,
       "concordancia_historico": 0.4773,
       "risco": "alta_ambiguidade"
+    },
+    {
+      "modelo": "linear_svc",
+      "categoria_historica": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "suporte": 32,
+      "categorias_previstas": 8,
+      "entropia_previsoes": 1.9306,
+      "entropia_normalizada": 0.6435,
+      "categorias_efetivas": 3.8122,
+      "top_1_previsto": "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_1_pct": 0.5938,
+      "top_2_previsto": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
+      "top_2_pct": 0.1875,
+      "concordancia_historico": 0.5938,
+      "risco": "ambiguidade_moderada"
     },
     {
       "modelo": "extra_trees",
@@ -1334,21 +1334,6 @@
     },
     {
       "modelo": "lstm",
-      "categoria_historica": "Elétrica > Instalações elétricas",
-      "suporte": 989,
-      "categorias_previstas": 38,
-      "entropia_previsoes": 3.3001,
-      "entropia_normalizada": 0.6288,
-      "categorias_efetivas": 9.85,
-      "top_1_previsto": "Elétrica > Instalações elétricas",
-      "top_1_pct": 0.4459,
-      "top_2_previsto": "TI / Dados / Rede > Ponto de rede / fibra ótica / Wi-fi",
-      "top_2_pct": 0.093,
-      "concordancia_historico": 0.4459,
-      "risco": "alta_ambiguidade"
-    },
-    {
-      "modelo": "lstm",
       "categoria_historica": "Elétrica > Gerador",
       "suporte": 39,
       "categorias_previstas": 9,
@@ -1361,6 +1346,21 @@
       "top_2_pct": 0.1282,
       "concordancia_historico": 0.6154,
       "risco": "ambiguidade_moderada"
+    },
+    {
+      "modelo": "lstm",
+      "categoria_historica": "Elétrica > Instalações elétricas",
+      "suporte": 990,
+      "categorias_previstas": 38,
+      "entropia_previsoes": 3.298,
+      "entropia_normalizada": 0.6284,
+      "categorias_efetivas": 9.8353,
+      "top_1_previsto": "Elétrica > Instalações elétricas",
+      "top_1_pct": 0.4465,
+      "top_2_previsto": "TI / Dados / Rede > Ponto de rede / fibra ótica / Wi-fi",
+      "top_2_pct": 0.0929,
+      "concordancia_historico": 0.4465,
+      "risco": "alta_ambiguidade"
     },
     {
       "modelo": "naive_bayes",
@@ -1830,16 +1830,16 @@
     {
       "modelo": "naive_bayes",
       "categoria_historica": "Elétrica > Instalações elétricas",
-      "suporte": 988,
+      "suporte": 989,
       "categorias_previstas": 10,
-      "entropia_previsoes": 1.6994,
-      "entropia_normalizada": 0.5116,
-      "categorias_efetivas": 3.2476,
+      "entropia_previsoes": 1.6984,
+      "entropia_normalizada": 0.5113,
+      "categorias_efetivas": 3.2454,
       "top_1_previsto": "Elétrica > Instalações elétricas",
-      "top_1_pct": 0.6022,
+      "top_1_pct": 0.6026,
       "top_2_previsto": "Climatização > Ar condicionado split",
-      "top_2_pct": 0.1751,
-      "concordancia_historico": 0.6022,
+      "top_2_pct": 0.1749,
+      "concordancia_historico": 0.6026,
       "risco": "ambiguidade_moderada"
     },
     {
@@ -1905,31 +1905,31 @@
     {
       "modelo": "regressao_logistica",
       "categoria_historica": "Elétrica > Instalações elétricas",
-      "suporte": 987,
+      "suporte": 988,
       "categorias_previstas": 28,
-      "entropia_previsoes": 2.4083,
-      "entropia_normalizada": 0.501,
-      "categorias_efetivas": 5.3085,
+      "entropia_previsoes": 2.4066,
+      "entropia_normalizada": 0.5006,
+      "categorias_efetivas": 5.3021,
       "top_1_previsto": "Elétrica > Instalações elétricas",
-      "top_1_pct": 0.617,
+      "top_1_pct": 0.6174,
       "top_2_previsto": "Instalação de Acessórios e Mobiliário > Instalação/reparo de equipamentos (Suportes de TV, acessórios de banheiro e quadro branco)",
       "top_2_pct": 0.0547,
-      "concordancia_historico": 0.617,
+      "concordancia_historico": 0.6174,
       "risco": "ambiguidade_moderada"
     },
     {
       "modelo": "sgd",
       "categoria_historica": "Elétrica > Instalações elétricas",
-      "suporte": 985,
+      "suporte": 986,
       "categorias_previstas": 32,
-      "entropia_previsoes": 2.4931,
-      "entropia_normalizada": 0.4986,
-      "categorias_efetivas": 5.6299,
+      "entropia_previsoes": 2.4913,
+      "entropia_normalizada": 0.4983,
+      "categorias_efetivas": 5.6228,
       "top_1_previsto": "Elétrica > Instalações elétricas",
-      "top_1_pct": 0.6142,
+      "top_1_pct": 0.6146,
       "top_2_previsto": "TI / Dados / Rede > Ponto de rede / fibra ótica / Wi-fi",
       "top_2_pct": 0.0548,
-      "concordancia_historico": 0.6142,
+      "concordancia_historico": 0.6146,
       "risco": "ambiguidade_moderada"
     },
     {
@@ -2008,6 +2008,21 @@
       "risco": "ambiguidade_moderada"
     },
     {
+      "modelo": "random_forest",
+      "categoria_historica": "Elétrica > Instalações elétricas",
+      "suporte": 989,
+      "categorias_previstas": 18,
+      "entropia_previsoes": 2.0253,
+      "entropia_normalizada": 0.4857,
+      "categorias_efetivas": 4.0709,
+      "top_1_previsto": "Elétrica > Instalações elétricas",
+      "top_1_pct": 0.5935,
+      "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
+      "top_2_pct": 0.2002,
+      "concordancia_historico": 0.5935,
+      "risco": "ambiguidade_moderada"
+    },
+    {
       "modelo": "linear_svc",
       "categoria_historica": "Instalação de Acessórios e Mobiliário > Placas de identificação",
       "suporte": 59,
@@ -2020,21 +2035,6 @@
       "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
       "top_2_pct": 0.1186,
       "concordancia_historico": 0.7458,
-      "risco": "ambiguidade_moderada"
-    },
-    {
-      "modelo": "random_forest",
-      "categoria_historica": "Elétrica > Instalações elétricas",
-      "suporte": 988,
-      "categorias_previstas": 18,
-      "entropia_previsoes": 2.0219,
-      "entropia_normalizada": 0.4849,
-      "categorias_efetivas": 4.0611,
-      "top_1_previsto": "Elétrica > Instalações elétricas",
-      "top_1_pct": 0.5941,
-      "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_2_pct": 0.2004,
-      "concordancia_historico": 0.5941,
       "risco": "ambiguidade_moderada"
     },
     {
@@ -2160,16 +2160,16 @@
     {
       "modelo": "extra_trees",
       "categoria_historica": "Elétrica > Instalações elétricas",
-      "suporte": 987,
+      "suporte": 988,
       "categorias_previstas": 19,
-      "entropia_previsoes": 1.9808,
-      "entropia_normalizada": 0.4663,
-      "categorias_efetivas": 3.947,
+      "entropia_previsoes": 1.9795,
+      "entropia_normalizada": 0.466,
+      "categorias_efetivas": 3.9435,
       "top_1_previsto": "Elétrica > Instalações elétricas",
-      "top_1_pct": 0.612,
+      "top_1_pct": 0.6123,
       "top_2_previsto": "Estrutura Predial > Alvenaria / Pisos / Estrutura",
-      "top_2_pct": 0.1834,
-      "concordancia_historico": 0.612,
+      "top_2_pct": 0.1832,
+      "concordancia_historico": 0.6123,
       "risco": "ambiguidade_moderada"
     },
     {
@@ -2295,16 +2295,16 @@
     {
       "modelo": "linear_svc",
       "categoria_historica": "Elétrica > Instalações elétricas",
-      "suporte": 988,
+      "suporte": 989,
       "categorias_previstas": 27,
-      "entropia_previsoes": 2.0766,
-      "entropia_normalizada": 0.4367,
-      "categorias_efetivas": 4.2182,
+      "entropia_previsoes": 2.0751,
+      "entropia_normalizada": 0.4364,
+      "categorias_efetivas": 4.2138,
       "top_1_previsto": "Elétrica > Instalações elétricas",
-      "top_1_pct": 0.6791,
+      "top_1_pct": 0.6795,
       "top_2_previsto": "TI / Dados / Rede > Ponto de rede / fibra ótica / Wi-fi",
-      "top_2_pct": 0.0547,
-      "concordancia_historico": 0.6791,
+      "top_2_pct": 0.0546,
+      "concordancia_historico": 0.6795,
       "risco": "ambiguidade_moderada"
     },
     {
