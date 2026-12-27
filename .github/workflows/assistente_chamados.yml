@@ -11,7 +11,7 @@ on:
         description: "avaliar, sugerir ou comparar com os modelos do experimento"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, teto, proprio, proprio-nomes, proprio2-atuais-sorteio, proprio2-atuais-tempo, proprio2-segunda-sorteio, proprio2-segunda-tempo, tomada]
+        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, teto, proprio, proprio-nomes, proprio2-atuais-sorteio, proprio2-atuais-tempo, proprio2-segunda-sorteio, proprio2-segunda-tempo, tomada, agora-e-depois]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
@@ -66,6 +66,12 @@ jobs:
           if [ "$MODO" = "taxonomia" ]; then python -u -W ignore src/proposta_taxonomia.py; exit 0; fi
           if [ "$MODO" = "proposta" ]; then python -u -W ignore src/proposta_taxonomia.py --detalhe; exit 0; fi
           if [ "$MODO" = "teto" ]; then python -u -W ignore src/teto_categorias.py; exit 0; fi
+          if [ "$MODO" = "agora-e-depois" ]; then
+            git fetch -q --depth 1 origin 27fbd96d9a179a02e3919b5e9c5ecf879128131e
+            git show FETCH_HEAD:src/proposta_taxonomia.py > src/proposta_segunda.py
+            ARGS=(); if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
+            python -u -W ignore src/agora_e_depois.py "${ARGS[@]}"; exit 0
+          fi
           case "$MODO" in proprio2-*)
             # Regra da segunda proposta de nomes, sempre a mesma versao do ramo feat/nomes-categorias.
             git fetch -q --depth 1 origin 27fbd96d9a179a02e3919b5e9c5ecf879128131e
