@@ -17,6 +17,8 @@ import sys
 import unittest
 from pathlib import Path
 
+import gspread
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import classificacao_multimodelo as cm  # noqa: E402
@@ -40,7 +42,7 @@ class _Sh:
 
     def worksheet(self, _nome):
         if not self._existe:
-            raise KeyError("aba inexistente")
+            raise gspread.WorksheetNotFound("aba inexistente")
         return _Ws(self._c)
 
 

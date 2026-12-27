@@ -1,0 +1,82 @@
+name: Arquivar rodadas antigas da planilha
+
+# Leva rodadas antigas para a planilha de arquivo e enxuga as abas de origem.
+# Ver scripts/migracoes/arquivar_rodadas.py. Ordem: copiar, conferir, enxugar.
+# Sem aplicar=true nada e gravado. Uma vez por semana mede o uso de celulas e
+# falha (aviso por e-mail) quando passa de 80% do limite.
+
+on:
+  schedule:
+    - cron: "10 10 * * 1"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "medir, copiar, conferir ou enxugar"
+        type: choice
+        default: medir
+        options: [medir, copiar, conferir, enxugar]
+      carimbo:
+        description: "AAAAMMDD da copia no arquivo"
+        default: ""
+      abas:
+        description: "Limitar a estas abas, separadas por virgula (vazio = plano inteiro)"
+        default: ""
+      aplicar:
+        description: "Gravar de verdade"
+        type: boolean
+        default: false
+      confirmar:
+        description: "Digite ENXUGAR para apagar da origem o que ja esta no arquivo"
+        default: ""
+
+concurrency:
+  group: escrita-planilha
+  cancel-in-progress: false
+  queue: max
+
+permissions:
+  contents: read
+
+jobs:
+  arquivar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    # Segundo grupo: a classificacao multimodelo escreve CLASSIF__<modelo>.
+    concurrency:
+      group: multimodelo-pipeline
+      cancel-in-progress: false
+      queue: max
+    env:
+      SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
+      ARQUIVO_SPREADSHEET_ID: ${{ secrets.ARQUIVO_SPREADSHEET_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements-leves.txt
+      - name: Dependencias
+        run: python -m pip install --retries 5 --timeout 120 -r requirements-leves.txt
+      - name: Teste offline
+        run: python -m unittest discover -s tests -p "test_arquivar_rodadas.py" -t tests
+      - name: Recriar chave da conta de servico
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          if [ -z "$GCP_SA_KEY" ]; then echo "Secret GCP_SA_KEY ausente." >&2; exit 1; fi
+          printf '%s' "$GCP_SA_KEY" > credenciais_sa.json
+      - name: Executar
+        env:
+          MODO: ${{ github.event.inputs.modo || 'medir' }}
+          CARIMBO: ${{ github.event.inputs.carimbo }}
+          ABAS: ${{ github.event.inputs.abas }}
+          APLICAR: ${{ github.event.inputs.aplicar }}
+          CONFIRMAR: ${{ github.event.inputs.confirmar }}
+        run: |
+          ARGS=("$MODO" --carimbo "$CARIMBO" --abas "$ABAS" --confirmar "$CONFIRMAR")
+          if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
+          python -u scripts/migracoes/arquivar_rodadas.py "${ARGS[@]}"
+      - name: Remover credenciais
+        if: always()
+        run: rm -f credenciais_sa.json

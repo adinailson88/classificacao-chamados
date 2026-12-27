@@ -485,6 +485,9 @@ def main() -> int:
     # Abas multimodelo (nome literal). Exporta [] quando ainda nao materializado.
     for chave_json, nome_aba in _abas_multimodelo(config):
         dados = aba_para_objetos(sh, nome_aba) if nome_aba else []
+        if not dados and chave_json == "multimodelo_reclass_turnos":
+            print(f"{chave_json}: aba arquivada, ultimo resultado publicado mantido")
+            continue
         (SAIDA / f"{chave_json}.json").write_text(
             json.dumps(dados, ensure_ascii=False), encoding="utf-8")
         resumo["abas"][chave_json] = len(dados)
@@ -493,9 +496,13 @@ def main() -> int:
     # Resumo agregado da reclassificacao por modelo (abas RECLASS__*, sem texto).
     try:
         rr = exportar_reclass_resumo(sh, config)
-        (SAIDA / "reclass_resumo.json").write_text(json.dumps(rr, ensure_ascii=False), encoding="utf-8")
-        resumo["abas"]["reclass_resumo"] = len(rr.get("por_modelo", []))
-        print(f"reclass_resumo: {len(rr.get('por_modelo', []))} modelos")
+        if rr.get("por_modelo"):
+            (SAIDA / "reclass_resumo.json").write_text(json.dumps(rr, ensure_ascii=False), encoding="utf-8")
+            resumo["abas"]["reclass_resumo"] = len(rr["por_modelo"])
+            print(f"reclass_resumo: {len(rr['por_modelo'])} modelos")
+        else:
+            # RECLASS__* foram para a planilha de arquivo em 12/2026.
+            print("reclass_resumo: abas arquivadas, ultimo resultado publicado mantido")
     except Exception as e:  # noqa: BLE001
         print(f"reclass_resumo falhou: {type(e).__name__}: {e}", file=sys.stderr)
 
