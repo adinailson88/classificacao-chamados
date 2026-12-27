@@ -27,13 +27,17 @@ class TesteAgoraEDepois(unittest.TestCase):
             regs.append({"id": str(i), "titulo": t, "descricao": t, "titulo_osm": "", "descricao_osm": "", "historico": "", "local": "",
                          "abertura": datetime(2019, 1, 1) + timedelta(days=6 * i), "ordem": None})
             y.append(c)
-        resumo, categorias, chamados = ad.montar_abas(regs, y, [r["titulo"] for r in regs], ps, jobs=1)
+        resumo, categorias = ad.montar_abas(regs, y, [r["titulo"] for r in regs], ps, jobs=1)
         self.assertEqual(sum(r[5] for r in categorias), 400)
-        self.assertEqual(len(chamados), 400)
-        self.assertEqual(chamados[0][4], "Vai para outra categoria")
-        self.assertEqual({r[5] for r in chamados if r[2] == ELETRICA and r[3] == NOVO}, {TOMADA})
         self.assertEqual([r[0] for r in resumo], ["Como está hoje", "Como está hoje, com tomada separada", "Como ficaria", "Como ficaria, com tomada separada"])
         self.assertTrue(all(len(r) == len(ad.CAB_CATEGORIAS) for r in categorias) and all(len(r) == len(ad.CAB_RESUMO) for r in resumo))
+        prev = "Manutenção Preventiva > Climatização"
+        original = {str(i): c for i, c in enumerate(y)} | {"3": LUZ}
+        glpi = {str(i): c for i, c in enumerate(y)} | {"3": LUZ}
+        chamados, preventivas, trabalho = ad.montar_chamados(regs, y, original, glpi, ps)
+        self.assertEqual(trabalho, [["Preventivas", 99, 0, 1, 100], ["Demais", 100, 100, 100, 300], ["Total", 199, 100, 101, 400]])
+        self.assertEqual(preventivas[0], [LUZ, LUZ, prev, ad.UM_A_UM, 1, 0, 0, 1])
+        self.assertEqual({r[7] for r in chamados if r[5] == NOVO}, {TOMADA})
         self.assertNotIn("sala", str(categorias) + str(chamados))
 
 
