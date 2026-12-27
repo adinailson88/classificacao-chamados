@@ -46,7 +46,9 @@ class TestVisao(unittest.TestCase):
         s = io.StringIO()
         with contextlib.redirect_stdout(s):
             ca.comparar(regs, [T[i % 3][1] for i in range(120)], [str(i) for i in range(120)], jobs=1)
+            ca.comparar_retreino(regs, [T[i % 3][1] for i in range(120)], blocos=3, jobs=1)
         self.assertIn("1 dia, treino com tudo", s.getvalue())
+        self.assertIn("treino de 96 a 112", s.getvalue())
         self.assertNotIn("sala", s.getvalue())
 
 

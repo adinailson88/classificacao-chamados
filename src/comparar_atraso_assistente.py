@@ -93,6 +93,28 @@ def comparar(regs: list[dict], y: list[str], grupos: list[str], jobs: int = 4) -
             print(linha(f"{m}, no tempo, recentes", alvo[partes[6][1]], saidas[c, 6][m]))
 
 
+RETREINO = ("abertura, so titulo e descricao", "abertura, com o local", "1 dia, treino com 1 dia e com tudo")
+
+
+def comparar_retreino(regs: list[dict], y: list[str], blocos: int = 10, jobs: int = 4) -> None:
+    """Como no uso real: a cada bloco dos recentes, treina de novo com TODOS os anteriores."""
+    n, y = len(regs), np.array(y, dtype=object)
+    o = np.array(sorted(range(n), key=lambda i: regs[i]["abertura"]))
+    quando = np.array([r["abertura"].timestamp() for r in regs])
+    cortes = np.linspace(int(n * 0.8), n, blocos + 1).astype(int)
+    partes = [(o[:i], o[i:j]) for i, j in zip(cortes[:-1], cortes[1:])]
+    vis = {d: [visao(r, d) for r in regs] for d in (0, 1, None)}
+    print(f"retreino: {blocos} blocos de ~{len(partes[0][1])} chamados, treino de {len(partes[0][0])} a {len(partes[-1][0])}")
+    tarefas = [(c, p) for c in RETREINO for p in range(blocos)]
+    saidas = dict(zip(tarefas, Parallel(n_jobs=jobs)(delayed(rodar)(vis, c, y, quando, *partes[p]) for c, p in tarefas)))
+    alvo = y[o[cortes[0]:]]
+    maes = np.array([familia(c) for c in alvo], dtype=object)
+    for c in RETREINO:
+        print(f"\n== {c}, treinando com todos os anteriores")
+        for m in saidas[c, 0]:
+            print(linha(m, maes if m.split(" + ")[0] == "mae" else alvo, np.concatenate([saidas[c, p][m] for p in range(blocos)])))
+
+
 def montar(sh, hist, config) -> tuple[list[dict], list[str], list[str]]:
     glpi = {}
     for r in ac.ler_colunas(hist, "Chamados GLPI", ["ID Chamado", "DATA E HORA ABERTURA", "LOCALIZAÇÃO COMPLETA"]):
@@ -121,6 +143,7 @@ def montar(sh, hist, config) -> tuple[list[dict], list[str], list[str]]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--credenciais", default=None)
+    ap.add_argument("--retreino", action="store_true", help="treinar de novo a cada bloco, com todos os chamados anteriores")
     args = ap.parse_args()
     config = json.loads((planilha.RAIZ / "config_experimento.json").read_text(encoding="utf-8"))
     sh = planilha.abrir_planilha(planilha.id_planilha(config), args.credenciais)
@@ -130,7 +153,10 @@ def main() -> int:
     dif = np.array([(m[0][0] - r["abertura"]) / timedelta(hours=1) for r in regs if (m := mensagens(r["historico"]))])
     print(f"chamados={len(regs)} categorias={len(set(y))} horas ate a 1a mensagem: p5={np.percentile(dif, 5):.1f} mediana={np.median(dif):.1f} "
           f"antes_da_abertura={np.mean(dif < 0):.1%}")
-    comparar(regs, y, grupos)
+    if args.retreino:
+        comparar_retreino(regs, y)
+    else:
+        comparar(regs, y, grupos)
     return 0
 
 
