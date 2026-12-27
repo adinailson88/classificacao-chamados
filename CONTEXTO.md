@@ -69,6 +69,13 @@ Os JSONs são dinâmicos e devem ser conferidos por data de geração antes de q
     - `multimodelo_reclassificacao.yml` está desligado. Antes de religar, corrigir `ln` indefinido em `reclassificar_modelo` e a coluna lida por `ids_ja_reclass` (em `RECLASS__*` a coluna C é `linha_planilha` e o `id_chamado` está na D).
     - Toda segunda-feira `arquivar_rodadas.yml` mede o uso e falha acima de 80%.
 
+0.15. **EM USO DE TESTE desde 27/12/2026: assistente de chamados** (`src/assistente_chamados.py`, workflow `assistente_chamados.yml`, manual). Sugere categoria, local, chance de virar ordem e até 10 itens de composição para os chamados abertos, com alertas de risco, repetição e cadastro a conferir. Não participa do experimento dos modelos nem altera a planilha principal.
+    - Lê título e descrição do GLPI, a planilha Histórico (chamados, ordens, itens) e a Planilha Orçamentária 2026. Nome de requisitante não é lido. Colunas E e F (O.S.M.) não entram como texto, porque só existem depois da ordem.
+    - Grava só na planilha restrita do assistente (secret `ASSISTENTE_SPREADSHEET_ID`), com `aplicar=true`.
+    - Item casa pela descrição, sem o sufixo `AF_`, porque os códigos mudaram em 2023. Postos de trabalho ficam de fora.
+    - Preço é o da última coluna com INCC, menos o desconto da categoria, mais BDI de 20% em materiais ou 29% em serviços. A fórmula foi conferida nas ordens de 2024 a 2026.
+    - Teste em 2.986 chamados desde 05/05/2025, sem uso no treino (run 52052950345): categoria 75,5% (88,4% entre três), campus 84,3%, local 58,9% (72,8% entre três), virar ordem com AUC 0,841, algum item certo em 59,5% das ordens. Com confiança de pelo menos 0,95 o acerto é de 97,4% na categoria (46,7% dos chamados) e 97,3% no local (29,8%).
+
 0.2. **RESOLVIDO em 01/08/2026: coluna G realinhada.** Estava em `C == G` de 9,1% contra referencia de 67-71%. Rematerializada via `rematerializar_etapa1_oficial.yml` (backup em `BACKUP_ETAPA1_20260801_162324`) e repreenchida pela Etapa 1 sobre as 14.094 linhas atuais. Resultado medido: **`C == G` = 91,9%** e conflitos M+N de 7.469 para 351. A taxa ficou acima de 67-71% porque a coluna G e o modelo de PRODUCAO (LSTM+RF com `memoria_validada`), que reaproveita decisoes ja validadas — nao e *out-of-fold*; a referencia antiga era do LSTM OOF, comparacao indevida. Os 351 conflitos remanescentes sao vereditos da coluna N que se referiam ao G anterior; como a verdade nao usa mais N (ver `src/avaliacao_final.py --verdade glpi`), nao afetam metrica alguma.
 
 0.3. **RESOLVIDO em 01/08/2026: workflows de escrita reabilitados.** Os oito haviam sido desabilitados durante o diagnostico e voltaram ao ar apos o realinhamento de G.

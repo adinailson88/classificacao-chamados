@@ -54,6 +54,28 @@ class TestUtilidades(unittest.TestCase):
         self.assertEqual(a.riscos("trocar lampada"), [])
 
 
+class AbaFalsa:
+    def __init__(self, linhas):
+        self.linhas = linhas
+
+    def worksheet(self, _):
+        return self
+
+    def row_values(self, _):
+        return self.linhas[0]
+
+    def batch_get(self, faixas, **_):
+        return [[[r[ord(f[0]) - 65]] for r in self.linhas[1:]] for f in faixas]
+
+
+class TestLeitura(unittest.TestCase):
+    def test_cabecalho_ignora_maiusculas_e_espacos(self):
+        aba = AbaFalsa([[" ITEM", "Categoria", "PREÇO"], ["1", "MATERIAIS", 5]])
+        self.assertEqual(a.ler_colunas(aba, "ORSE", ["PREÇO", "CATEGORIA"]), [{"PREÇO": 5, "CATEGORIA": "MATERIAIS"}])
+        with self.assertRaises(RuntimeError):
+            a.ler_colunas(aba, "ORSE", ["UNIDADE"])
+
+
 class TestMontagem(unittest.TestCase):
     def test_postos_ficam_de_fora_e_quantidade_soma(self):
         r = {"Categoria Licitação": "MATERIAIS", "Descrição": "Lâmpada LED", "Qtd": 2, "Unidade": "un", "ID Chamado": 7.0}
@@ -85,7 +107,7 @@ class TestModelos(unittest.TestCase):
     def test_sugestao_alerta_e_preco(self):
         chamados, itens, ordens = base()
         for i, c in enumerate(chamados[-3:]):
-            c["status"] = "processando atribuido"
+            c["status"] = ("processando atribuido", "em atendimento planejado", "novo")[i]
         chamados[-1].update(categoria_glpi="Elétrica", local="Campus A > Bloco 1")
         cat = {"carga de gas r410": {"codigo": "C1", "descricao": "Carga", "unidade": "UN", "habilitado": True, "preco": 10.0}}
         linhas, comp = a.sugerir(chamados, itens, ordens, {}, cat)

@@ -36,7 +36,7 @@ from sklearn.svm import LinearSVC
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import planilha  # noqa: E402
 
-ABERTOS = ("novo", "processando", "pendente")
+ABERTOS = ("novo", "processando", "em atendimento", "pendente")
 POSTO = "postos de trabalho"
 # Contrato vigente: preco da tabela x (1 - desconto) x (1 + BDI da categoria).
 BDI = {"materiais": 0.20, "servicos": 0.29}
@@ -97,11 +97,12 @@ def riscos(texto: str) -> list[str]:
 def ler_colunas(sh, aba: str, nomes: list[str]) -> list[dict[str, Any]]:
     """Le so as colunas pedidas, pelo cabecalho. Nome de requisitante nao entra."""
     ws = planilha._com_retry(lambda: sh.worksheet(aba), rotulo=f"abrir {aba}")
-    cab = [str(c).strip() for c in planilha._com_retry(lambda: ws.row_values(1), rotulo=f"cabecalho {aba}")]
-    faltam = [n for n in nomes if n not in cab]
+    # Maiusculas e acentos variam entre as tabelas de preco.
+    cab = [norm(c) for c in planilha._com_retry(lambda: ws.row_values(1), rotulo=f"cabecalho {aba}")]
+    faltam = [n for n in nomes if norm(n) not in cab]
     if faltam:
         raise RuntimeError(f"{aba}: colunas ausentes {faltam}")
-    letras = [planilha._coluna_letra(cab.index(n) + 1) for n in nomes]
+    letras = [planilha._coluna_letra(cab.index(norm(n)) + 1) for n in nomes]
     blocos = planilha._com_retry(
         lambda: ws.batch_get([f"{c}2:{c}" for c in letras], value_render_option="UNFORMATTED_VALUE"),
         rotulo=f"ler {aba}")
@@ -423,6 +424,8 @@ def carregar(config: dict, credenciais: str | None):
     print(f"chamados={len(chamados)} com_descricao={sum(bool(c['descricao']) for c in chamados)} "
           f"abertos={sum(c['status'].startswith(ABERTOS) for c in chamados)} com_ordem={len(so & ids)} "
           f"com_itens={len(set(mi) & ids)} composicoes={len(cat)} habilitadas={sum(v['habilitado'] for v in cat.values())}")
+    print(f"situacoes={dict(Counter(c['status'] for c in chamados).most_common(12))} "
+          f"mais_recente={max(c['data'] for c in chamados):%d/%m/%Y}")
     vistos = {d for v in mi.values() for d in v}
     print(f"itens distintos no historico={len(vistos)} encontrados na tabela atual={len(vistos & set(cat))}")
     return chamados, mi, so, dict(resumos), cat
