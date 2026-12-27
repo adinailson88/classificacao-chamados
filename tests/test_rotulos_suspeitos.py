@@ -26,7 +26,7 @@ class TesteRotulosSuspeitos(unittest.TestCase):
         z = np.array(z, dtype=object)
         z[0], z[41] = "Manutenção Preventiva > Bomba", "Estrutura > Porta"
         with mock.patch.object(rs, "LIMITE", 0.5):
-            L, R, conta = rs.montar_lista(regs, list(z), z, [r["titulo"] for r in regs], {"0": "Mantida na conferência"}, lambda c: c)
+            L, R, conta = rs.montar_lista(regs, list(z), z, [r["titulo"] for r in regs], {"0": "Mantida na conferência"})
         por = {r[1]: r for r in L}
         self.assertTrue({"0", "41"} <= set(por))
         self.assertLessEqual(len(L), 4)
@@ -35,6 +35,9 @@ class TesteRotulosSuspeitos(unittest.TestCase):
         self.assertTrue(all(len(r) == len(rs.CAB) and "feito" not in r[4] and not r[4].startswith("Descrição") for r in L))
         self.assertEqual(sum(r[4] for r in R), len(L))
         self.assertEqual(conta["alta"] + conta["media"], len(L))
+
+    def test_so_o_nome_nao_e_regra(self):
+        self.assertEqual(rs.principal(["A", "A", "A", "B"], ["A novo", "A novo", "B", "B"]), {"A": "A novo", "B": "B"})
 
     def test_prioridade_e_trava(self):
         self.assertEqual(rs.prioridade(0.9, "A", Counter(A=6, B=4)), "Alta")

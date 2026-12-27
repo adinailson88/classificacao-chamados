@@ -78,9 +78,17 @@ def prioridade(conf: float, indicada: str, v: Counter, limite: float = LIMITE) -
     return "Alta" if conf >= limite and comum else "Média" if conf >= limite or comum else ""
 
 
-def montar_lista(regs, y, z, grupos, conferencia: dict, propor) -> tuple[list, list, dict]:
+def principal(y, z) -> dict:
+    """Para onde vai a maior parte de cada categoria de hoje; sair disso foi a regra, e nao so o nome."""
+    conta: dict = {}
+    for a, b in zip(y, z):
+        conta.setdefault(a, Counter())[b] += 1
+    return {a: c.most_common(1)[0][0] for a, c in conta.items()}
+
+
+def montar_lista(regs, y, z, grupos, conferencia: dict) -> tuple[list, list, dict]:
     quem, conf = indicar(regs, z, grupos)
-    alvos = np.flatnonzero(quem != z)
+    alvos, maior = np.flatnonzero(quem != z), principal(y, z)
     linhas = []
     for i, v in zip(alvos, votos(regs, z, grupos, alvos)):
         p = prioridade(conf[i], quem[i], v)
@@ -88,7 +96,7 @@ def montar_lista(regs, y, z, grupos, conferencia: dict, propor) -> tuple[list, l
             continue
         a, b = familia(z[i]) == PREVENTIVA, familia(quem[i]) == PREVENTIVA
         tipo = "Preventiva ou corretiva" if a != b else "Mesmo grupo" if familia(z[i]) == familia(quem[i]) else "Outro grupo"
-        origem = "Regra do cenário novo" if propor(y[i]) != z[i] else conferencia.get(regs[i]["id"], "")
+        origem = "Regra do cenário novo" if maior[y[i]] != z[i] else conferencia.get(regs[i]["id"], "")
         linhas.append([p, regs[i]["id"], regs[i]["abertura"].year, limpo(regs[i]["titulo"], 160), limpo(so_pedido(regs[i]["descricao"]).removeprefix("Descrição - "), 300),
                        y[i], z[i], quem[i], round(float(conf[i]), 4), v[quem[i]], tipo, origem, "Pendente", ""])
     pares = Counter((r[6], r[7]) for r in linhas)
@@ -119,10 +127,9 @@ def main() -> int:
     z = cm.cenarios(regs, y, ps)[0][cm.DEPOIS]
     fica = [i for i, c in enumerate(z) if c is not None]
     regs, y, grupos, z = [regs[i] for i in fica], [y[i] for i in fica], [grupos[i] for i in fica], z[fica]
-    # Troca so de nome nao conta como mudanca feita pela regra.
-    so_nome = {cm.MATERIAIS: cm.ESTOQUE, ps.PROJETO: cm.cp.ELABORAR}
-    linhas, resumo, conta = montar_lista(regs, y, z, grupos, conferencia, lambda c: so_nome.get(ps.propor(c), ps.propor(c)))
+    linhas, resumo, conta = montar_lista(regs, y, z, grupos, conferencia)
     print("SUSPEITOS " + json.dumps(conta, ensure_ascii=False))
+    print("PRINCIPAL " + json.dumps({a: b for a, b in principal(y, z).items() if a != b}, ensure_ascii=False))
     for n, c in (("TIPO", 10), ("ORIGEM", 11), ("ANO", 2)):
         print(f"{n} " + json.dumps(sorted(Counter(f"{r[0]} {r[c]}" for r in linhas).items()), ensure_ascii=False))
     for r in resumo[:25]:
