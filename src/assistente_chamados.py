@@ -97,11 +97,12 @@ def riscos(texto: str) -> list[str]:
 def ler_colunas(sh, aba: str, nomes: list[str]) -> list[dict[str, Any]]:
     """Le so as colunas pedidas, pelo cabecalho. Nome de requisitante nao entra."""
     ws = planilha._com_retry(lambda: sh.worksheet(aba), rotulo=f"abrir {aba}")
-    cab = [str(c).strip() for c in planilha._com_retry(lambda: ws.row_values(1), rotulo=f"cabecalho {aba}")]
-    faltam = [n for n in nomes if n not in cab]
+    # Maiusculas e acentos variam entre as tabelas de preco.
+    cab = [norm(c) for c in planilha._com_retry(lambda: ws.row_values(1), rotulo=f"cabecalho {aba}")]
+    faltam = [n for n in nomes if norm(n) not in cab]
     if faltam:
         raise RuntimeError(f"{aba}: colunas ausentes {faltam}")
-    letras = [planilha._coluna_letra(cab.index(n) + 1) for n in nomes]
+    letras = [planilha._coluna_letra(cab.index(norm(n)) + 1) for n in nomes]
     blocos = planilha._com_retry(
         lambda: ws.batch_get([f"{c}2:{c}" for c in letras], value_render_option="UNFORMATTED_VALUE"),
         rotulo=f"ler {aba}")
