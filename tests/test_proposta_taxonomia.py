@@ -1,6 +1,7 @@
 """Proposta de categorias, com dados inventados."""
 import contextlib
 import io
+import json
 import sys
 import unittest
 from datetime import datetime, timedelta
@@ -48,6 +49,12 @@ class TestProposta(unittest.TestCase):
         with contextlib.redirect_stdout(s):
             pt.comparar(regs, [T[i % 5][1] for i in range(150)], [str(i) for i in range(150)], jobs=1)
             pt.detalhar(regs, [T[i % 5][1] for i in range(150)], [str(i) for i in range(150)], jobs=1)
+            pt.avaliar_nomes(regs, [T[i % 5][1] for i in range(150)], [str(i) for i in range(150)], jobs=1)
+        linhas = [json.loads(x.split(" ", 1)[1]) for x in s.getvalue().splitlines() if x.startswith(("ATUAL ", "NOVO "))]
+        self.assertEqual(sum(x["n"] for x in linhas if "acerto" in x), sum(x["n"] for x in linhas if "acerto" not in x))
+        for x in linhas:
+            if "acerto" in x:
+                self.assertLessEqual(x["acerto"] + sum(q for _, q in x["erros"]), 1.001)
         self.assertIn("atual lido nos nomes novos", s.getvalue())
         self.assertIn("proposta, por mae", s.getvalue())
         self.assertIn("regra trocou", s.getvalue())

@@ -325,15 +325,56 @@ def detalhar(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 3) -> None:
                 print(f"    {f[:90]:<90} {media([f1_score(k, saidas[c, i][nome][0] == f, zero_division=0) for i, k in enumerate(s)]):.3f} | {media([k.sum() for k in s]):.0f}")
 
 
+def avaliar_nomes(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 3) -> None:
+    """Cada nome em porcentagem, nos mesmos sorteios de `detalhar`.
+
+    O F1 de antes, para comparar com a proposta, e o do modelo atual lido nos nomes
+    novos, com as categorias ja juntas. O de depois usa o gabarito trocado pela regra.
+    """
+    y, titulos = np.array(y, dtype=object), [r["titulo"] for r in regs]
+    juntas = np.array([ler_nova(propor(c)) for c in y], dtype=object)
+    segunda = np.array([nova(c, t) for c, t in zip(y, titulos)], dtype=object)
+    partes = [ca.sortear(y, grupos, s, True) for s in sementes]
+    vis, campos = [visao(r, 0) for r in regs], ca.CENARIOS["abertura, so titulo e descricao"][0]
+
+    def rodada(a, b):
+        V = Vetores(campos)
+        X = V.fit_transform([vis[k] for k in a])
+        T = V.transform([vis[k] for k in b])
+        return [Hierarquia(peso="balanced").treinar(X, z[a]).prever(T, True) for z in (y, segunda)]
+
+    saidas = Parallel(n_jobs=jobs)(delayed(rodada)(a, b) for a, b in partes)
+    real = np.concatenate([y[b] for _, b in partes])
+    lido = np.concatenate([s[0] for s in saidas])
+
+    def f1(alvo, prev, c):
+        return float(np.mean([f1_score(a == c, p == c, zero_division=0) for a, p in zip(alvo, prev)]))
+
+    antes = [np.array([ler_nova(propor(c)) for c in s[0]], dtype=object) for s in saidas]
+    print(f"NOMES chamados={len(y)} sorteios={len(sementes)} acerto_atual={np.mean(real == lido):.4f}")
+    for c in sorted(set(y)):
+        k = real == c
+        erros = Counter(lido[k & (lido != c)]).most_common(3)
+        print("ATUAL " + json.dumps({"nome": c, "n": round(k.sum() / len(partes), 1), "acerto": round(float(np.mean(lido[k] == c)), 4),
+                                    "f1": round(f1([y[b] for _, b in partes], [s[0] for s in saidas], c), 4),
+                                    "erros": [[d, round(q / k.sum(), 4)] for d, q in erros]}, ensure_ascii=False))
+    for c in sorted(set(segunda)):
+        print("NOVO " + json.dumps({"nome": c, "n": round(np.mean([np.sum(segunda[b] == c) for _, b in partes]), 1),
+                                   "n_juntas": round(np.mean([np.sum(juntas[b] == c) for _, b in partes]), 1),
+                                   "f1_juntas": round(f1([juntas[b] for _, b in partes], antes, c), 4) if c in set(juntas) else None,
+                                   "f1": round(f1([segunda[b] for _, b in partes], [s[1] for s in saidas], c), 4)}, ensure_ascii=False))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--credenciais", default=None)
     ap.add_argument("--detalhe", action="store_true", help="70/30 sorteado, por mae e por filha")
+    ap.add_argument("--nomes", action="store_true", help="acerto, destino dos erros e F1 de cada nome")
     args = ap.parse_args()
     config = json.loads((planilha.RAIZ / "config_experimento.json").read_text(encoding="utf-8"))
     sh = planilha.abrir_planilha(planilha.id_planilha(config), args.credenciais)
     hist = planilha.abrir_planilha(os.environ["HISTORICO_SPREADSHEET_ID"], args.credenciais)
-    (detalhar if args.detalhe else comparar)(*ca.montar(sh, hist, config))
+    (avaliar_nomes if args.nomes else detalhar if args.detalhe else comparar)(*ca.montar(sh, hist, config))
     return 0
 
 
