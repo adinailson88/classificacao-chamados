@@ -67,10 +67,10 @@ def cenarios(regs, y, ps) -> tuple[dict, np.ndarray, list]:
     return {AGORA: z, SEM: sem, COM: com}, das_duas, motivo
 
 
-def medir(regs, y, grupos, alvos, das_duas, jobs: int = 4) -> tuple[list, list, list]:
+def medir(regs, y, grupos, alvos, das_duas, jobs: int = 4, base: str = AGORA, final: str = COM) -> tuple[list, list, list]:
     y, o, n = np.array(y, dtype=object), np.argsort([r["abertura"].timestamp() for r in regs], kind="stable"), len(y)
     tem = {m: np.array([v is not None for v in z]) for m, z in alvos.items()}
-    conta = {m: v & tem[COM] for m, v in tem.items()}
+    conta = {m: v & tem[final] for m, v in tem.items()}
     partes = [ca.sortear(y, grupos, s, True) for s in (1, 2, 3)] + [(o[: int(n * i)], o[int(n * i): int(n * f)]) for i, f in JANELAS]
     partes = [(np.asarray(a), np.asarray(b)) for a, b in partes]
     vis = [visao(r, 0) for r in regs]
@@ -93,13 +93,13 @@ def medir(regs, y, grupos, alvos, das_duas, jobs: int = 4) -> tuple[list, list, 
         resumo.append([m, len({v for v in z if v is not None}), int(conta[m].sum()),
                        *(round(float(v), 4) for v in (L[:3, 0].mean(), L[:3, 1].mean(), L[3:, 0].mean(), L[3:, 1].mean(), L[:3, 2].mean(), L[3:, 2].mean(), L[:3, 3].mean()))])
         pares.append([m, *(round(float(v), 4) for v in L[:, 2])])
-    recebe = Counter(c for c, d, s in zip(alvos[COM], das_duas, tem[COM]) if d and s)
+    recebe = Counter(c for c, d, s in zip(alvos[final], das_duas, tem[final]) if d and s)
 
     def f1(m, c):
         v = [f1_score((alvos[m][b] == c)[conta[m][b]], (s[m] == c)[conta[m][b]], zero_division=0) for (_, b), s in zip(partes[:3], S)]
         return round(float(np.mean(v)), 4) if (alvos[m] == c).any() else ""
 
-    categorias = [[c, q, f1(AGORA, c), f1(COM, c), round(float(np.mean([np.sum(alvos[COM][b] == c) for _, b in partes[:3]])), 1)] for c, q in recebe.most_common()]
+    categorias = [[c, q, f1(base, c), f1(final, c), round(float(np.mean([np.sum(alvos[final][b] == c) for _, b in partes[:3]])), 1)] for c, q in recebe.most_common()]
     return resumo, categorias, pares
 
 
