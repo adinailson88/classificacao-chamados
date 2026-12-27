@@ -11,7 +11,7 @@ on:
         description: "avaliar, sugerir ou comparar com os modelos do experimento"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, teto]
+        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, teto, proprio, proprio-nomes]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
@@ -42,6 +42,9 @@ jobs:
           cache-dependency-path: requirements-leves.txt
       - name: Dependencias
         run: python -m pip install --retries 5 --timeout 120 -r requirements-leves.txt
+      - name: Rede neural (so CPU)
+        if: startsWith(inputs.modo, 'proprio')
+        run: python -m pip install --retries 5 --timeout 300 torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
       - name: Teste offline
         run: python -m unittest discover -s tests -p "test_assistente_chamados.py" -t tests
       - name: Recriar chave da conta de servico
@@ -63,6 +66,8 @@ jobs:
           if [ "$MODO" = "taxonomia" ]; then python -u -W ignore src/proposta_taxonomia.py; exit 0; fi
           if [ "$MODO" = "proposta" ]; then python -u -W ignore src/proposta_taxonomia.py --detalhe; exit 0; fi
           if [ "$MODO" = "teto" ]; then python -u -W ignore src/teto_categorias.py; exit 0; fi
+          if [ "$MODO" = "proprio" ]; then python -u -W ignore src/modelo_proprio.py; exit 0; fi
+          if [ "$MODO" = "proprio-nomes" ]; then python -u -W ignore src/modelo_proprio.py --nomes-novos; exit 0; fi
           ARGS=("$MODO")
           if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
           python -u src/assistente_chamados.py "${ARGS[@]}"
