@@ -37,7 +37,10 @@ class TestProposta(unittest.TestCase):
         s = io.StringIO()
         with contextlib.redirect_stdout(s):
             pt.comparar(regs, [T[i % 5][1] for i in range(150)], [str(i) for i in range(150)], jobs=1)
+            pt.detalhar(regs, [T[i % 5][1] for i in range(150)], [str(i) for i in range(150)], jobs=1)
         self.assertIn("atual lido nos nomes novos", s.getvalue())
+        self.assertIn("proposta, por mae", s.getvalue())
+        self.assertIn("regra trocou", s.getvalue())
         self.assertIn("recentes   treino coerente", s.getvalue())
         self.assertNotIn("sala", s.getvalue())
 

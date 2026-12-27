@@ -22,7 +22,7 @@ from sklearn.metrics import accuracy_score, cohen_kappa_score, f1_score
 import assistente_chamados as ac
 import comparar_atraso_assistente as ca
 import planilha
-from hierarquia_categorias import Hierarquia, No
+from hierarquia_categorias import Hierarquia, No, familia
 from visao_chamado import Vetores, visao
 
 EP, EL, HI, MP = "Estrutura Predial > ", "Elétrica > ", "Hidrossanitária > ", "Manutenção Preventiva > "
@@ -165,14 +165,73 @@ def comparar(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 4) -> None:
                 print(f"  {nome:<10} {k:<17} {m:<17} {medidas(y[b], v[m])} f1_alvenaria={f[0]:.3f} f1_instalacao={f[1]:.3f}")
 
 
+def detalhar(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 3) -> None:
+    """70% sorteados para treinar e 30% para testar, atual contra proposta, por mae e por filha."""
+    y, titulos = np.array(y, dtype=object), [r["titulo"] for r in regs]
+    novos = np.array([propor(c) for c in y], dtype=object)
+    objeto = np.array([pelo_objeto(c, t) for c, t in zip(y, titulos)], dtype=object)
+    alvos = {"nomes atuais": y, "proposta": objeto}
+    partes = [ca.sortear(y, grupos, s, True) for s in sementes]
+    cenarios = ("abertura, so titulo e descricao", "chamado encerrado, tudo escrito (teto)")
+
+    def rodada(cenario, a, b):
+        campos, treinos, resposta = ca.CENARIOS[cenario]
+        V = Vetores(campos)
+        X = V.fit_transform([visao(regs[k], d) for d in treinos for k in a])
+        T = V.transform([visao(regs[k], resposta) for k in b])
+        saida = {}
+        for nome, z in alvos.items():
+            h = Hierarquia(peso="balanced").treinar(X, np.concatenate([z[a]] * len(treinos)))
+            saida[nome] = (h.prever(T, True), h.prever_mae(T), h.prever_filha(T, [familia(c) for c in z[b]]))
+        return saida
+
+    tarefas = [(c, i) for c in cenarios for i in range(len(partes))]
+    saidas = dict(zip(tarefas, Parallel(n_jobs=jobs)(delayed(rodada)(c, *partes[i]) for c, i in tarefas)))
+    a, b = partes[0]
+    print(f"chamados={len(y)} treino={len(a)} teste={len(b)} media de {len(sementes)} sorteios, mae depois filha")
+
+    def media(valores):
+        return float(np.mean([v for v in valores if v == v] or [np.nan]))
+
+    for c in cenarios:
+        print(f"\n#### {c}")
+        for nome, z in alvos.items():
+            r = [(z[b], *saidas[c, i][nome]) for i, (_, b) in enumerate(partes)]
+            maes = [np.array([familia(v) for v in p], dtype=object) for p, *_ in r]
+            print(f"  {nome:<13} acerto={media([accuracy_score(p, q) for p, q, _, _ in r]):.3f} kappa={media([cohen_kappa_score(p, q) for p, q, _, _ in r]):.3f} "
+                  f"f1_ponderado={media([f1_score(p, q, average='weighted', zero_division=0) for p, q, _, _ in r]):.3f} "
+                  f"f1_macro={media([f1_score(p, q, average='macro', zero_division=0) for p, q, _, _ in r]):.3f} "
+                  f"mae={media([accuracy_score(m, q) for m, (_, _, q, _) in zip(maes, r)]):.3f} "
+                  f"filha_com_mae_certa={media([accuracy_score(p, q) for p, _, _, q in r]):.3f}")
+        # Sem os chamados que a regra trocou, ela nao pode favorecer a si mesma.
+        for i in (0, 1):
+            corte = [(objeto[b] == novos[b]) == (i == 0) for _, b in partes]
+            v = [(accuracy_score(objeto[b][k], saidas[c, j]["proposta"][0][k]),
+                  accuracy_score(objeto[b][k], [propor(x) for x in saidas[c, j]["nomes atuais"][0][k]]), k.sum())
+                 for j, ((_, b), k) in enumerate(zip(partes, corte)) if k.any()]
+            if v:
+                print(f"  chamados que a regra {'nao trocou' if i == 0 else 'trocou':<10} proposta={media([x[0] for x in v]):.3f} "
+                      f"atual lido nos nomes novos={media([x[1] for x in v]):.3f} n~{media([x[2] for x in v]):.0f}")
+        for nome, z in alvos.items():
+            print(f"\n  == {nome}, por mae (f1 | n medio no teste)")
+            for m in sorted({familia(v) for v in z}):
+                s = [np.array([familia(v) == m for v in z[b]]) for _, b in partes]
+                print(f"    {m[:60]:<60} {media([f1_score(k, saidas[c, i][nome][1] == m, zero_division=0) for i, k in enumerate(s)]):.3f} | {media([k.sum() for k in s]):.0f}")
+            print(f"  == {nome}, por filha (f1 | n medio no teste)")
+            for f in sorted(set(z)):
+                s = [z[b] == f for _, b in partes]
+                print(f"    {f[:90]:<90} {media([f1_score(k, saidas[c, i][nome][0] == f, zero_division=0) for i, k in enumerate(s)]):.3f} | {media([k.sum() for k in s]):.0f}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--credenciais", default=None)
+    ap.add_argument("--detalhe", action="store_true", help="70/30 sorteado, por mae e por filha")
     args = ap.parse_args()
     config = json.loads((planilha.RAIZ / "config_experimento.json").read_text(encoding="utf-8"))
     sh = planilha.abrir_planilha(planilha.id_planilha(config), args.credenciais)
     hist = planilha.abrir_planilha(os.environ["HISTORICO_SPREADSHEET_ID"], args.credenciais)
-    comparar(*ca.montar(sh, hist, config))
+    (detalhar if args.detalhe else comparar)(*ca.montar(sh, hist, config))
     return 0
 
 
