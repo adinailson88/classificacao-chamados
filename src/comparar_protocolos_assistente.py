@@ -28,7 +28,8 @@ import assistente_chamados as ac  # noqa: E402
 import construir_grupos_textuais as cgt  # noqa: E402
 import modelos_zoo as zoo  # noqa: E402
 import planilha  # noqa: E402
-from tipo_manutencao import CORRETIVA, PREVENTIVA, tipo_manutencao  # noqa: E402
+from hierarquia_categorias import Hierarquia  # noqa: E402
+from tipo_manutencao import CORRETIVA, PREVENTIVA, familia, tipo_manutencao  # noqa: E402
 
 
 CORTE_TREINO, CORTE_VALIDA = 0.7, 0.8
@@ -63,7 +64,7 @@ def rodar_experimento(treino, y, teste) -> dict:
     return {"geral": np.asarray(m.predict_score(teste)[0], dtype=object)}
 
 
-def rodar_assistente(treino, y, teste, peso) -> dict:
+def rodar_assistente(treino, y, teste, peso, y_teste) -> dict:
     """Quatro treinos do pedido: cada categoria, so preventiva, so corretiva e geral."""
     y = np.asarray(y, dtype=object)
     vet = ac.vetorizador()
@@ -74,9 +75,12 @@ def rodar_assistente(treino, y, teste, peso) -> dict:
     so_prev, resto = _svm(X[prev], y[prev], peso), _svm(X[~prev], y[~prev], peso)
     so_corr = _svm(X[tipos == CORRETIVA], y[tipos == CORRETIVA], peso)
     porta = _svm(X, prev.astype(int), None)
+    h = Hierarquia(peso=peso).treinar(X, y)
+    maes = [familia(c) for c in y_teste]
     # LinearSVC treina um detector sim/nao por categoria; D > 0 e a resposta de cada um.
     return {"geral": geral.predict(T), "restrito": com_restricao(porta, so_prev, resto, T), "prev": so_prev.predict(T),
             "corr": so_corr.predict(T), "porta": porta.predict(T).astype(bool),
+            "hier": h.prever(T, True), "hier_solta": h.prever(T, False), "mae": h.prever_mae(T), "filha": h.prever_filha(T, maes),
             "detector": (geral.classes_, geral.decision_function(T) > 0)}
 
 
@@ -101,7 +105,7 @@ def comparar(regs: list[dict], y: list[str], grupos: list[str], ordem: list[int]
                ("assistente", rodar_assistente, "ass", (None,)), ("assistente equilibrado", rodar_assistente, "ass", ("balanced",))]
     tarefas = [(r, p) for r in rodadas for p in range(len(partes))]
     saidas = Parallel(n_jobs=jobs)(
-        delayed(f)([textos[c][k] for k in partes[p][0]], y[partes[p][0]], [textos[c][k] for k in partes[p][1]], *extra)
+        delayed(f)([textos[c][k] for k in partes[p][0]], y[partes[p][0]], [textos[c][k] for k in partes[p][1]], *extra, *([y[partes[p][1]]] if extra else []))
         for (_, f, c, extra), p in tarefas)
     por = {(r[0], p): s for (r, p), s in zip(tarefas, saidas)}
 
@@ -114,7 +118,8 @@ def comparar(regs: list[dict], y: list[str], grupos: list[str], ordem: list[int]
     prev, corr = tipos == PREVENTIVA, tipos == CORRETIVA
     for nome, *_ in rodadas:
         print(f"\n== {nome}")
-        for chave, rotulo in (("geral", "geral livre"), ("restrito", "geral com restricao")):
+        for chave, rotulo in (("geral", "geral livre"), ("restrito", "geral com restricao"),
+                              ("hier", "mae depois filha"), ("hier_solta", "mae x filha")):
             if chave not in por[nome, 0]:
                 continue
             v = juntar(nome, chave)
@@ -124,6 +129,17 @@ def comparar(regs: list[dict], y: list[str], grupos: list[str], ordem: list[int]
             print(linha(f"{rotulo}, no tempo, recentes", y[recentes], por[nome, 6][chave]))
             q = por[nome, 6][chave]
             print(f"    troca entre preventiva e o resto nos recentes: {np.mean(e_preventiva(q) != prev[recentes]):.2%}")
+        if "mae" in por[nome, 0]:
+            maes = np.array([familia(c) for c in y], dtype=object)
+            vm, vf = juntar(nome, "mae"), juntar(nome, "filha")
+            print(linha("so a mae, sorteado", maes, vm))
+            print(linha("so a mae, no tempo, recentes", maes[recentes], por[nome, 6]["mae"]))
+            print("  filha com a mae certa (acerto e f1 sorteado | acerto no tempo | recentes)")
+            for m in sorted(set(maes)):
+                s, k = maes == m, maes[recentes] == m
+                certo = np.mean(por[nome, 6]["filha"][k] == y[recentes][k]) if k.any() else float("nan")
+                print(f"    {m[:48]:<48} n={s.sum():<5} filhas={len(set(y[s])):<3} mae_f1={f1_score(maes == m, vm == m, zero_division=0):.3f} "
+                      f"filha={np.mean(vf[s] == y[s]):.3f} f1_macro={f1_score(y[s], vf[s], average='macro', zero_division=0):.3f} | {certo:.3f} | {k.sum()}")
         for chave, rotulo, m in (("prev", "so preventiva", prev), ("corr", "so corretiva", corr)):
             if chave in por[nome, 0]:
                 v = juntar(nome, chave)
