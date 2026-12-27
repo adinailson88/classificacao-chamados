@@ -40,6 +40,25 @@ class TestProposta(unittest.TestCase):
         self.assertEqual(pt.coerente(pt.ALVENARIA, "piso tátil"), pt.ALVENARIA)
         self.assertEqual(pt.coerente(pt.INSTALACAO, "suporte de tv"), pt.INSTALACAO)
 
+    def test_categoria_original_vem_da_copia_anterior(self):
+        o, f = pt.categoria_original({"1": "B", "2": "B", "3": "B", "4": "A"}, {"1": "A"}, {"2": "A", "4": "Z"}, {"1", "2", "3"})
+        self.assertEqual(o, {"1": "A", "2": "A", "4": "A"})
+        self.assertEqual(f["alterado sem copia anterior, fora"], 1)
+
+    def test_correcao_e_cruzamento(self):
+        T = [("Trocar quadro branco", pt.ALVENARIA, pt.INSTALACAO), ("Lampada queimada", pt.EL + "Iluminação", pt.EL + "Iluminação"), ("Ventilador parado", pt.TOMADAS, pt.TOMADAS)]
+        regs = [{"titulo": f"{T[i % 3][0]} sala {i}", "descricao": "favor", "historico": "", "titulo_osm": "", "descricao_osm": "", "local": "A > B",
+                 "abertura": datetime(2025, 1, 1) + timedelta(days=i), "ordem": None, "ref": T[i % 3][2]} for i in range(120)]
+        y, s = [T[i % 3][1] for i in range(120)], io.StringIO()
+        with contextlib.redirect_stdout(s):
+            pt.medir_correcao(regs, y)
+            pt.cruzar_rotulos(regs, y, [str(i) for i in range(120)], jobs=1)
+        linhas = [x.split(" ", 1) for x in s.getvalue().splitlines()]
+        alv = next(d for d in (json.loads(b) for a, b in linhas if a == "ORIGINAL") if d["nome"] == pt.ALVENARIA)
+        self.assertEqual((alv["original"], alv["mantidos"], alv["foi_para"]), (40, 0, [[pt.INSTALACAO, 40]]))
+        self.assertEqual(sum(a == "CRUZADO" for a, _ in linhas), 4)
+        self.assertNotIn("sala", s.getvalue())
+
     def test_relatorio(self):
         T = [("Trocar quadro branco", pt.ALVENARIA), ("Lampada queimada", pt.EL + "Iluminação"), ("Suporte de tv", pt.INSTALACAO),
              ("Piso quebrado", pt.ALVENARIA), ("Preventiva mensal gerador", pt.MP + "Gerador")]

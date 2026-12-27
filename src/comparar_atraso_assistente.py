@@ -199,7 +199,7 @@ def _macro(p, q) -> float:
     return f1_score(p, q, average="macro", zero_division=0)
 
 
-def montar(sh, hist, config) -> tuple[list[dict], list[str], list[str]]:
+def montar(sh, hist, config, minimo: int = 5) -> tuple[list[dict], list[str], list[str]]:
     glpi = {}
     for r in ac.ler_colunas(hist, "Chamados GLPI", ["ID Chamado", "DATA E HORA ABERTURA", "LOCALIZAÇÃO COMPLETA"]):
         glpi.setdefault(ac.chave(r["ID Chamado"]), r)
@@ -215,12 +215,12 @@ def montar(sh, hist, config) -> tuple[list[dict], list[str], list[str]]:
         if not ref or abertura is None:
             continue
         datas = ordens.get(i, [])
-        regs.append({"titulo": r["titulo"], "descricao": r["descricao_glpi"], "titulo_osm": r["titulo_osm"], "descricao_osm": r["descricao_osm"],
+        regs.append({"id": i, "titulo": r["titulo"], "descricao": r["descricao_glpi"], "titulo_osm": r["titulo_osm"], "descricao_osm": r["descricao_osm"],
                      "historico": historico.get(i, ""), "local": glpi[i]["LOCALIZAÇÃO COMPLETA"], "abertura": abertura, "ref": ref,
                      "ordem": max(datas) if datas and all(datas) else None,
                      "grupo": cgt.hash_grupo([cgt.normalizar_texto(r[c]) for c in cgt.CAMPOS_TEXTUAIS])})
     cont = Counter(r["ref"] for r in regs)
-    regs = [r for r in regs if cont[r["ref"]] >= 5]
+    regs = [r for r in regs if cont[r["ref"]] >= minimo]
     return regs, [r["ref"] for r in regs], [r["grupo"] for r in regs]
 
 

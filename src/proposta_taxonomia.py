@@ -409,17 +409,104 @@ def rodadas(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 3) -> None:
                     "vem_de": Counter(y[z == c]).most_common(4)}, ensure_ascii=False))
 
 
+def categoria_original(atual: dict, snapshot: dict, corte: dict, alterados: set) -> tuple[dict, Counter]:
+    """Categoria de antes da correcao. A coluna C ja vem corrigida nos chamados alterados no GLPI."""
+    saida, fonte = {}, Counter()
+    for i, c in atual.items():
+        if snapshot.get(i):
+            saida[i], f = snapshot[i], "copia de 04/09/2026"
+        elif i in alterados and corte.get(i):
+            saida[i], f = corte[i], "corte de 30/10/2026"
+        elif i in alterados:
+            f = "alterado sem copia anterior, fora"
+        else:
+            saida[i], f = c, "coluna C, nunca alterado"
+        fonte[f] += 1
+    return saida, fonte
+
+
+def ler_originais(sh, config) -> dict:
+    def col(aba, chave, valor):
+        return {ac.chave(r[chave]): planilha.normalizar_categoria(str(r[valor] or "").strip()) for r in ac.ler_colunas(sh, aba, [chave, valor]) if r[chave]}
+
+    atual = col(config["aba_principal"], "ID Chamado", "CATEGORIA COMPLETA")
+    snapshot, corte = col("SNAPSHOT_ETAPA_1", "id_chamado", "categoria_original"), col("CORTE_B_20261030", "id_chamado", "categoria_historica")
+    alterados = {ac.chave(r["ID Chamado"]) for r in ac.ler_colunas(sh, "REGISTRO_ALTERACOES_GLPI", ["ID Chamado"]) if r["ID Chamado"]}
+    saida, fonte = categoria_original(atual, snapshot, corte, alterados)
+    muda = [i for i in atual if snapshot.get(i) and snapshot[i] != atual[i]]
+    print("FONTES " + json.dumps({"atual": len(atual), "snapshot": len(snapshot), "alterados": len(alterados), "fonte": fonte,
+                                 "C diferente da copia": len(muda), "destes, no registro de alteracoes": sum(i in alterados for i in muda)}, ensure_ascii=False))
+    return saida
+
+
+def medir_correcao(regs, y) -> None:
+    """O quanto cada nome foi confirmado por quem corrigiu, e para onde foi o que mudou."""
+    y, ref = np.array(y, dtype=object), np.array([r["ref"] for r in regs], dtype=object)
+    ano = np.array([r["abertura"].year for r in regs])
+    print("CORRECAO " + json.dumps({"n": len(y), "corrigidos": int(np.sum(y != ref)), "por_ano": {
+        int(a): [int(np.sum(ano == a)), int(np.sum((ano == a) & (y != ref)))] for a in sorted(set(ano))}}, ensure_ascii=False))
+    for c in sorted(set(y) | set(ref)):
+        k, v = y == c, ref == c
+        print("ORIGINAL " + json.dumps({"nome": c, "original": int(k.sum()), "corrigido": int(v.sum()), "mantidos": int((k & v).sum()),
+                                       "foi_para": Counter(ref[k & ~v]).most_common(4), "veio_de": Counter(y[v & ~k]).most_common(4)}, ensure_ascii=False))
+    citadas = [palavras_citadas(r["titulo"]) for r in regs]
+    faixa = ["ate 2018" if a <= 2018 else "2019 a 2021" if a <= 2021 else "2022 a 2024" if a <= 2024 else "2025 e 2026" for a in ano]
+    for g in ("obj ventilador", "camera", "fixar", "obj assento", "obj tomada", "obj lampada", "goteira"):
+        for f in sorted(set(faixa)):
+            k = [i for i in range(len(y)) if g in citadas[i] and faixa[i] == f and not y[i].startswith(MP)]
+            if k:
+                print("USO " + json.dumps({"grupo": g, "periodo": f, "n": len(k), "chamados": faixa.count(f), "original": Counter(y[k]).most_common(6),
+                                          "corrigido": Counter(ref[k]).most_common(6)}, ensure_ascii=False))
+
+
+def cruzar_rotulos(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 3) -> None:
+    """Treina com a categoria original ou com a corrigida e confere contra as duas."""
+    y, ref = np.array(y, dtype=object), np.array([r["ref"] for r in regs], dtype=object)
+    partes = [ca.sortear(y, grupos, s, True) for s in sementes]
+    vis, campos = [visao(r, 0) for r in regs], ca.CENARIOS["abertura, so titulo e descricao"][0]
+
+    def rodada(a, b):
+        V = Vetores(campos)
+        X = V.fit_transform([vis[k] for k in a])
+        T = V.transform([vis[k] for k in b])
+        return {n: Hierarquia(peso="balanced").treinar(X, z[a]).prever(T, True) for n, z in (("original", y), ("corrigida", ref))}
+
+    saidas = Parallel(n_jobs=jobs)(delayed(rodada)(a, b) for a, b in partes)
+    for t in ("original", "corrigida"):
+        for g, z in (("original", y), ("corrigida", ref)):
+            print("CRUZADO " + json.dumps({"treino": t, "gabarito": g, "acerto": round(float(np.mean([np.mean(s[t] == z[b]) for (_, b), s in zip(partes, saidas)])), 4),
+                                          "f1_macro": round(float(np.mean([f1_score(z[b], s[t], average="macro", zero_division=0) for (_, b), s in zip(partes, saidas)])), 4)}))
+    k = [(y != ref)[b] for _, b in partes]
+    print("CORRIGIDOS_NO_TESTE " + json.dumps({"n": round(np.mean([x.sum() for x in k]), 1), **{
+        t: {g: round(float(np.mean([np.mean(s[t][x] == z[b][x]) for x, (_, b), s in zip(k, partes, saidas)])), 4) for g, z in (("original", y), ("corrigida", ref))}
+        for t in ("original", "corrigida")}}))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--credenciais", default=None)
     ap.add_argument("--detalhe", action="store_true", help="70/30 sorteado, por mae e por filha")
     ap.add_argument("--nomes", action="store_true", help="acerto, destino dos erros e F1 de cada nome")
     ap.add_argument("--rodadas", action="store_true", help="palavras por nome e medida das candidatas de cada rodada")
+    ap.add_argument("--original", action="store_true", help="usa a categoria de antes da correcao; sozinho, mede a correcao")
     args = ap.parse_args()
     config = json.loads((planilha.RAIZ / "config_experimento.json").read_text(encoding="utf-8"))
     sh = planilha.abrir_planilha(planilha.id_planilha(config), args.credenciais)
     hist = planilha.abrir_planilha(os.environ["HISTORICO_SPREADSHEET_ID"], args.credenciais)
-    (rodadas if args.rodadas else avaliar_nomes if args.nomes else detalhar if args.detalhe else comparar)(*ca.montar(sh, hist, config))
+    medida = rodadas if args.rodadas else avaliar_nomes if args.nomes else detalhar if args.detalhe else comparar
+    if not args.original:
+        medida(*ca.montar(sh, hist, config))
+        return 0
+    original = ler_originais(sh, config)
+    regs = [r for r in ca.montar(sh, hist, config, 0)[0] if original.get(r["id"])]
+    cont = Counter(original[r["id"]] for r in regs)
+    regs = [r for r in regs if cont[original[r["id"]]] >= 5]
+    y, grupos = [original[r["id"]] for r in regs], [r["grupo"] for r in regs]
+    if args.rodadas or args.nomes or args.detalhe:
+        medida(regs, y, grupos)
+    else:
+        medir_correcao(regs, y)
+        cruzar_rotulos(regs, y, grupos)
     return 0
 
 

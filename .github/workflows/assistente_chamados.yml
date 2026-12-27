@@ -11,7 +11,7 @@ on:
         description: "avaliar, sugerir ou comparar com os modelos do experimento"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, nomes, rodadas]
+        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, nomes, rodadas, original, original_nomes, original_rodadas, original_proposta]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
@@ -64,6 +64,10 @@ jobs:
           if [ "$MODO" = "proposta" ]; then python -u -W ignore src/proposta_taxonomia.py --detalhe; exit 0; fi
           if [ "$MODO" = "nomes" ]; then python -u -W ignore src/proposta_taxonomia.py --nomes; exit 0; fi
           if [ "$MODO" = "rodadas" ]; then python -u -W ignore src/proposta_taxonomia.py --rodadas; exit 0; fi
+          if [ "$MODO" = "original" ]; then python -u -W ignore src/proposta_taxonomia.py --original; exit 0; fi
+          if [ "$MODO" = "original_nomes" ]; then python -u -W ignore src/proposta_taxonomia.py --original --nomes; exit 0; fi
+          if [ "$MODO" = "original_rodadas" ]; then python -u -W ignore src/proposta_taxonomia.py --original --rodadas; exit 0; fi
+          if [ "$MODO" = "original_proposta" ]; then python -u -W ignore src/proposta_taxonomia.py --original --detalhe; exit 0; fi
           ARGS=("$MODO")
           if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
           python -u src/assistente_chamados.py "${ARGS[@]}"
