@@ -21,7 +21,7 @@ class TestePioresCasos(unittest.TestCase):
             regs.append({"id": str(i), "titulo": t, "descricao": t, "titulo_osm": "", "descricao_osm": "", "historico": "", "local": "",
                          "abertura": datetime(2018, 1, 1) + timedelta(days=9 * i), "ordem": None})
             y.append(c)
-        ps = types.SimpleNamespace(objeto_citado=lambda t: ("piso", B) if "piso" in t else ("sem objeto", None))
+        ps = types.SimpleNamespace(PISO=B, objeto_citado=lambda t: ("piso", B) if "piso" in t else ("sem objeto", None))
         z = np.array(y, dtype=object)
         prev = pc.responder(regs, z, [r["titulo"] for r in regs], jobs=1)
         self.assertFalse(any(p is None for p in prev))

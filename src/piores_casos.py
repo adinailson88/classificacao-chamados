@@ -75,7 +75,7 @@ def dissecar(regs, y, z, prev, ps, corte: float = 0.75) -> tuple[list, list, lis
         erra = k[prev[k] != c]
         casos.append([c, len(k), round(1 - len(erra) / len(k), 4), round(float(f1[c]), 4), lista(Counter(y[k]), len(k)), lista(Counter(prev[erra]), len(k)),
                       lista(Counter(z[puxa]), len(puxa)), *(int(np.sum((ano[k] >= a) & (ano[k] <= b))) for _, a, b in PERIODOS),
-                      round(float(np.mean([ps.objeto_citado(titulo[i])[1] is None for i in k])), 4), round(float(np.mean([len(titulo[i].split()) <= 2 for i in k])), 4)])
+                      round(float(np.mean([ps.objeto_citado(titulo[i])[1] is None for i in k])), 4) if c == ps.PISO else "", round(float(np.mean([len(titulo[i].split()) <= 2 for i in k])), 4)])
         dentro = Counter(w for i in k for w in termos[i])
         fortes = [(w, q) for w, q in dentro.items() if q >= max(4, 0.03 * len(k)) and q / total[w] >= 2 * len(k) / len(z)]
         for w, q in sorted(fortes, key=lambda x: -x[1])[:15]:
