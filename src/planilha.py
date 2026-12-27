@@ -299,6 +299,21 @@ def ler_valores(ws, range_a1: str = "A:M") -> list[list[Any]]:
         tentativas=5, base=30, rotulo="ler_valores")
 
 
+def ler_coluna_ids_gravados(sh, aba: str, range_a1: str = "C:C") -> list[list[Any]]:
+    """Coluna de ids de uma aba de resultado; [] SOMENTE se a aba nao existe.
+
+    Falha de leitura (429, 5xx, rede) sobe para quem chamou depois dos retries.
+    Devolver vazio nesse caso faria a base inteira parecer pendente, ser refeita
+    e ACRESCENTADA a aba, o que levou a planilha a 96% do limite de celulas
+    entre outubro e dezembro de 2026.
+    """
+    try:
+        ws = _com_retry(lambda: sh.worksheet(aba), base=30, rotulo=f"abrir {aba}")
+    except gspread.WorksheetNotFound:
+        return []
+    return ler_valores(ws, range_a1)
+
+
 def ler_historico_combinado(sh, aba_historico: str,
                             arquivo_csv: str | Path | None = None,
                             range_a1: str = "A:X") -> list[list[Any]]:

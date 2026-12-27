@@ -166,11 +166,8 @@ def carregar_classif(sh, aba: str, limiar: float | None = None,
 
 
 def ids_ja_reclass(sh, aba: str) -> set[str]:
-    """Ids ja reclassificados. A coluna C da aba RECLASS_ e o id_chamado."""
-    try:
-        vals = sh.worksheet(aba).get_values("C:C", value_render_option="UNFORMATTED_VALUE")
-    except Exception:  # noqa: BLE001
-        return set()
+    """Ids ja reclassificados. Falha de leitura sobe; so aba ausente da vazio."""
+    vals = pl.ler_coluna_ids_gravados(sh, aba)
     feitas = set()
     for r in vals[1:]:
         i = dv._normalizar_id(r[0] if r else "")  # noqa: SLF001

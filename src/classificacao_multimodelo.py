@@ -103,11 +103,11 @@ def ids_ja_classificados(sh, aba: str) -> set[str]:
     chamado. Como a leitura monta {id_chamado: categoria}, a segunda venceu, e
     ela havia sido treinada com a conferencia humana no treino, elevando o
     acerto validado de 0,7958 para 0,9816.
+
+    Falha de leitura NAO devolve vazio: a excecao sobe e o modelo e pulado nesta
+    execucao (ver `planilha.ler_coluna_ids_gravados`).
     """
-    try:
-        vals = sh.worksheet(aba).get_values("C:C", value_render_option="UNFORMATTED_VALUE")
-    except Exception:  # noqa: BLE001
-        return set()
+    vals = pl.ler_coluna_ids_gravados(sh, aba)
     feitos = set()
     for r in vals[1:]:
         bruto = r[0] if r else ""
