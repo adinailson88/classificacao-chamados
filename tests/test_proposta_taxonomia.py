@@ -23,6 +23,16 @@ class TestProposta(unittest.TestCase):
         for c in ("Hidráulica", "Esgoto", "Telhados, calhas, rufos, etc.", "Iluminação"):
             for t in ("quadro branco", "goteira", "camera", "limpeza de reservatório"):
                 self.assertTrue(pt.pelo_objeto(pt.MP + c, t).startswith(pt.MP))
+                self.assertTrue(pt.nova(pt.MP + c, t + " porta ventilador").startswith(pt.MP))
+
+    def test_vale_o_primeiro_objeto(self):
+        for titulo, destino in (("Assento do vaso quebrado", pt.ASSENTO), ("Tampa de vaso sanitário", pt.ASSENTO), ("Porta e parede", pt.propor(pt.EP + "Esquadrias, porta, portão e janelas")),
+                                ("Parede ao lado da porta", pt.PISO), ("Tampa da caixa de esgoto", pt.PISO), ("Exaustor da capela", pt.VENTILADOR), ("Placa de forro caiu", pt.EP + "Forro"),
+                                ("Quadro de energia", pt.propor(pt.TOMADAS)), ("Quadro da sala", pt.ASSENTO), ("Vaso solto", pt.propor(pt.HIDRAULICA)), ("Pedido de serviço", pt.PISO)):
+            self.assertEqual(pt.nova(pt.ALVENARIA, titulo), destino, titulo)
+        self.assertEqual(pt.nova(pt.TOMADAS, "Instalar ventilador"), pt.VENTILADOR)
+        self.assertEqual(pt.nova(pt.TOMADAS, "Porta sem tomada"), pt.propor(pt.TOMADAS))
+        self.assertEqual(pt.aberta(pt.ALVENARIA, "Piso solto"), pt.EP + "Piso, rampa, escada e calçada")
 
     def test_coerente_so_usa_nomes_atuais(self):
         self.assertEqual(pt.coerente(pt.ALVENARIA, "suporte de tv"), pt.INSTALACAO)
@@ -41,6 +51,7 @@ class TestProposta(unittest.TestCase):
         self.assertIn("atual lido nos nomes novos", s.getvalue())
         self.assertIn("proposta, por mae", s.getvalue())
         self.assertIn("regra trocou", s.getvalue())
+        self.assertIn("metade nao olhada", s.getvalue())
         self.assertIn("recentes   treino coerente", s.getvalue())
         self.assertNotIn("sala", s.getvalue())
 

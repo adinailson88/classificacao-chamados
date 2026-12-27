@@ -10,10 +10,12 @@ So le a planilha e imprime agregados.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
 import sys
+from collections import Counter
 
 import numpy as np
 from joblib import Parallel, delayed
@@ -102,6 +104,70 @@ def pelo_objeto(categoria: str, titulo: str) -> str:
     return propor(categoria)
 
 
+# Segunda proposta (27/12/2026): abre "Piso, parede, tampa e bancada".
+HIDRAULICA, LUZ, SPLIT = HI + "Hidráulica", EL + "Iluminação", "Climatização > Ar condicionado split"
+PISO = EP + "Piso, parede, bancada e tampa de caixa"
+VENTILADOR = "Climatização > Ventilador e exaustor"
+ASSENTO = FIXAR.replace(" e prateleira", ", prateleira e assento de vaso")
+RENOMEIA = {propor(ALVENARIA): PISO, FIXAR: ASSENTO}
+_ELETRICO = r"(?! (de )?(energia|distribuicao|eletric|forca|comando|luz|disjuntor))"
+# Vale o objeto citado primeiro no titulo. Os tres primeiros grupos ficam na categoria.
+OBJETOS = [(k, d, re.compile(rf"\b({v})\b")) for k, d, v in (
+    ("piso", PISO, r"pisos?|ceramic\w+|azulejos?|rodape|granilite|rampas?|escadas?|degraus?|pavimen\w+|calcad\w+|concreto|cimentad\w+"),
+    ("parede", PISO, r"paredes?|reboco|alvenaria|divisorias?|rachadur\w+|trinc\w+|fissur\w+|muros?|furos?|pilar\w*|bancadas?|granitos?|marmore|barras?|corrimao\w*|guarda corpo"),
+    ("tampa", PISO, r"caixas? de passagem|(tampas?|grelhas?) (de |da |do |das |dos )*(caixas?|ferro|concreto|bueiros?|esgoto|passagem|inspecao)|grelhas?|bueiros?|canaletas?"),
+    ("assento", ASSENTO, r"(tampas?|assentos?) (de |da |do |das |dos |para )*(vasos?|sanitari\w+|privada)|assentos?"),
+    ("ventilador", VENTILADOR, r"ventilador\w*|exaust\w+|coifas?|capelas?"),
+    ("porta", propor(EP + "Esquadrias, porta, portão e janelas"),
+     r"portas?|portao|portoes|janelas?|fechaduras?|macanetas?|vidros?|mola|cabines?|box|persianas?|cortinas?|cadeados?|cancela|grades?|cercas?|alambrado"),
+    ("vaso", propor(HIDRAULICA), r"vasos?|sanitarios? (quebrad|solt|entup)\w*|privada|pias?|torneiras?|vazamentos?|sifao|ralos?|descarga|chuveiros?|bebedouros?|entup\w+"),
+    ("placa", PLACA, r"placas?(?! (de )?(forro|gesso|solar|rede|video))|banners?|identificac\w+|adesiv\w+|sinaliz\w+"),
+    ("quadro", ASSENTO, rf"quadros?{_ELETRICO}|fixac\w+|fixar|pendurar|parafusar|ganchos?"),
+    ("forro", EP + "Forro", r"forros?|teto|gesso"),
+    ("mofo", GOTEIRA, r"mofo|umidade"),
+    ("lampada", propor(LUZ), r"lampadas?|luminarias?|refletor\w*|iluminacao"),
+    ("tomada", propor(TOMADAS), r"tomadas?|energia|eletric\w+|disjuntor\w*"),
+    ("externa", "Área Externa e Ambiental > Poda, roçagem, drenagem e área externa", r"arvores?|grama|jardim|poda|rocagem|estradas?|estacionamento|meliponario"),
+    ("outro setor", FORA, r"impressora\w*|computador\w*|telefon\w+|dedetiz\w+"))]
+
+
+def objeto_citado(titulo: str) -> tuple[str, str | None]:
+    t = ac.norm(titulo)
+    achados = [(m.start(), i) for i, (_, _, r) in enumerate(OBJETOS) if (m := r.search(t))]
+    return OBJETOS[min(achados)[1]][:2] if achados else ("sem objeto", None)
+
+
+def ler_nova(categoria_proposta: str) -> str:
+    return RENOMEIA.get(categoria_proposta, categoria_proposta)
+
+
+def nova(categoria: str, titulo: str) -> str:
+    """Proposta de hoje mais a abertura da categoria civil. Preventiva nunca sai de preventiva."""
+    hoje = pelo_objeto(categoria, titulo)
+    if categoria.startswith(MP):
+        return hoje
+    k, destino = objeto_citado(titulo)
+    if k == "ventilador" and categoria in (ALVENARIA, TOMADAS, INSTALACAO, SPLIT):
+        return VENTILADOR
+    if k == "assento" and categoria == HIDRAULICA:
+        return ASSENTO
+    if hoje == propor(ALVENARIA) and destino:
+        return destino
+    return ler_nova(hoje)
+
+
+def aberta(categoria: str, titulo: str) -> str:
+    """Diagnostico: a mesma proposta com a categoria civil dividida em grupos."""
+    n = nova(categoria, titulo)
+    grupo = {"piso": "Piso, rampa, escada e calçada", "parede": "Parede, divisória e bancada", "tampa": "Tampa de caixa e grelha"}
+    return EP + grupo.get(objeto_citado(titulo)[0], "Civil sem objeto no título") if n == PISO else n
+
+
+def metade_olhada(titulo: str) -> bool:
+    """A segunda proposta foi escolhida vendo so esta metade; a outra serve de conferencia."""
+    return int(hashlib.sha256(("piso2027" + ac.norm(titulo)).encode()).hexdigest(), 16) % 2 == 0
+
+
 def coerente(categoria: str, titulo: str) -> str:
     """Mesma ideia com os nomes atuais, para corrigir so o treino."""
     novo = pelo_objeto(categoria, titulo)
@@ -165,12 +231,47 @@ def comparar(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 4) -> None:
                 print(f"  {nome:<10} {k:<17} {m:<17} {medidas(y[b], v[m])} f1_alvenaria={f[0]:.3f} f1_instalacao={f[1]:.3f}")
 
 
+def descrever_civil(regs, y, titulos, objeto, segunda) -> None:
+    dentro = [i for i in range(len(y)) if objeto[i] == propor(ALVENARIA)]
+    print(f"piso e parede na proposta de hoje={len(dentro)} na nova={np.sum(segunda == PISO)} ventilador={np.sum(segunda == VENTILADOR)} "
+          f"mudam entre as duas={sum(ler_nova(a) != b for a, b in zip(objeto, segunda))}")
+    for nome, texto in (("titulo", lambda i: titulos[i]), ("descricao, quando o titulo nao cita objeto", lambda i: regs[i]["descricao"])):
+        k = dentro if nome == "titulo" else [i for i in dentro if objeto_citado(titulos[i])[0] == "sem objeto"]
+        print(f"  primeiro objeto no {nome} (n={len(k)}):", ", ".join(f"{a} {b}" for a, b in Counter(objeto_citado(texto(i))[0] for i in k).most_common()))
+
+
+def comparar_nova(partes, saidas, ler, novos, objeto, segunda, titulos, y, media) -> None:
+    """Tudo contra a proposta nova. A metade nao olhada e a que vale como conferencia."""
+    olhada = np.array([metade_olhada(t) for t in titulos])
+    so_nova = np.array([ler_nova(a) != b for a, b in zip(objeto, segunda)])
+    so_hoje = (objeto != novos) & ~so_nova
+    civil = np.array([objeto_citado(t)[0] in ("piso", "parede", "tampa") for t in titulos])
+    cortes = {"todos": np.ones(len(y), dtype=bool), "nenhuma regra trocou": ~so_nova & ~so_hoje, "a regra de hoje trocou": so_hoje, "so a regra nova trocou": so_nova,
+              "ficou em piso e cita objeto civil": (segunda == PISO) & civil, "ficou em piso sem objeto": (segunda == PISO) & ~civil}
+    print("  lido na proposta nova: modelo atual | modelo da proposta de hoje | modelo da nova | modelo atual com a regra depois | n medio")
+    for grupo, base in (("todos os chamados", olhada | True), ("metade olhada", olhada), ("metade nao olhada", ~olhada)):
+        for nome, corte in cortes.items():
+            v = []
+            for (_, b), s in zip(partes, saidas):
+                k = (base & corte)[b]
+                if k.any():
+                    alvo = segunda[b][k]
+                    v.append([accuracy_score(alvo, [ler[m](x) for x in s[m][0][k]]) for m in ler]
+                             + [accuracy_score(alvo, [nova(x, titulos[i]) for x, i in zip(s["nomes atuais"][0][k], b[k])]), k.sum()])
+            if v:
+                print(f"    {grupo:<18} {nome:<34} " + " | ".join(f"{media([x[i] for x in v]):.3f}" for i in range(4)) + f" | {media([x[4] for x in v]):.0f}")
+
+
 def detalhar(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 3) -> None:
     """70% sorteados para treinar e 30% para testar, atual contra proposta, por mae e por filha."""
     y, titulos = np.array(y, dtype=object), [r["titulo"] for r in regs]
     novos = np.array([propor(c) for c in y], dtype=object)
     objeto = np.array([pelo_objeto(c, t) for c, t in zip(y, titulos)], dtype=object)
-    alvos = {"nomes atuais": y, "proposta": objeto}
+    segunda = np.array([nova(c, t) for c, t in zip(y, titulos)], dtype=object)
+    alvos = {"nomes atuais": y, "proposta": objeto, "nova": segunda,
+             "nova aberta": np.array([aberta(c, t) for c, t in zip(y, titulos)], dtype=object)}
+    ler = {"nomes atuais": lambda c: ler_nova(propor(c)), "proposta": ler_nova, "nova": lambda c: c}
+    descrever_civil(regs, y, titulos, objeto, segunda)
     partes = [ca.sortear(y, grupos, s, True) for s in sementes]
     cenarios = ("abertura, so titulo e descricao", "chamado encerrado, tudo escrito (teto)")
 
@@ -212,6 +313,7 @@ def detalhar(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 3) -> None:
             if v:
                 print(f"  chamados que a regra {'nao trocou' if i == 0 else 'trocou':<10} proposta={media([x[0] for x in v]):.3f} "
                       f"atual lido nos nomes novos={media([x[1] for x in v]):.3f} n~{media([x[2] for x in v]):.0f}")
+        comparar_nova(partes, [saidas[c, i] for i in range(len(partes))], ler, novos, objeto, segunda, titulos, y, media)
         for nome, z in alvos.items():
             print(f"\n  == {nome}, por mae (f1 | n medio no teste)")
             for m in sorted({familia(v) for v in z}):
