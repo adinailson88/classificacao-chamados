@@ -100,14 +100,14 @@ class Rede:
 
     TAM, DIM, BALDES = 72, 96, 2 ** 16
 
-    def __init__(self, epocas: int = 9, semente: int = 0):
-        self.epocas, self.semente = epocas, semente
+    def __init__(self, epocas: int = 9, semente: int = 0, raras: float = 0.4, ler_sinais=sinais):
+        self.epocas, self.semente, self.raras, self.sinais = epocas, semente, raras, ler_sinais
 
     def _entrada(self, lidos, novo: bool):
         import torch
         if novo:
             self.voc = CountVectorizer(token_pattern=r"\S+", min_df=2, max_features=20_000).fit([f"{c['titulo']} {c['descricao']}" for c in lidos]).vocabulary_
-            self.sig = CountVectorizer(token_pattern=r"\S+", min_df=3, binary=True).fit([sinais(c, self.ano) for c in lidos])
+            self.sig = CountVectorizer(token_pattern=r"\S+", min_df=3, binary=True).fit([self.sinais(c, self.ano) for c in lidos])
             self.cha = HashingVectorizer(analyzer="char_wb", ngram_range=(3, 4), n_features=self.BALDES, alternate_sign=False, norm="l2")
         ids, campo = np.zeros((len(lidos), self.TAM), int), np.zeros((len(lidos), self.TAM), int)
         for i, c in enumerate(lidos):
@@ -117,7 +117,7 @@ class Rede:
             campo[i, : len(t) + len(d)] = [1] * len(t) + [2] * len(d)
         ids[ids.sum(axis=1) == 0, 0] = len(self.voc) + 1
         X = self.cha.transform([f"{c['titulo']} {c['titulo']} {c['descricao']}" for c in lidos]).tocsr()
-        return torch.tensor(ids), torch.tensor(campo), X, self.sig.transform([sinais(c, self.ano) for c in lidos]).tocsr().astype(np.float32)
+        return torch.tensor(ids), torch.tensor(campo), X, self.sig.transform([self.sinais(c, self.ano) for c in lidos]).tocsr().astype(np.float32)
 
     def _vetores(self, ids) -> np.ndarray:
         """Vetores de palavra tirados dos proprios chamados: quem aparece junto fica perto."""
@@ -183,7 +183,7 @@ class Rede:
         grupo = torch.tensor((maes[None, :] == nomes[:, None]).astype(np.float32))
         mae = torch.tensor(np.searchsorted(nomes, maes))[alvo]
         cont = np.bincount(alvo.numpy(), minlength=len(classes)).astype(float)
-        peso = np.where(cont > 0, cont, 1) ** -0.4
+        peso = np.where(cont > 0, cont, 1) ** -self.raras
         peso = torch.tensor(peso / (peso * cont).sum() * cont.sum(), dtype=torch.float32)
         self.m = self._montar(len(classes), self._vetores(ids.numpy()))
         otim = torch.optim.AdamW(self.m.parameters(), lr=3e-3, weight_decay=1e-3)
