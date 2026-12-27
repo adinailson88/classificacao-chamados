@@ -8,10 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "avaliar ou sugerir"
+        description: "avaliar, sugerir ou comparar com os modelos do experimento"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir]
+        options: [avaliar, sugerir, comparar]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
@@ -55,6 +55,7 @@ jobs:
           MODO: ${{ github.event.inputs.modo }}
           APLICAR: ${{ github.event.inputs.aplicar }}
         run: |
+          if [ "$MODO" = "comparar" ]; then python -u src/comparar_protocolos_assistente.py; exit 0; fi
           ARGS=("$MODO")
           if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
           python -u src/assistente_chamados.py "${ARGS[@]}"
