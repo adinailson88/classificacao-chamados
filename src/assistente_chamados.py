@@ -424,6 +424,8 @@ def carregar(config: dict, credenciais: str | None):
     print(f"chamados={len(chamados)} com_descricao={sum(bool(c['descricao']) for c in chamados)} "
           f"abertos={sum(c['status'].startswith(ABERTOS) for c in chamados)} com_ordem={len(so & ids)} "
           f"com_itens={len(set(mi) & ids)} composicoes={len(cat)} habilitadas={sum(v['habilitado'] for v in cat.values())}")
+    print(f"situacoes={dict(Counter(c['status'] for c in chamados).most_common(12))} "
+          f"mais_recente={max(c['data'] for c in chamados):%d/%m/%Y}")
     vistos = {d for v in mi.values() for d in v}
     print(f"itens distintos no historico={len(vistos)} encontrados na tabela atual={len(vistos & set(cat))}")
     return chamados, mi, so, dict(resumos), cat
