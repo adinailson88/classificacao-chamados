@@ -11,7 +11,7 @@ on:
         description: "avaliar, sugerir ou comparar com os modelos do experimento"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, teto, proprio, proprio-nomes, proprio2-atuais-sorteio, proprio2-atuais-tempo, proprio2-segunda-sorteio, proprio2-segunda-tempo, tomada, agora-e-depois, piores, cenario-projeto, cenario-materiais, prova-cega, prova-cega-repetir, sem-solucao, ajudas, suspeitos]
+        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, teto, proprio, proprio-nomes, proprio2-atuais-sorteio, proprio2-atuais-tempo, proprio2-segunda-sorteio, proprio2-segunda-tempo, tomada, agora-e-depois, piores, cenario-projeto, cenario-materiais, prova-cega, prova-cega-repetir, sem-solucao, ajudas, suspeitos, cenario-41]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
@@ -69,10 +69,11 @@ jobs:
           if [ "$MODO" = "taxonomia" ]; then python -u -W ignore src/proposta_taxonomia.py; exit 0; fi
           if [ "$MODO" = "proposta" ]; then python -u -W ignore src/proposta_taxonomia.py --detalhe; exit 0; fi
           if [ "$MODO" = "teto" ]; then python -u -W ignore src/teto_categorias.py; exit 0; fi
-          if [ "$MODO" = "agora-e-depois" ] || [ "$MODO" = "piores" ] || [ "$MODO" = "cenario-projeto" ] || [ "$MODO" = "cenario-materiais" ] || [ "$MODO" = "prova-cega" ] || [ "$MODO" = "prova-cega-repetir" ] || [ "$MODO" = "sem-solucao" ] || [ "$MODO" = "ajudas" ] || [ "$MODO" = "suspeitos" ]; then
+          if [ "$MODO" = "agora-e-depois" ] || [ "$MODO" = "piores" ] || [ "$MODO" = "cenario-projeto" ] || [ "$MODO" = "cenario-materiais" ] || [ "$MODO" = "prova-cega" ] || [ "$MODO" = "prova-cega-repetir" ] || [ "$MODO" = "sem-solucao" ] || [ "$MODO" = "ajudas" ] || [ "$MODO" = "suspeitos" ] || [ "$MODO" = "cenario-41" ]; then
             git fetch -q origin feat/nomes-categorias
             git show 968e7962:src/proposta_taxonomia.py > src/proposta_segunda.py
             ARGS=(); if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
+            if [ "$MODO" = "cenario-41" ]; then python -u -W ignore src/cenario_41.py "${ARGS[@]}"; exit 0; fi
             if [ "$MODO" = "suspeitos" ]; then python -u -W ignore src/rotulos_suspeitos.py "${ARGS[@]}"; exit 0; fi
             if [ "$MODO" = "ajudas" ]; then python -u -W ignore src/testar_ajudas.py; exit 0; fi
             if [ "$MODO" = "sem-solucao" ]; then python -u -W ignore src/prova_cega.py --medir "${ARGS[@]}"; exit 0; fi
