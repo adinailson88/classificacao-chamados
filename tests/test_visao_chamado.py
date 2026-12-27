@@ -55,6 +55,16 @@ class TestVisao(unittest.TestCase):
                 self.assertFalse({grupos[i] for i in tr} & {grupos[i] for i in te})
         self.assertFalse(np.array_equal(ca.sortear(y, grupos, 1, True)[1], ca.sortear(y, grupos, 2, True)[1]))
 
+    def test_misto_30_40_30(self):
+        y = np.array(["A > x", "A > x", "B > y"] * 200, dtype=object)
+        quando = np.arange(600)[::-1]
+        for juntos in (True, False):
+            tr, te = ca.sortear(y, [f"g{i // 3}" for i in range(600)], 1, juntos, quando=quando, antigos=0.3)
+            self.assertEqual(len(tr) + len(te), 600)
+            self.assertTrue((quando[te] >= 180).all())
+            if not juntos:  # aqui cada grupo cruza as duas categorias e volta ao treino
+                self.assertAlmostEqual(len(te) / 600, 0.3, delta=0.02)
+
     def test_relatorio(self):
         T = [("gerador", "Manutenção Preventiva > Gerador"), ("lampada", "Elétrica > Iluminação"), ("tomada", "Elétrica > Instalações elétricas")]
         regs = [chamado(titulo=f"{T[i % 3][0]} sala {i}", abertura=datetime(2026, 1, 1) + timedelta(days=i)) for i in range(120)]

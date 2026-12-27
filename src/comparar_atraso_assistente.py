@@ -122,22 +122,32 @@ def comparar_retreino(regs: list[dict], y: list[str], blocos: int = 10, jobs: in
 SORTEIO = ("abertura, so titulo e descricao", "1 dia, treino com 1 dia e com tudo", "chamado encerrado, tudo escrito (teto)")
 
 
-def sortear(y, grupos, semente: int, juntos: bool, fracao: float = 0.3):
-    """70/30 sorteado em todo o periodo, com cada categoria nos dois lados.
+def sortear(y, grupos, semente: int, juntos: bool, fracao: float = 0.3, quando=None, antigos: float = 0.0):
+    """Teste sorteado com cada categoria nos dois lados; devolve (treino, teste).
 
+    `antigos`: parte mais antiga, que vai inteira para o treino; o sorteio acontece
+    no restante e `fracao` continua contada sobre o total.
     `juntos`: chamados de texto identico ficam todos do mesmo lado, para o teste
     nao ter copia do que o modelo ja viu.
     """
     rng = np.random.default_rng(semente)
-    chave = np.asarray(grupos if juntos else np.arange(len(y)).astype(str), dtype=object)
-    teste = np.zeros(len(y), dtype=bool)
-    for c in sorted(set(y)):
-        linhas = np.flatnonzero(y == c)
+    n = len(y)
+    chave = np.asarray(grupos if juntos else np.arange(n).astype(str), dtype=object)
+    livre = np.ones(n, dtype=bool)
+    if antigos:
+        livre[np.argsort(quando, kind="stable")[: int(n * antigos)]] = False
+        fracao = fracao / (1 - antigos)
+        if juntos:
+            presos = set(chave[~livre])
+            livre &= np.array([g not in presos for g in chave])
+    teste = np.zeros(n, dtype=bool)
+    for c in sorted(set(y[livre])):
+        linhas = np.flatnonzero((y == c) & livre)
         unicos, onde = np.unique(chave[linhas].astype(str), return_inverse=True)
         ordem = rng.permutation(len(unicos))
         tamanho = np.bincount(onde)[ordem]
         antes = np.cumsum(tamanho) - tamanho
-        # O meio do grupo decide o lado; o ultimo sorteado vai ao teste se couber nos 30%.
+        # O meio do grupo decide o lado.
         vai = np.zeros(len(unicos), dtype=bool)
         vai[ordem[antes + tamanho / 2 <= fracao * len(linhas)]] = True
         teste[linhas[vai[onde]]] = True
@@ -147,17 +157,18 @@ def sortear(y, grupos, semente: int, juntos: bool, fracao: float = 0.3):
     return np.flatnonzero(~teste), np.flatnonzero(teste)
 
 
-def comparar_sorteio(regs: list[dict], y: list[str], grupos: list[str], sementes=(1, 2, 3), jobs: int = 4) -> None:
+def comparar_sorteio(regs: list[dict], y: list[str], grupos: list[str], sementes=(1, 2, 3), jobs: int = 4,
+                     antigos: float = 0.0) -> None:
     y = np.array(y, dtype=object)
     maes = np.array([familia(c) for c in y], dtype=object)
     quando = np.array([r["abertura"].timestamp() for r in regs])
     vis = {d: [visao(r, d) for r in regs] for d in (0, 1, None)}
-    partes = {(s, j): sortear(y, grupos, s, j) for s in sementes for j in (True, False)}
+    partes = {(s, j): sortear(y, grupos, s, j, quando=quando, antigos=antigos) for s in sementes for j in (True, False)}
     tarefas = [(c, k) for c in SORTEIO for k in partes]
     saidas = dict(zip(tarefas, Parallel(n_jobs=jobs)(delayed(rodar)(vis, c, y, quando, *partes[k], True) for c, k in tarefas)))
     for juntos, nome in ((True, "textos iguais do mesmo lado"), (False, "sorteio simples")):
         a, b = partes[sementes[0], juntos]
-        print(f"\n#### 70/30, {nome}: treino={len(a)} teste={len(b)} categorias no teste={len(set(y[b]))}, media de {len(sementes)} sorteios")
+        print(f"\n#### antigos no treino={antigos:.0%}, {nome}: treino={len(a)} teste={len(b)} categorias no teste={len(set(y[b]))}, media de {len(sementes)} sorteios")
         for c in SORTEIO:
             print(f"== {c}")
             for m in saidas[c, (sementes[0], juntos)]:
@@ -218,6 +229,7 @@ def main() -> int:
     ap.add_argument("--credenciais", default=None)
     ap.add_argument("--retreino", action="store_true", help="treinar de novo a cada bloco, com todos os chamados anteriores")
     ap.add_argument("--sorteio", action="store_true", help="70%% sorteados para treinar e 30%% para testar")
+    ap.add_argument("--misto", action="store_true", help="30%% mais antigos e 40%% sorteados para treinar, 30%% para testar")
     args = ap.parse_args()
     config = json.loads((planilha.RAIZ / "config_experimento.json").read_text(encoding="utf-8"))
     sh = planilha.abrir_planilha(planilha.id_planilha(config), args.credenciais)
@@ -227,8 +239,8 @@ def main() -> int:
     dif = np.array([(m[0][0] - r["abertura"]) / timedelta(hours=1) for r in regs if (m := mensagens(r["historico"]))])
     print(f"chamados={len(regs)} categorias={len(set(y))} horas ate a 1a mensagem: p5={np.percentile(dif, 5):.1f} mediana={np.median(dif):.1f} "
           f"antes_da_abertura={np.mean(dif < 0):.1%}")
-    if args.sorteio:
-        comparar_sorteio(regs, y, grupos)
+    if args.sorteio or args.misto:
+        comparar_sorteio(regs, y, grupos, antigos=0.3 if args.misto else 0.0)
     elif args.retreino:
         comparar_retreino(regs, y)
     else:
