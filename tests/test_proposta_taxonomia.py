@@ -50,6 +50,10 @@ class TestProposta(unittest.TestCase):
             pt.comparar(regs, [T[i % 5][1] for i in range(150)], [str(i) for i in range(150)], jobs=1)
             pt.detalhar(regs, [T[i % 5][1] for i in range(150)], [str(i) for i in range(150)], jobs=1)
             pt.avaliar_nomes(regs, [T[i % 5][1] for i in range(150)], [str(i) for i in range(150)], jobs=1)
+            pt.rodadas(regs, [T[i % 5][1] for i in range(150)], [str(i) for i in range(150)], jobs=1)
+        ciclo = [json.loads(x.split(" ", 1)[1]) for x in s.getvalue().splitlines() if x.startswith("CANDIDATA ")]
+        self.assertEqual({x["rodada"] for x in ciclo}, {"atual", "primeira", "segunda", "aberta"})
+        self.assertEqual(len({round(sum(x["n"] for x in ciclo if x["rodada"] == r)) for r in ("atual", "primeira", "segunda", "aberta")}), 1)
         linhas = [json.loads(x.split(" ", 1)[1]) for x in s.getvalue().splitlines() if x.startswith(("ATUAL ", "NOVO "))]
         self.assertEqual(sum(x["n"] for x in linhas if "acerto" in x), sum(x["n"] for x in linhas if "acerto" not in x))
         for x in linhas:

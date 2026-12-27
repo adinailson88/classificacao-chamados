@@ -365,16 +365,61 @@ def avaliar_nomes(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 3) -> None:
                                    "f1": round(f1([segunda[b] for _, b in partes], [s[1] for s in saidas], c), 4)}, ensure_ascii=False))
 
 
+def palavras_citadas(titulo: str) -> set[str]:
+    """Grupos de palavras das duas regras presentes no titulo, em qualquer posicao."""
+    t = ac.norm(titulo)
+    return {k for k, r in P.items() if r.search(t)} | {"obj " + k for k, _, r in OBJETOS if r.search(t)}
+
+
+def rodadas(regs, y, grupos, sementes=(1, 2, 3), jobs: int = 3) -> None:
+    """Registro do ciclo: palavras dentro de cada nome e medida de cada candidata, por rodada."""
+    y, titulos = np.array(y, dtype=object), [r["titulo"] for r in regs]
+    regras = {"primeira": pelo_objeto, "segunda": nova, "aberta": aberta}
+    alvos = {"atual": y, **{n: np.array([f(c, t) for c, t in zip(y, titulos)], dtype=object) for n, f in regras.items()}}
+    citadas = [palavras_citadas(t) for t in titulos]
+    total = Counter(g for s in citadas for g in s)
+    for c in sorted(set(y)):
+        k = [i for i in range(len(y)) if y[i] == c]
+        g = Counter(x for i in k for x in citadas[i])
+        print("PALAVRAS " + json.dumps({"nome": c, "n": len(k), "nenhuma": sum(not citadas[i] for i in k),
+                                       "grupos": [[a, q, total[a]] for a, q in g.most_common(9)]}, ensure_ascii=False))
+    partes = [ca.sortear(y, grupos, s, True) for s in sementes]
+    vis, campos = [visao(r, 0) for r in regs], ca.CENARIOS["abertura, so titulo e descricao"][0]
+
+    def rodada(a, b):
+        V = Vetores(campos)
+        X = V.fit_transform([vis[k] for k in a])
+        T = V.transform([vis[k] for k in b])
+        return {n: Hierarquia(peso="balanced").treinar(X, z[a]).prever(T, True) for n, z in alvos.items()}
+
+    saidas = Parallel(n_jobs=jobs)(delayed(rodada)(a, b) for a, b in partes)
+    certo_hoje = [s["atual"] == y[b] for (_, b), s in zip(partes, saidas)]
+    for n, z in alvos.items():
+        print("RODADA " + json.dumps({"rodada": n, "categorias": len(set(z)), "acerto": round(float(np.mean(
+            [np.mean(s[n] == z[b]) for (_, b), s in zip(partes, saidas)])), 4)}, ensure_ascii=False))
+        for c in sorted(set(z)):
+            k = [z[b] == c for _, b in partes]
+            soma = sum(int(x.sum()) for x in k)
+            if soma:
+                print("CANDIDATA " + json.dumps({
+                    "rodada": n, "nome": c, "n": round(soma / len(partes), 1),
+                    "acerto": round(sum(int((s[n][x] == c).sum()) for x, s in zip(k, saidas)) / soma, 4),
+                    "f1": round(float(np.mean([f1_score(x, s[n] == c, zero_division=0) for x, s in zip(k, saidas)])), 4),
+                    "acerto_hoje_nos_mesmos": round(sum(int(h[x].sum()) for x, h in zip(k, certo_hoje)) / soma, 4),
+                    "vem_de": Counter(y[z == c]).most_common(4)}, ensure_ascii=False))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--credenciais", default=None)
     ap.add_argument("--detalhe", action="store_true", help="70/30 sorteado, por mae e por filha")
     ap.add_argument("--nomes", action="store_true", help="acerto, destino dos erros e F1 de cada nome")
+    ap.add_argument("--rodadas", action="store_true", help="palavras por nome e medida das candidatas de cada rodada")
     args = ap.parse_args()
     config = json.loads((planilha.RAIZ / "config_experimento.json").read_text(encoding="utf-8"))
     sh = planilha.abrir_planilha(planilha.id_planilha(config), args.credenciais)
     hist = planilha.abrir_planilha(os.environ["HISTORICO_SPREADSHEET_ID"], args.credenciais)
-    (avaliar_nomes if args.nomes else detalhar if args.detalhe else comparar)(*ca.montar(sh, hist, config))
+    (rodadas if args.rodadas else avaliar_nomes if args.nomes else detalhar if args.detalhe else comparar)(*ca.montar(sh, hist, config))
     return 0
 
 
