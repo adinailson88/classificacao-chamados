@@ -20,6 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from assistente_chamados import norm, vetorizador  # noqa: E402
 
 MENSAGEM = re.compile(r"^\[(\d{2}/\d{2}/\d{4} \d{2}:\d{2})\] ([^\n(:]+)(?: \([^)\n]*\))?:", re.M)
+# A descricao exportada do GLPI termina com a solucao, escrita depois do atendimento.
+SOLUCAO = re.compile(r"\s*hist[óo]rico\s*/\s*solu[çc][ãa]o\b.*", re.I | re.S)
 BLOCOS = ("texto", "historico", "ordem", "lugar")
 
 
@@ -29,6 +31,11 @@ def mensagens(historico: str) -> list[tuple[datetime, str]]:
     marcas = list(MENSAGEM.finditer(t))
     fins = [m.start() for m in marcas[1:]] + [len(t)]
     return [(datetime.strptime(m.group(1), "%d/%m/%Y %H:%M"), t[m.end():f].strip()) for m, f in zip(marcas, fins)]
+
+
+def so_pedido(descricao) -> str:
+    """Descricao sem o trecho da solucao, que nao existe quando o chamado abre."""
+    return SOLUCAO.sub("", str(descricao or ""))
 
 
 def historico_ate(historico: str, limite: datetime | None) -> str:
@@ -45,8 +52,9 @@ def visao(r: dict, dias: float | None) -> dict[str, str]:
     # A ordem so tem data, sem hora: vale o fim do dia limite.
     tem_ordem = limite is None or (r["ordem"] is not None and dias > 0 and r["ordem"].date() <= limite.date())
     titulo = norm(r["titulo"])
+    descricao = r["descricao"] if limite is None else so_pedido(r["descricao"])
     return {
-        "texto": f"{titulo} {titulo} {norm(r['descricao'])}",
+        "texto": f"{titulo} {titulo} {norm(descricao)}",
         "historico": "" if dias == 0 else historico_ate(r["historico"], limite),
         "ordem": norm(f"{r['titulo_osm']} {r['descricao_osm']}") if tem_ordem else "",
         "lugar": " ".join("l_" + norm(p).replace(" ", "_") for p in str(r["local"] or "").split(">") if norm(p)),
