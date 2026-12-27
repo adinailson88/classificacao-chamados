@@ -18,6 +18,7 @@ from pathlib import Path
 
 import numpy as np
 from joblib import Parallel, delayed
+from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import StratifiedGroupKFold
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -54,16 +55,19 @@ def recencia(aberturas: np.ndarray) -> np.ndarray:
     return w / w.mean()
 
 
-def rodar(vis: dict, cenario: str, y, quando, a, b) -> dict:
+def rodar(vis: dict, cenario: str, y, quando, a, b, sorteio: bool = False) -> dict:
     campos, treinos, resposta = CENARIOS[cenario]
     V = Vetores(campos)
     X = V.fit_transform([vis[d][k] for d in treinos for k in a])
     T, ya = V.transform([vis[resposta][k] for k in b]), np.concatenate([y[a]] * len(treinos))
     saida = {}
-    for sufixo, w in (("", None), (" + recentes", np.concatenate([recencia(quando[a])] * len(treinos)))):
+    pesos = [("", None)] if sorteio else [("", None), (" + recentes", np.concatenate([recencia(quando[a])] * len(treinos)))]
+    for sufixo, w in pesos:
         geral, h = No(peso="balanced").treinar(X, ya, w), Hierarquia(peso="balanced").treinar(X, ya, w)
         saida |= {"geral" + sufixo: geral.classes_[geral.pesos(T).argmax(axis=1)], "mae depois filha" + sufixo: h.prever(T, True),
                   "mae x filha" + sufixo: h.prever(T, False), "mae" + sufixo: h.prever_mae(T)}
+        if sorteio:
+            saida["filha"] = h.prever_filha(T, [familia(c) for c in y[b]])
     return saida
 
 
@@ -115,6 +119,75 @@ def comparar_retreino(regs: list[dict], y: list[str], blocos: int = 10, jobs: in
             print(linha(m, maes if m.split(" + ")[0] == "mae" else alvo, np.concatenate([saidas[c, p][m] for p in range(blocos)])))
 
 
+SORTEIO = ("abertura, so titulo e descricao", "1 dia, treino com 1 dia e com tudo", "chamado encerrado, tudo escrito (teto)")
+
+
+def sortear(y, grupos, semente: int, juntos: bool, fracao: float = 0.3):
+    """70/30 sorteado em todo o periodo, com cada categoria nos dois lados.
+
+    `juntos`: chamados de texto identico ficam todos do mesmo lado, para o teste
+    nao ter copia do que o modelo ja viu.
+    """
+    rng = np.random.default_rng(semente)
+    chave = np.asarray(grupos if juntos else np.arange(len(y)).astype(str), dtype=object)
+    teste = np.zeros(len(y), dtype=bool)
+    for c in sorted(set(y)):
+        linhas = np.flatnonzero(y == c)
+        unicos, onde = np.unique(chave[linhas].astype(str), return_inverse=True)
+        ordem = rng.permutation(len(unicos))
+        tamanho = np.bincount(onde)[ordem]
+        antes = np.cumsum(tamanho) - tamanho
+        # O meio do grupo decide o lado; o ultimo sorteado vai ao teste se couber nos 30%.
+        vai = np.zeros(len(unicos), dtype=bool)
+        vai[ordem[antes + tamanho / 2 <= fracao * len(linhas)]] = True
+        teste[linhas[vai[onde]]] = True
+    if juntos:  # grupo igual em categorias diferentes: fica no treino
+        no_treino = set(chave[~teste])
+        teste &= np.array([g not in no_treino for g in chave])
+    return np.flatnonzero(~teste), np.flatnonzero(teste)
+
+
+def comparar_sorteio(regs: list[dict], y: list[str], grupos: list[str], sementes=(1, 2, 3), jobs: int = 4) -> None:
+    y = np.array(y, dtype=object)
+    maes = np.array([familia(c) for c in y], dtype=object)
+    quando = np.array([r["abertura"].timestamp() for r in regs])
+    vis = {d: [visao(r, d) for r in regs] for d in (0, 1, None)}
+    partes = {(s, j): sortear(y, grupos, s, j) for s in sementes for j in (True, False)}
+    tarefas = [(c, k) for c in SORTEIO for k in partes]
+    saidas = dict(zip(tarefas, Parallel(n_jobs=jobs)(delayed(rodar)(vis, c, y, quando, *partes[k], True) for c, k in tarefas)))
+    for juntos, nome in ((True, "textos iguais do mesmo lado"), (False, "sorteio simples")):
+        a, b = partes[sementes[0], juntos]
+        print(f"\n#### 70/30, {nome}: treino={len(a)} teste={len(b)} categorias no teste={len(set(y[b]))}, media de {len(sementes)} sorteios")
+        for c in SORTEIO:
+            print(f"== {c}")
+            for m in saidas[c, (sementes[0], juntos)]:
+                if m == "filha":
+                    continue
+                alvo = maes if m == "mae" else y
+                v = [(alvo[partes[s, juntos][1]], saidas[c, (s, juntos)][m]) for s in sementes]
+                ac_, po, ma = (np.mean([f(p, q) for p, q in v]) for f in (accuracy_score, _ponderado, _macro))
+                print(f"  {m:<20} acerto={ac_:.3f} f1_ponderado={po:.3f} f1_macro={ma:.3f}")
+    for c in SORTEIO:
+        k = (sementes[0], True)
+        b = partes[k][1]
+        print(f"\n== por mae, {c} (f1 da mae | acerto da filha com a mae certa | f1 macro das filhas | n teste)")
+        for m in sorted(set(maes[b])):
+            s = maes[b] == m
+            q = saidas[c, k]["filha"][s]
+            print(f"  {m[:40]:<40} {f1_score(s, saidas[c, k]['mae'] == m):.3f} | {np.mean(q == y[b][s]):.3f} | {_macro(y[b][s], q):.3f} | {s.sum()}")
+        print(f"  por filha (f1 no caminho mae -> filha | n teste)")
+        for f in sorted(set(y[b])):
+            print(f"    {f[:75]:<75} {f1_score(y[b] == f, saidas[c, k]['mae depois filha'] == f, zero_division=0):.3f} | {np.sum(y[b] == f)}")
+
+
+def _ponderado(p, q) -> float:
+    return f1_score(p, q, average="weighted", zero_division=0)
+
+
+def _macro(p, q) -> float:
+    return f1_score(p, q, average="macro", zero_division=0)
+
+
 def montar(sh, hist, config) -> tuple[list[dict], list[str], list[str]]:
     glpi = {}
     for r in ac.ler_colunas(hist, "Chamados GLPI", ["ID Chamado", "DATA E HORA ABERTURA", "LOCALIZAÇÃO COMPLETA"]):
@@ -144,6 +217,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--credenciais", default=None)
     ap.add_argument("--retreino", action="store_true", help="treinar de novo a cada bloco, com todos os chamados anteriores")
+    ap.add_argument("--sorteio", action="store_true", help="70%% sorteados para treinar e 30%% para testar")
     args = ap.parse_args()
     config = json.loads((planilha.RAIZ / "config_experimento.json").read_text(encoding="utf-8"))
     sh = planilha.abrir_planilha(planilha.id_planilha(config), args.credenciais)
@@ -153,7 +227,9 @@ def main() -> int:
     dif = np.array([(m[0][0] - r["abertura"]) / timedelta(hours=1) for r in regs if (m := mensagens(r["historico"]))])
     print(f"chamados={len(regs)} categorias={len(set(y))} horas ate a 1a mensagem: p5={np.percentile(dif, 5):.1f} mediana={np.median(dif):.1f} "
           f"antes_da_abertura={np.mean(dif < 0):.1%}")
-    if args.retreino:
+    if args.sorteio:
+        comparar_sorteio(regs, y, grupos)
+    elif args.retreino:
         comparar_retreino(regs, y)
     else:
         comparar(regs, y, grupos)

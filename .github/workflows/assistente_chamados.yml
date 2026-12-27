@@ -11,7 +11,7 @@ on:
         description: "avaliar, sugerir ou comparar com os modelos do experimento"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir, comparar, atraso, retreino]
+        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
@@ -58,6 +58,7 @@ jobs:
           if [ "$MODO" = "comparar" ]; then python -u src/comparar_protocolos_assistente.py; exit 0; fi
           if [ "$MODO" = "atraso" ]; then python -u src/comparar_atraso_assistente.py; exit 0; fi
           if [ "$MODO" = "retreino" ]; then python -u src/comparar_atraso_assistente.py --retreino; exit 0; fi
+          if [ "$MODO" = "sorteio" ]; then python -u src/comparar_atraso_assistente.py --sorteio; exit 0; fi
           ARGS=("$MODO")
           if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
           python -u src/assistente_chamados.py "${ARGS[@]}"

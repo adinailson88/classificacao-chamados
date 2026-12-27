@@ -6,6 +6,8 @@ import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import comparar_atraso_assistente as ca  # noqa: E402
 import visao_chamado as v  # noqa: E402
@@ -40,12 +42,26 @@ class TestVisao(unittest.TestCase):
         self.assertIn("sifao", t["ordem"])
         self.assertNotIn("fulano", t["historico"])
 
+    def test_sorteio_70_30(self):
+        y = np.array(["A > x"] * 500 + ["B > y"] * 100, dtype=object)
+        grupos = [f"g{i // 3}" for i in range(600)]
+        for juntos in (True, False):
+            tr, te = ca.sortear(y, grupos, 1, juntos)
+            self.assertEqual(len(set(tr) | set(te)), 600)
+            self.assertFalse(set(tr) & set(te))
+            self.assertAlmostEqual(len(te) / 600, 0.3, delta=0.02)
+            self.assertAlmostEqual(np.mean(y[te] == "B > y"), 1 / 6, delta=0.02)
+            if juntos:
+                self.assertFalse({grupos[i] for i in tr} & {grupos[i] for i in te})
+        self.assertFalse(np.array_equal(ca.sortear(y, grupos, 1, True)[1], ca.sortear(y, grupos, 2, True)[1]))
+
     def test_relatorio(self):
         T = [("gerador", "Manutenção Preventiva > Gerador"), ("lampada", "Elétrica > Iluminação"), ("tomada", "Elétrica > Instalações elétricas")]
         regs = [chamado(titulo=f"{T[i % 3][0]} sala {i}", abertura=datetime(2026, 1, 1) + timedelta(days=i)) for i in range(120)]
         s = io.StringIO()
         with contextlib.redirect_stdout(s):
             ca.comparar(regs, [T[i % 3][1] for i in range(120)], [str(i) for i in range(120)], jobs=1)
+            ca.comparar_sorteio(regs, [T[i % 3][1] for i in range(120)], [str(i) for i in range(120)], jobs=1)
             ca.comparar_retreino(regs, [T[i % 3][1] for i in range(120)], blocos=3, jobs=1)
         self.assertIn("1 dia, treino com tudo", s.getvalue())
         self.assertIn("treino de 96 a 112", s.getvalue())
