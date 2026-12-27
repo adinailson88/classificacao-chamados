@@ -133,7 +133,7 @@ class Rede:
         pmi = np.log(M.data * M.data.sum() / (soma[M.row] * soma[M.col] ** 0.75 * (M.data.sum() / (soma ** 0.75).sum())))
         k = pmi > 0
         dim = min(self.DIM, n - 2)
-        U, S, _ = svds(csr_matrix((pmi[k], (M.row[k], M.col[k])), shape=(n, n)), k=dim, random_state=self.semente)
+        U, S, _ = svds(csr_matrix((pmi[k], (M.row[k], M.col[k])), shape=(n, n)), k=dim, v0=np.random.default_rng(self.semente).normal(size=n))
         E = U * np.sqrt(S)
         E = np.hstack([E, np.zeros((n, self.DIM - dim))])
         return (E / (np.linalg.norm(E, axis=1).mean() + 1e-9)).astype(np.float32)
