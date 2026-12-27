@@ -11,7 +11,7 @@ on:
         description: "avaliar, sugerir ou comparar com os modelos do experimento"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta]
+        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, teto]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
@@ -62,6 +62,7 @@ jobs:
           if [ "$MODO" = "misto" ]; then python -u src/comparar_atraso_assistente.py --misto; exit 0; fi
           if [ "$MODO" = "taxonomia" ]; then python -u -W ignore src/proposta_taxonomia.py; exit 0; fi
           if [ "$MODO" = "proposta" ]; then python -u -W ignore src/proposta_taxonomia.py --detalhe; exit 0; fi
+          if [ "$MODO" = "teto" ]; then python -u -W ignore src/teto_categorias.py; exit 0; fi
           ARGS=("$MODO")
           if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
           python -u src/assistente_chamados.py "${ARGS[@]}"
