@@ -27,11 +27,11 @@ class No:
     def __init__(self, C: float = 0.5, peso=None):
         self.C, self.peso = C, peso
 
-    def treinar(self, X, y) -> "No":
+    def treinar(self, X, y, importancia=None) -> "No":
         self.classes_ = np.unique(np.asarray(y, dtype=object).astype(str))
         self.modelo = None
         if len(self.classes_) > 1:
-            self.modelo = LinearSVC(C=self.C, class_weight=self.peso).fit(X, np.asarray(y, dtype=str))
+            self.modelo = LinearSVC(C=self.C, class_weight=self.peso).fit(X, np.asarray(y, dtype=str), sample_weight=importancia)
         return self
 
     def pesos(self, X) -> np.ndarray:
@@ -50,11 +50,12 @@ class Hierarquia:
     def __init__(self, C: float = 0.5, peso=None, rigida: bool = True):
         self.C, self.peso, self.rigida = C, peso, rigida
 
-    def treinar(self, X, y) -> "Hierarquia":
+    def treinar(self, X, y, importancia=None) -> "Hierarquia":
+        w = np.ones(X.shape[0]) if importancia is None else np.asarray(importancia)
         y = np.asarray(y, dtype=object).astype(str)
         maes = np.array([familia(c) for c in y])
-        self.mae = No(self.C, self.peso).treinar(X, maes)
-        self.filhas = {m: No(self.C, self.peso).treinar(X[maes == m], y[maes == m]) for m in self.mae.classes_}
+        self.mae = No(self.C, self.peso).treinar(X, maes, w)
+        self.filhas = {m: No(self.C, self.peso).treinar(X[maes == m], y[maes == m], w[maes == m]) for m in self.mae.classes_}
         self.classes_ = np.concatenate([self.filhas[m].classes_ for m in self.mae.classes_])
         self.mae_da_classe = np.concatenate([[m] * len(self.filhas[m].classes_) for m in self.mae.classes_])
         return self

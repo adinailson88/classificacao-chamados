@@ -44,19 +44,33 @@ CENARIOS = {
 SORTEADOS = ("abertura, so titulo e descricao", "1 dia, treino com 1 dia e com tudo", "chamado encerrado, tudo escrito (teto)")
 
 
-def rodar(vis: dict, cenario: str, y, a, b) -> dict:
+MEIA_VIDA_ANOS = 1.5
+
+
+def recencia(aberturas: np.ndarray) -> np.ndarray:
+    """Chamado de 1,5 ano antes do mais novo do treino vale metade; media 1."""
+    idade = (aberturas.max() - aberturas) / (365 * 86400)
+    w = 0.5 ** (idade / MEIA_VIDA_ANOS)
+    return w / w.mean()
+
+
+def rodar(vis: dict, cenario: str, y, quando, a, b) -> dict:
     campos, treinos, resposta = CENARIOS[cenario]
     V = Vetores(campos)
     X = V.fit_transform([vis[d][k] for d in treinos for k in a])
     T, ya = V.transform([vis[resposta][k] for k in b]), np.concatenate([y[a]] * len(treinos))
-    geral, h = No().treinar(X, ya), Hierarquia().treinar(X, ya)
-    return {"geral": geral.classes_[geral.pesos(T).argmax(axis=1)], "mae depois filha": h.prever(T, True),
-            "mae x filha": h.prever(T, False), "mae": h.prever_mae(T)}
+    saida = {}
+    for sufixo, w in (("", None), (" + recentes", np.concatenate([recencia(quando[a])] * len(treinos)))):
+        geral, h = No(peso="balanced").treinar(X, ya, w), Hierarquia(peso="balanced").treinar(X, ya, w)
+        saida |= {"geral" + sufixo: geral.classes_[geral.pesos(T).argmax(axis=1)], "mae depois filha" + sufixo: h.prever(T, True),
+                  "mae x filha" + sufixo: h.prever(T, False), "mae" + sufixo: h.prever_mae(T)}
+    return saida
 
 
 def comparar(regs: list[dict], y: list[str], grupos: list[str], jobs: int = 4) -> None:
     n, y = len(regs), np.array(y, dtype=object)
     o = np.array(sorted(range(n), key=lambda i: regs[i]["abertura"]))
+    quando = np.array([r["abertura"].timestamp() for r in regs])
     a, b = int(n * 0.7), int(n * 0.8)
     dobras = list(StratifiedGroupKFold(5, shuffle=True, random_state=42).split(np.zeros(n), y, grupos))
     partes = [*dobras, (o[:a], o[a:b]), (o[:b], o[b:])]
@@ -65,12 +79,12 @@ def comparar(regs: list[dict], y: list[str], grupos: list[str], jobs: int = 4) -
         print(f"{nome}: com historico={np.mean([bool(v['historico']) for v in vis[d]]):.1%} com ordem={np.mean([bool(v['ordem']) for v in vis[d]]):.1%} "
               f"| recentes: historico={np.mean([bool(vis[d][k]['historico']) for k in o[b:]]):.1%} ordem={np.mean([bool(vis[d][k]['ordem']) for k in o[b:]]):.1%}")
     tarefas = [(c, p) for c in CENARIOS for p in range(7) if p >= 5 or c in SORTEADOS]
-    saidas = dict(zip(tarefas, Parallel(n_jobs=jobs)(delayed(rodar)(vis, c, y, *partes[p]) for c, p in tarefas)))
+    saidas = dict(zip(tarefas, Parallel(n_jobs=jobs)(delayed(rodar)(vis, c, y, quando, *partes[p]) for c, p in tarefas)))
     maes = np.array([familia(c) for c in y], dtype=object)
     for c in CENARIOS:
         print(f"\n== {c}")
-        for m in ("geral", "mae depois filha", "mae x filha", "mae"):
-            alvo, v = (maes if m == "mae" else y), np.empty(n, dtype=object)
+        for m in saidas[c, 6]:
+            alvo, v = (maes if m.split(" + ")[0] == "mae" else y), np.empty(n, dtype=object)
             if c in SORTEADOS:
                 for p in range(5):
                     v[partes[p][1]] = saidas[c, p][m]
