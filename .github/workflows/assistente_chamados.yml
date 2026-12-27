@@ -11,7 +11,7 @@ on:
         description: "avaliar, sugerir ou comparar com os modelos do experimento"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, teto, proprio, proprio-nomes, proprio2-atuais-sorteio, proprio2-atuais-tempo, proprio2-segunda-sorteio, proprio2-segunda-tempo]
+        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, teto, proprio, proprio-nomes, proprio2-atuais-sorteio, proprio2-atuais-tempo, proprio2-segunda-sorteio, proprio2-segunda-tempo, tomada]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
@@ -72,6 +72,7 @@ jobs:
             git show FETCH_HEAD:src/proposta_taxonomia.py > src/proposta_segunda.py
             python -u -W ignore src/modelo_proprio2.py --nomes "$(echo "$MODO" | cut -d- -f2)" --teste "$(echo "$MODO" | cut -d- -f3)"; exit 0;;
           esac
+          if [ "$MODO" = "tomada" ]; then python -u -W ignore src/separar_tomada.py; exit 0; fi
           if [ "$MODO" = "proprio" ]; then python -u -W ignore src/modelo_proprio.py; exit 0; fi
           if [ "$MODO" = "proprio-nomes" ]; then python -u -W ignore src/modelo_proprio.py --nomes-novos; exit 0; fi
           ARGS=("$MODO")

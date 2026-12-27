@@ -215,7 +215,7 @@ def montar(sh, hist, config) -> tuple[list[dict], list[str], list[str]]:
         if not ref or abertura is None:
             continue
         datas = ordens.get(i, [])
-        regs.append({"titulo": r["titulo"], "descricao": r["descricao_glpi"], "titulo_osm": r["titulo_osm"], "descricao_osm": r["descricao_osm"],
+        regs.append({"id": i, "titulo": r["titulo"], "descricao": r["descricao_glpi"], "titulo_osm": r["titulo_osm"], "descricao_osm": r["descricao_osm"],
                      "historico": historico.get(i, ""), "local": glpi[i]["LOCALIZAÇÃO COMPLETA"], "abertura": abertura, "ref": ref,
                      "ordem": max(datas) if datas and all(datas) else None,
                      "grupo": cgt.hash_grupo([cgt.normalizar_texto(r[c]) for c in cgt.CAMPOS_TEXTUAIS])})
