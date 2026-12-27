@@ -11,14 +11,14 @@ on:
         description: "avaliar, sugerir ou comparar com os modelos do experimento"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir, comparar]
+        options: [avaliar, sugerir, comparar, atraso]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
         default: false
 
 concurrency:
-  group: assistente-chamados
+  group: assistente-chamados-${{ inputs.modo }}
   cancel-in-progress: false
 
 permissions:
@@ -56,6 +56,7 @@ jobs:
           APLICAR: ${{ github.event.inputs.aplicar }}
         run: |
           if [ "$MODO" = "comparar" ]; then python -u src/comparar_protocolos_assistente.py; exit 0; fi
+          if [ "$MODO" = "atraso" ]; then python -u src/comparar_atraso_assistente.py; exit 0; fi
           ARGS=("$MODO")
           if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
           python -u src/assistente_chamados.py "${ARGS[@]}"
