@@ -107,7 +107,7 @@ class TestModelos(unittest.TestCase):
     def test_sugestao_alerta_e_preco(self):
         chamados, itens, ordens = base()
         for i, c in enumerate(chamados[-3:]):
-            c["status"] = "processando atribuido"
+            c["status"] = ("processando atribuido", "em atendimento planejado", "novo")[i]
         chamados[-1].update(categoria_glpi="Elétrica", local="Campus A > Bloco 1")
         cat = {"carga de gas r410": {"codigo": "C1", "descricao": "Carga", "unidade": "UN", "habilitado": True, "preco": 10.0}}
         linhas, comp = a.sugerir(chamados, itens, ordens, {}, cat)

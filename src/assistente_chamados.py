@@ -36,7 +36,7 @@ from sklearn.svm import LinearSVC
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import planilha  # noqa: E402
 
-ABERTOS = ("novo", "processando", "pendente")
+ABERTOS = ("novo", "processando", "em atendimento", "pendente")
 POSTO = "postos de trabalho"
 # Contrato vigente: preco da tabela x (1 - desconto) x (1 + BDI da categoria).
 BDI = {"materiais": 0.20, "servicos": 0.29}
