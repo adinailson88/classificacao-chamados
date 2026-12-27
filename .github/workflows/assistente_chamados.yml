@@ -1,0 +1,63 @@
+name: Assistente de chamados
+
+# Sugere categoria, local, ordem de servico e composicao dos chamados abertos.
+# Ver src/assistente_chamados.py. So le as planilhas de origem; as sugestoes vao
+# para a planilha restrita do assistente, e apenas com aplicar=true.
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "avaliar ou sugerir"
+        type: choice
+        default: avaliar
+        options: [avaliar, sugerir]
+      aplicar:
+        description: "Gravar as sugestoes na planilha do assistente"
+        type: boolean
+        default: false
+
+concurrency:
+  group: assistente-chamados
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  assistente:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
+      HISTORICO_SPREADSHEET_ID: ${{ secrets.HISTORICO_SPREADSHEET_ID }}
+      ORCAMENTO_SPREADSHEET_ID: ${{ secrets.ORCAMENTO_SPREADSHEET_ID }}
+      ASSISTENTE_SPREADSHEET_ID: ${{ secrets.ASSISTENTE_SPREADSHEET_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements-leves.txt
+      - name: Dependencias
+        run: python -m pip install --retries 5 --timeout 120 -r requirements-leves.txt
+      - name: Teste offline
+        run: python -m unittest discover -s tests -p "test_assistente_chamados.py" -t tests
+      - name: Recriar chave da conta de servico
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          if [ -z "$GCP_SA_KEY" ]; then echo "Secret GCP_SA_KEY ausente." >&2; exit 1; fi
+          printf '%s' "$GCP_SA_KEY" > credenciais_sa.json
+      - name: Executar
+        env:
+          MODO: ${{ github.event.inputs.modo }}
+          APLICAR: ${{ github.event.inputs.aplicar }}
+        run: |
+          ARGS=("$MODO")
+          if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
+          python -u src/assistente_chamados.py "${ARGS[@]}"
+      - name: Remover credenciais
+        if: always()
+        run: rm -f credenciais_sa.json
