@@ -11,7 +11,7 @@ on:
         description: "avaliar, sugerir ou comparar com os modelos do experimento"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, nomes, rodadas, original, original_nomes, original_rodadas, original_proposta]
+        options: [avaliar, sugerir, comparar, atraso, retreino, sorteio, misto, taxonomia, proposta, teto, proprio, proprio-nomes, proprio2-atuais-sorteio, proprio2-atuais-tempo, proprio2-segunda-sorteio, proprio2-segunda-tempo, tomada, agora-e-depois, piores, cenario-projeto, cenario-materiais, prova-cega, prova-cega-repetir, sem-solucao, ajudas, suspeitos, cenario-41, nomes, rodadas, original, original_nomes, original_rodadas, original_proposta, cenario-41-antes]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
@@ -42,6 +42,12 @@ jobs:
           cache-dependency-path: requirements-leves.txt
       - name: Dependencias
         run: python -m pip install --retries 5 --timeout 120 -r requirements-leves.txt
+      - name: Rede neural (so CPU)
+        if: startsWith(inputs.modo, 'proprio') || inputs.modo == 'ajudas'
+        run: python -m pip install --retries 5 --timeout 300 torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Leitor de sentido (aberto, roda aqui)
+        if: inputs.modo == 'ajudas'
+        run: python -m pip install --retries 5 --timeout 300 transformers==4.46.3 sentencepiece
       - name: Teste offline
         run: python -m unittest discover -s tests -p "test_assistente_chamados.py" -t tests
       - name: Recriar chave da conta de servico
@@ -68,6 +74,32 @@ jobs:
           if [ "$MODO" = "original_nomes" ]; then python -u -W ignore src/proposta_taxonomia.py --original --nomes; exit 0; fi
           if [ "$MODO" = "original_rodadas" ]; then python -u -W ignore src/proposta_taxonomia.py --original --rodadas; exit 0; fi
           if [ "$MODO" = "original_proposta" ]; then python -u -W ignore src/proposta_taxonomia.py --original --detalhe; exit 0; fi
+          if [ "$MODO" = "cenario-41-antes" ]; then python -u -W ignore src/cenario_41_antes.py; exit 0; fi
+          if [ "$MODO" = "teto" ]; then python -u -W ignore src/teto_categorias.py; exit 0; fi
+          if [ "$MODO" = "agora-e-depois" ] || [ "$MODO" = "piores" ] || [ "$MODO" = "cenario-projeto" ] || [ "$MODO" = "cenario-materiais" ] || [ "$MODO" = "prova-cega" ] || [ "$MODO" = "prova-cega-repetir" ] || [ "$MODO" = "sem-solucao" ] || [ "$MODO" = "ajudas" ] || [ "$MODO" = "suspeitos" ] || [ "$MODO" = "cenario-41" ]; then
+            git fetch -q origin feat/nomes-categorias
+            git show 968e7962:src/proposta_taxonomia.py > src/proposta_segunda.py
+            ARGS=(); if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
+            if [ "$MODO" = "cenario-41" ]; then python -u -W ignore src/cenario_41.py "${ARGS[@]}"; exit 0; fi
+            if [ "$MODO" = "suspeitos" ]; then python -u -W ignore src/rotulos_suspeitos.py "${ARGS[@]}"; exit 0; fi
+            if [ "$MODO" = "ajudas" ]; then python -u -W ignore src/testar_ajudas.py; exit 0; fi
+            if [ "$MODO" = "sem-solucao" ]; then python -u -W ignore src/prova_cega.py --medir "${ARGS[@]}"; exit 0; fi
+            if [ "$MODO" = "prova-cega-repetir" ]; then python -u -W ignore src/prova_cega.py --repetir "${ARGS[@]}"; exit 0; fi
+            if [ "$MODO" = "prova-cega" ]; then python -u -W ignore src/prova_cega.py "${ARGS[@]}"; exit 0; fi
+            if [ "$MODO" = "cenario-materiais" ]; then python -u -W ignore src/cenario_materiais.py "${ARGS[@]}"; exit 0; fi
+            if [ "$MODO" = "cenario-projeto" ]; then python -u -W ignore src/cenario_projeto.py "${ARGS[@]}"; exit 0; fi
+            if [ "$MODO" = "piores" ]; then python -u -W ignore src/piores_casos.py "${ARGS[@]}"; exit 0; fi
+            python -u -W ignore src/agora_e_depois.py "${ARGS[@]}"; exit 0
+          fi
+          case "$MODO" in proprio2-*)
+            # Regra da segunda proposta de nomes, sempre a mesma versao do ramo feat/nomes-categorias.
+            git fetch -q --depth 1 origin 27fbd96d9a179a02e3919b5e9c5ecf879128131e
+            git show FETCH_HEAD:src/proposta_taxonomia.py > src/proposta_segunda.py
+            python -u -W ignore src/modelo_proprio2.py --nomes "$(echo "$MODO" | cut -d- -f2)" --teste "$(echo "$MODO" | cut -d- -f3)"; exit 0;;
+          esac
+          if [ "$MODO" = "tomada" ]; then python -u -W ignore src/separar_tomada.py; exit 0; fi
+          if [ "$MODO" = "proprio" ]; then python -u -W ignore src/modelo_proprio.py; exit 0; fi
+          if [ "$MODO" = "proprio-nomes" ]; then python -u -W ignore src/modelo_proprio.py --nomes-novos; exit 0; fi
           ARGS=("$MODO")
           if [ "$APLICAR" = "true" ]; then ARGS+=(--aplicar); fi
           python -u src/assistente_chamados.py "${ARGS[@]}"
