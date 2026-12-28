@@ -1,117 +1,107 @@
 {
  "total_chamados": 14936,
  "com_conferencia_glpi": 14933,
- "verdade_glpi": 14310,
- "verdade_manual": 623,
+ "verdade_glpi": 14767,
+ "verdade_manual": 166,
  "pendente_glpi_errado_sem_q": 0,
  "sem_conferencia": 3,
- "correto_com_q_preenchida": 7,
- "errado_com_q_igual_a_c": 132,
+ "correto_com_q_preenchida": 5,
+ "errado_com_q_igual_a_c": 131,
  "por_modelo": {
   "naive_bayes": {
-   "correto": 10480,
-   "errado": 4453,
+   "correto": 10116,
+   "errado": 4817,
    "pendente": 0,
    "sem_predicao": 0,
    "avaliados": 14933,
-   "acuracia": 0.7018
+   "acuracia": 0.6774
   },
   "regressao_logistica": {
-   "correto": 11863,
-   "errado": 3070,
+   "correto": 12747,
+   "errado": 2186,
    "pendente": 0,
    "sem_predicao": 0,
    "avaliados": 14933,
-   "acuracia": 0.7944
+   "acuracia": 0.8536
   },
   "linear_svc": {
-   "correto": 12140,
-   "errado": 2793,
+   "correto": 12504,
+   "errado": 2429,
    "pendente": 0,
    "sem_predicao": 0,
    "avaliados": 14933,
-   "acuracia": 0.813
+   "acuracia": 0.8373
   },
   "sgd": {
-   "correto": 11899,
-   "errado": 3034,
+   "correto": 12670,
+   "errado": 2263,
    "pendente": 0,
    "sem_predicao": 0,
    "avaliados": 14933,
-   "acuracia": 0.7968
+   "acuracia": 0.8485
   },
   "extra_trees": {
-   "correto": 11752,
-   "errado": 3181,
+   "correto": 11502,
+   "errado": 3431,
    "pendente": 0,
    "sem_predicao": 0,
    "avaliados": 14933,
-   "acuracia": 0.787
+   "acuracia": 0.7702
   },
   "random_forest": {
-   "correto": 11590,
-   "errado": 3343,
+   "correto": 11362,
+   "errado": 3571,
    "pendente": 0,
    "sem_predicao": 0,
    "avaliados": 14933,
-   "acuracia": 0.7761
+   "acuracia": 0.7609
   },
   "lstm": {
-   "correto": 10424,
-   "errado": 4509,
+   "correto": 10721,
+   "errado": 4212,
    "pendente": 0,
    "sem_predicao": 0,
    "avaliados": 14933,
-   "acuracia": 0.6981
+   "acuracia": 0.7179
   },
   "transformer_ft": {
-   "correto": 5738,
-   "errado": 3769,
+   "correto": 5571,
+   "errado": 3936,
    "pendente": 0,
    "sem_predicao": 5426,
    "avaliados": 9507,
-   "acuracia": 0.6036
+   "acuracia": 0.586
   }
  },
  "distribuicao_q": {
-  "Manutenção Preventiva > Ar condicionado split": 188,
-  "Instalação de Acessórios e Mobiliário > Instalação/reparo de equipamentos (Suportes de TV, acessórios de banheiro e quadro branco)": 114,
-  "Outros > Erro de chamado": 52,
-  "Manutenção Preventiva > Reservatório": 37,
-  "Estrutura Predial > Esquadrias, porta, portão e janelas": 34,
-  "Hidrossanitária > Hidráulica": 28,
-  "TI / Dados / Rede > Ponto de rede / fibra ótica / Wi-fi": 23,
-  "Elétrica > Nobreak": 22,
-  "Estrutura Predial > Forro": 22,
-  "Elétrica > Iluminação": 15,
-  "Instalação de Acessórios e Mobiliário > Placas de identificação": 14,
-  "Elétrica > Instalações elétricas": 13,
-  "Estrutura Predial > Telhados, calhas, rufos, etc.": 9,
-  "Suprimentos / Apoio Técnico > Materiais": 9,
-  "Climatização > Ar condicionado split": 6,
-  "Elétrica > Gerador": 6,
-  "Hidrossanitária > ETA / ETE": 6,
-  "Estrutura Predial > Alvenaria / Pisos / Estrutura": 5,
+  "Manutenção Preventiva > Ar condicionado split": 72,
+  "Acessórios, Mobiliário e Sinalização > Acessórios e mobiliário (quadro, suporte de TV, dispenser, prateleira, assento de vaso, estante, mesa, cadeira, banner)": 23,
+  "Outros > Chamado de outro setor / erro": 21,
+  "Estrutura Predial > Esquadrias (porta, janela, fechadura, vidro)": 6,
+  "Hidrossanitária > Hidráulica (torneira, vaso, bebedouro, vazamento, entupimento)": 6,
+  "Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)": 5,
   "Climatização > Ar condicionado central": 4,
-  "Estrutura Predial > Pintura": 3,
-  "Hidrossanitária > Bomba": 3,
-  "Manutenção Preventiva > Ar condicionado central": 3,
-  "Estrutura Predial > Instalações Especiais (gás, ar comprimido, etc.)": 2,
-  "Manutenção Preventiva > Telhados, calhas, rufos, etc.": 1,
-  "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)": 1,
-  "Suprimentos / Apoio Técnico > Limpeza de equipamentos, ambiente e mobiliário": 1,
-  "Suprimentos / Apoio Técnico > Transporte": 1,
-  "Área Externa e Ambiental > Manutenção área externa / meio ambiente / Poda de árvore / Roçagem": 1
+  "Elétrica > Instalações elétricas (tomada, disjuntor, falta de energia)": 4,
+  "Hidrossanitária > ETA e ETE (estação de água ou de esgoto)": 4,
+  "TI / Dados / Rede > Rede de dados (ponto de rede, cabo, fibra, Wi-Fi, câmera)": 4,
+  "Estrutura Predial > Cobertura e infiltração (goteira, telhado, calha, impermeabilização)": 3,
+  "Estrutura Predial > Forro": 3,
+  "Suprimentos / Apoio Técnico > Material de estoque, insumo e ferramenta": 3,
+  "Elétrica > Iluminação (lâmpada, luminária, refletor)": 2,
+  "Acessórios, Mobiliário e Sinalização > Sinalização (placa, piso tátil)": 1,
+  "Elétrica > Nobreak": 1,
+  "Estrutura Predial > Alvenaria, pisos e estrutura (parede, piso, bancada, tampa de concreto, calçada, rampa, muro, rachadura)": 1,
+  "Estrutura Predial > Pintura": 1,
+  "Hidrossanitária > Bomba": 1,
+  "Segurança contra Incêndio > Sistemas de combate a incêndio (extintores, hidrantes)": 1
  },
- "categorias_distintas_q": 28,
+ "categorias_distintas_q": 20,
  "ids_correto_com_q_preenchida": [
   "3360",
   "2026080316",
-  "2026080529",
   "2026090165",
   "2026090262",
-  "2026090267",
-  "2026100169"
+  "2026090267"
  ],
  "ids_errado_com_q_igual_a_c": [
   "1800",
@@ -165,7 +155,7 @@
   "2018090213",
   "2018090215"
  ],
- "gerado_em": "28/12/2026 04:08",
+ "gerado_em": "28/12/2026 18:43",
  "aba": "CONFERENCIA_MULTIMODELO",
  "regra": "M='Correto' -> verdade = C; M='Errado' + Q preenchida -> verdade = Q; M='Errado' sem Q -> pendente; M vazio -> ignorado"
 }
