@@ -42,6 +42,7 @@ import planilha as pl
 STATUS_DECIDIDO = "decidido"
 STATUS_RESTRITO = "restrito"
 STATUS_SEM_VALIDACAO = "sem_validacao"
+FONTE_MUDANCA = "mudanca_categorias"
 
 
 def _normalizar_id(valor: Any) -> str:
@@ -185,8 +186,23 @@ def carregar_decisoes(sh, aba_principal: str,
         i = c1 - 1
         return str(linha[i] or "").strip() if len(linha) > i else ""
 
+    # Decisao mais nova do pesquisador (28/12/2026): prevalece sobre M/N/P/Q,
+    # que se referem as categorias antigas. Ver planilha.ler_mudanca_categorias.
+    mudanca = pl.ler_mudanca_categorias(sh)
+
     out: dict[int, dict[str, Any]] = {}
     for pos, linha in enumerate(bloco[1:], start=2):
+        id_linha = _normalizar_id(cel(linha, 1))
+        if id_linha in mudanca:
+            nova = mudanca[id_linha]
+            out[id_linha if chave == "id" else pos] = {
+                "decidida": nova, "fonte_decisao": FONTE_MUDANCA,
+                "eliminadas": set(), "conflito": False, "status": STATUS_DECIDIDO,
+                "historico": pl.normalizar_categoria(cel(linha, col_historico)),
+                "ia1": pl.normalizar_categoria(cel(linha, col_ia1)),
+                "reclass": pl.normalizar_categoria(cel(linha, col_reclass)),
+                "categoria_manual": pl.normalizar_categoria(cel(linha, col_categoria_manual))}
+            continue
         v_glpi = _norm_veredito(cel(linha, col_conf_glpi))
         # so_conferencia_glpi: deriva a verdade APENAS de M (+ Q), ignorando N e P.
         # Decisao do pesquisador em 2026-08-01: N (CONFERENCIA IA) conferia uma

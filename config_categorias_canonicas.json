@@ -2,11 +2,34 @@
   "_descricao": "Mapa de-para de categorias GLPI renomeadas desde o inicio do experimento. Toda vez que o GLPI renomear uma categoria (a coluna C 'CATEGORIA COMPLETA' passa a usar um nome diferente do usado ate entao), o nome ANTIGO fica 'preso' no historico da planilha e o pipeline de IA (treino/classificacao/reclassificacao/decisao validada) continuaria aprendendo e reproduzindo o nome antigo para sempre, ja que nao existe taxonomia externa no repositorio — as classes do classificador sao literalmente o conjunto de strings distintas vistas na coluna C. Este arquivo e a fonte unica de verdade para corrigir isso: 'antigo' -> 'atual'. Consumido por src/planilha.py::normalizar_categoria(), chamada em todo ponto do pipeline que le a coluna C como rotulo de treino ou referencia de comparacao. Adicionar novos casos aqui (nao hardcodar em scripts individuais) sempre que uma renomeacao do GLPI for confirmada com o Adinailson.",
   "_uso": "python scripts/migracoes/migrar_categorias_canonicas.py aplica este mapa na coluna C da planilha viva (dry-run por padrao; --aplicar para gravar). src/planilha.py::normalizar_categoria() aplica o mesmo mapa em memoria, em toda execucao de classificacao/reclassificacao, para que classes novas nunca mais sejam aprendidas com nome antigo mesmo que a planilha ainda nao tenha sido migrada.",
   "mapa": {
-    "Climatização > Ar condicionado": "Climatização > Ar condicionado split",
+    "Climatização > Ar condicionado": "Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)",
     "Manutenção Preventiva > Sistemas de incêndio": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
     "Manutenção Preventiva > Extintor": "Manutenção Preventiva > Sistemas de combate a incêndio (extintores, hidrantes)",
-    "Área Externa e Ambiental > Poda de árvore / Roçagem": "Área Externa e Ambiental > Manutenção área externa / meio ambiente / Poda de árvore / Roçagem",
-    "Área Externa e Ambiental > Manutenção área externa / meio ambiente": "Área Externa e Ambiental > Manutenção área externa / meio ambiente / Poda de árvore / Roçagem"
+    "Área Externa e Ambiental > Poda de árvore / Roçagem": "Área Externa e Ambiental > Área externa e controle de pragas (poda, roçagem, drenagem, cupim, marimbondo)",
+    "Área Externa e Ambiental > Manutenção área externa / meio ambiente": "Área Externa e Ambiental > Área externa e controle de pragas (poda, roçagem, drenagem, cupim, marimbondo)",
+    "Climatização > Ar condicionado split": "Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)",
+    "Hidrossanitária > Hidráulica": "Hidrossanitária > Hidráulica (torneira, vaso, bebedouro, vazamento, entupimento)",
+    "Elétrica > Iluminação": "Elétrica > Iluminação (lâmpada, luminária, refletor)",
+    "Elétrica > Instalações elétricas": "Elétrica > Instalações elétricas (tomada, disjuntor, falta de energia)",
+    "Elétrica > Subestação": "Elétrica > Subestação (transformador de média tensão, mufla, chave fusível)",
+    "Estrutura Predial > Infiltração": "Estrutura Predial > Cobertura e infiltração (goteira, telhado, calha, impermeabilização)",
+    "Estrutura Predial > Telhados, calhas, rufos, etc.": "Estrutura Predial > Cobertura e infiltração (goteira, telhado, calha, impermeabilização)",
+    "Estrutura Predial > Esquadrias, porta, portão e janelas": "Estrutura Predial > Esquadrias (porta, janela, fechadura, vidro)",
+    "Estrutura Predial > Alvenaria / Pisos / Estrutura": "Estrutura Predial > Alvenaria, pisos e estrutura (parede, piso, bancada, tampa de concreto, calçada, rampa, muro, rachadura)",
+    "Estrutura Predial > Instalações Especiais (gás, ar comprimido, etc.)": "Estrutura Predial > Instalações especiais (gás, ar comprimido)",
+    "TI / Dados / Rede > Ponto de rede / fibra ótica / Wi-fi": "TI / Dados / Rede > Rede de dados (ponto de rede, cabo, fibra, Wi-Fi, câmera)",
+    "Instalação de Acessórios e Mobiliário > Placas de identificação": "Acessórios, Mobiliário e Sinalização > Sinalização (placa, piso tátil)",
+    "Instalação de Acessórios e Mobiliário > Instalação/reparo de equipamentos (Suportes de TV, acessórios de banheiro e quadro branco)": "Acessórios, Mobiliário e Sinalização > Acessórios e mobiliário (quadro, suporte de TV, dispenser, prateleira, assento de vaso, estante, mesa, cadeira, banner)",
+    "Área Externa e Ambiental > Manutenção área externa / meio ambiente / Poda de árvore / Roçagem": "Área Externa e Ambiental > Área externa e controle de pragas (poda, roçagem, drenagem, cupim, marimbondo)",
+    "Área Externa e Ambiental > Drenagem": "Área Externa e Ambiental > Área externa e controle de pragas (poda, roçagem, drenagem, cupim, marimbondo)",
+    "Hidrossanitária > ETA / ETE": "Hidrossanitária > ETA e ETE (estação de água ou de esgoto)",
+    "Manutenção Preventiva > Esgoto": "Manutenção Preventiva > Rede de água e esgoto",
+    "Manutenção Preventiva > Hidráulica": "Manutenção Preventiva > Rede de água e esgoto",
+    "Manutenção Preventiva > Telhados, calhas, rufos, etc.": "Manutenção Preventiva > Telhados, calhas e rufos",
+    "Outros > Erro de chamado": "Outros > Chamado de outro setor / erro",
+    "Outros > Outros": "Outros > Chamado de outro setor / erro",
+    "Projetos e Reformas > Projeto": "Projetos e Reformas > Elaboração e análise de projeto",
+    "Suprimentos / Apoio Técnico > Materiais": "Suprimentos / Apoio Técnico > Material de estoque, insumo e ferramenta"
   },
   "_confirmado_por_adinailson_em": "2026-07-25",
   "_notas_por_caso": {
@@ -15,5 +38,6 @@
     "Manutenção Preventiva > Extintor": "14 chamados historicos, taxa de concordancia 100%. Mesmo padrao do caso 'Sistemas de incendio' acima: nome truncado do mesmo pai 'Manutencao Preventiva', apontando para o mesmo destino ja migrado ('Sistemas de combate a incendio'). Usuario ja mesclou essa categoria diretamente no GLPI em 28/07/2026; entrada adicionada aqui como rede de seguranca para chamados historicos que o sync do GLPI nao corrigir retroativamente.",
     "Área Externa e Ambiental > Poda de árvore / Roçagem": "18 chamados historicos, taxa de concordancia 88,9%, mas a categoria-alvo tinha a pior combinacao de concordancia (54,3%) e confianca (40,9%) da base — analise de cruzamento de taxonomia (docs/dados/cruzamento_taxonomia.json, min_chamados_categoria=5) confirmou correlacao de vocabulario de 0,52 e confusao de 9,8% entre as duas, 6a colocada entre 40 pares candidatos.",
     "Área Externa e Ambiental > Manutenção área externa / meio ambiente": "Usuario excluiu a categoria 'Poda de arvore / Rocagem' no GLPI e renomeou esta (a categoria maior, 188 registros historicos) para o nome combinado 'Manutencao area externa / meio ambiente / Poda de arvore / Rocagem' — NAO e hierarquia de 3 niveis, e um unico nome de categoria com '/' internos, igual ao padrao ja usado em 'Poda de arvore / Rocagem'. Por isso os DOIS nomes antigos (este e 'Poda de arvore / Rocagem') apontam para o mesmo alvo novo. Confirmado pelo usuario em 28/07/2026 apos correcao de uma mesclagem que eu tinha mapeado errado (destino antigo, nao o nome novo)."
-  }
+  },
+  "_nomes_de_28_12_2026": "Mudanca total das categorias no GLPI em 28/12/2026, com 41 categorias, decidida pelo Adinailson. O mapa cobre os nomes trocados no cadastro e as categorias que se juntaram. Os chamados que mudaram um a um seguem a aba MUDANCA_CATEGORIAS da planilha, lida por src/planilha.py::ler_mudanca_categorias. Reforma, Limpeza, Transporte, Entrada de Energia, Bomba e Aplicacao cupinicida preventivas sairam sem destino unico e por isso nao estao no mapa."
 }

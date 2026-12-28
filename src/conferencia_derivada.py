@@ -226,6 +226,9 @@ def ler_chamados(sh, config: dict) -> list[dict[str, Any]]:
         i = c1 - 1
         return str(linha[i] or "").strip() if len(linha) > i else ""
 
+    # Decisao mais nova do pesquisador, acima de M e Q. Ver
+    # planilha.ler_mudanca_categorias.
+    mudanca = pl.ler_mudanca_categorias(sh)
     out = []
     for pos, linha in enumerate(bloco[1:], start=2):
         id_chamado = normalizar_id(cel(linha, c_id))
@@ -238,6 +241,9 @@ def ler_chamados(sh, config: dict) -> list[dict[str, Any]]:
             "conf_glpi": cel(linha, c_m),
             "categoria_manual": pl.normalizar_categoria(cel(linha, c_q)),
         })
+        if id_chamado in mudanca:
+            out[-1].update(categoria_glpi=mudanca[id_chamado],
+                           conf_glpi="Correto", categoria_manual="")
     return out
 
 

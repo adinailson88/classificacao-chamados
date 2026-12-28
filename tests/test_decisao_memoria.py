@@ -306,6 +306,60 @@ class _PlanilhaFalsa:
         return self._ws
 
 
+class _PlanilhaComMudanca:
+    """Duas abas: a principal e a MUDANCA_CATEGORIAS."""
+
+    def __init__(self, bloco, mudanca):
+        self._abas = {"PRINCIPAL": _WorksheetFalsa(bloco),
+                      pl.ABA_MUDANCA_CATEGORIAS: _WorksheetFalsa(mudanca)}
+
+    def worksheet(self, nome):
+        return self._abas[nome]
+
+
+class TestMudancaDeCategorias(unittest.TestCase):
+    """A decisao de 28/12/2026 prevalece sobre M/N/P/Q dos chamados da lista."""
+
+    CAB = ["ID Chamado", "TÍTULO", "CATEGORIA COMPLETA", "", "", "", "Classificação IA",
+           "", "", "", "", "", "CONFERÊNCIA GLPI", "CONFERÊNCIA IA", "Classificação IA - 2",
+           "CONFERÊNCIA IA - 2", "CATEGORIA CORRETA MANUAL"]
+    NOVA = "Estrutura Predial > Pintura"
+
+    def _linha(self, id_, c, g, m, n):
+        return [id_, "t", c, "", "", "", g, "", "", "", "", "", m, n, "", "", ""]
+
+    def _abrir(self):
+        bloco = [self.CAB,
+                 self._linha(10.0, self.NOVA, "Elétrica > Gerador", "Errado", "Correto"),
+                 self._linha(11.0, "Elétrica > Gerador", "Elétrica > Gerador", "Correto", "Correto")]
+        mudanca = [["ID Chamado", "Categoria antiga", "Categoria nova"],
+                   ["10", "Elétrica > Gerador", self.NOVA]]
+        return _PlanilhaComMudanca(bloco, mudanca)
+
+    def test_chamado_da_lista_usa_a_categoria_nova(self):
+        for chave, k in (("linha", 2), ("id", "10")):
+            d = dv.carregar_decisoes(self._abrir(), "PRINCIPAL", chave=chave)[k]
+            self.assertEqual(d["decidida"], self.NOVA)
+            self.assertEqual(d["fonte_decisao"], dv.FONTE_MUDANCA)
+            self.assertFalse(d["conflito"])
+            self.assertEqual(d["eliminadas"], set())
+
+    def test_chamado_fora_da_lista_segue_as_conferencias(self):
+        d = dv.carregar_decisoes(self._abrir(), "PRINCIPAL")[3]
+        self.assertEqual(d["decidida"], "Elétrica > Gerador")
+        self.assertEqual(d["fonte_decisao"], "conferencia_ia")
+
+    def test_conferencia_derivada_usa_a_categoria_nova(self):
+        import conferencia_derivada as cd
+        chamados = {c["id"]: c for c in cd.ler_chamados(self._abrir(), {"aba_principal": "PRINCIPAL"})}
+        self.assertEqual(chamados["10"]["categoria_glpi"], self.NOVA)
+        self.assertEqual(chamados["10"]["conf_glpi"], "Correto")
+        self.assertEqual(chamados["11"]["conf_glpi"], "Correto")
+
+    def test_aba_sem_os_cabecalhos_e_ignorada(self):
+        self.assertEqual(pl.ler_mudanca_categorias(_PlanilhaFalsa([self.CAB, ["10"]])), {})
+
+
 class TestNormalizacaoSimetricaEmCarregarDecisoes(unittest.TestCase):
     """Regressao do incidente de 2026-08-01.
 
@@ -318,8 +372,8 @@ class TestNormalizacaoSimetricaEmCarregarDecisoes(unittest.TestCase):
     """
 
     ANTIGO = "Área Externa e Ambiental > Manutenção área externa / meio ambiente"
-    NOVO = ("Área Externa e Ambiental > Manutenção área externa / meio ambiente"
-            " / Poda de árvore / Roçagem")
+    NOVO = ("Área Externa e Ambiental > Área externa e controle de pragas "
+            "(poda, roçagem, drenagem, cupim, marimbondo)")
 
     CABECALHO = ["ID Chamado", "TITULO", "CATEGORIA COMPLETA", "d", "e", "f",
                  "Classificação IA", "h", "i", "j", "k", "l",
