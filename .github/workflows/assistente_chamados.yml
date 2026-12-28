@@ -11,7 +11,7 @@ on:
         description: "avaliar, sugerir ou comparar o motor novo com o LSTM"
         type: choice
         default: avaliar
-        options: [avaliar, sugerir, motor-vivo]
+        options: [avaliar, sugerir, motor-vivo, ensaio-etapa1]
       aplicar:
         description: "Gravar as sugestoes na planilha do assistente"
         type: boolean
@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   assistente:
-    if: inputs.modo != 'motor-vivo'
+    if: inputs.modo == 'avaliar' || inputs.modo == 'sugerir'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -65,13 +65,13 @@ jobs:
 
   # So leitura: os dois motores nos mesmos chamados, uma parte por maquina.
   motor_vivo:
-    if: inputs.modo == 'motor-vivo'
+    if: inputs.modo == 'motor-vivo' || inputs.modo == 'ensaio-etapa1'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        parte: [novos1, novos2, novos3, sorteio1, sorteio2]
+        parte: ${{ fromJSON(inputs.modo == 'ensaio-etapa1' && '["ensaio"]' || '["novos1","novos2","novos3","sorteio1","sorteio2"]') }}
     env:
       SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
       HISTORICO_SPREADSHEET_ID: ${{ secrets.HISTORICO_SPREADSHEET_ID }}
@@ -92,7 +92,11 @@ jobs:
           if [ -z "$GCP_SA_KEY" ]; then echo "Secret GCP_SA_KEY ausente." >&2; exit 1; fi
           printf '%s' "$GCP_SA_KEY" > credenciais_sa.json
       - name: Medir
+        if: matrix.parte != 'ensaio'
         run: python -u -W ignore src/comparar_motor_vivo.py --parte "${{ matrix.parte }}"
+      - name: Ensaiar a Etapa 1 com o motor novo, sem gravar
+        if: matrix.parte == 'ensaio'
+        run: python -u -W ignore src/executar_etapa1.py --modelo hierarquico --ensaio 300
       - name: Remover credenciais
         if: always()
         run: rm -f credenciais_sa.json
