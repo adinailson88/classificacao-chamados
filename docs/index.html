@@ -909,7 +909,7 @@
       <div class="definition"><strong>Concordancia</strong>: proporcao de previsoes da IA iguais a categoria historica do chamado.</div>
       <div class="definition"><strong>Confianca media</strong>: media da probabilidade atribuida pelo classificador as categorias previstas.</div>
       <div class="definition"><strong>Faixas de confianca</strong>: abaixo de 70%, entre 70% e 95%, e acima ou igual a 95%.</div>
-      <div class="definition"><strong>Executor</strong>: modelo ou etapa que gerou a classificacao, como LSTM, RF_Fallback ou Reclass_LSTM.</div>
+      <div class="definition"><strong>Executor</strong>: modelo ou etapa que gerou a classificacao, como LSTM, HIERARQUICO, RF_Fallback ou Reclass_LSTM. Desde 28/12/2026 os chamados novos sao classificados pelo motor hierarquico, que escolhe a categoria mae e depois a filha.</div>
       <div class="definition"><strong>Ganho liquido</strong>: quantidade de chamados corrigidos na reclassificacao menos a quantidade de chamados prejudicados.</div>
       <div class="definition"><strong>Entropia de Shannon</strong>: medida de dispersao. Neste painel, indica se as previsoes se concentram em poucas categorias ou se ficam espalhadas por muitas categorias.</div>
       <div class="definition"><strong>Divergencia Jensen-Shannon</strong>: distancia simetrica entre duas distribuicoes; aqui compara a distribuicao prevista por uma IA com a distribuicao historica das categorias.</div>
@@ -953,7 +953,7 @@
         <tbody>
           <tr><td>Tokenizacao</td><td>Ajuda a explicar por que o texto precisa ser quebrado antes do modelo.</td><td>Nos modelos TF-IDF, o termo/bigrama cumpre papel parecido, mas nao e token de LLM generativo.</td></tr>
           <tr><td>Embeddings</td><td>Explica a camada de embedding do LSTM e o embedding contextual do transformer local.</td><td>TF-IDF tambem gera vetor, mas nao e embedding neural.</td></tr>
-          <tr><td>Atencao / Transformer</td><td>Serve para explicar o modelo robusto local e o BERTimbau/transformer_ft quando usados.</td><td>Nao descreve a Etapa 1 oficial inteira, que usa LSTM e comparativos TF-IDF.</td></tr>
+          <tr><td>Atencao / Transformer</td><td>Serve para explicar o modelo robusto local e o BERTimbau/transformer_ft quando usados.</td><td>Nao descreve a Etapa 1 oficial, que usou LSTM ate 28/12/2026 e desde entao usa o motor hierarquico.</td></tr>
           <tr><td>Janela de contexto</td><td>Ajuda a justificar limites como 120, 128 ou 220 tokens nos modelos neurais.</td><td>Texto fora do limite pode ser truncado; por isso campos objetivos no chamado importam.</td></tr>
           <tr><td>Saida por probabilidade</td><td>Ajuda a explicar <code>H</code> avaliacao/confianca e a necessidade de calibracao.</td><td>Softmax alto nao e prova final; a validacao humana e a calibracao decidem confiabilidade.</td></tr>
         </tbody>
@@ -973,7 +973,8 @@
           <tr><td>LinearSVC</td><td>TF-IDF + SVM linear</td><td>ate 30.000 termos</td><td>~30k x categorias</td><td class="tempo-exec" data-tempo-modelo="linear_svc" data-curto="1">&hellip;</td></tr>
           <tr><td>SGD</td><td>TF-IDF + linear online</td><td>ate 30.000 termos</td><td>~30k x categorias</td><td class="tempo-exec" data-tempo-modelo="sgd" data-curto="1">&hellip;</td></tr>
           <tr><td>ExtraTrees / Random Forest</td><td>TF-IDF + arvores</td><td>ate 30.000 termos</td><td>200 arvores</td><td class="tempo-exec" data-tempo-modelo="extra_trees,random_forest" data-curto="1">&hellip;</td></tr>
-          <tr><td>LSTM padrao</td><td>rede neural BiLSTM</td><td>vocab 8.000; 120 tokens; emb. 128</td><td>~1,1 milhao</td><td class="tempo-exec" data-tempo-workflow="etapa1_turnos.yml" data-curto="1">&hellip;</td></tr>
+          <tr><td>LSTM padrao</td><td>rede neural BiLSTM</td><td>vocab 8.000; 120 tokens; emb. 128</td><td>~1,1 milhao</td><td>~134 s (treino)</td></tr>
+          <tr><td>Motor hierarquico</td><td>TF-IDF + SVM linear, mae e filha</td><td>titulo e descricao do pedido</td><td>um modelo por mae</td><td class="tempo-exec" data-tempo-workflow="etapa1_turnos.yml" data-curto="1">&hellip;</td></tr>
           <tr><td>LSTM robusto</td><td>rede neural 2x BiLSTM</td><td>vocab 20.000; 220 tokens; emb. 192</td><td>~4,6 milhoes</td><td class="tempo-exec" data-tempo-workflow="reclassificacao_robusta.yml" data-curto="1">&hellip;</td></tr>
           <tr><td>Robusto (Transformer)</td><td>MiniLM multilingue</td><td>~128 tokens; emb. 384 dims</td><td>~118 milhoes</td><td class="tempo-exec" data-tempo-workflow="transformer_ft.yml" data-curto="1">&hellip;</td></tr>
         </tbody>
@@ -1038,7 +1039,7 @@
         <div class="mod">
           <h3>LSTM (rede neural)</h3>
           <div class="tipo">sequencia &middot; rede recorrente bidirecional</div>
-          <div class="tempo-exec" data-tempo-workflow="etapa1_turnos.yml">&#9201; carregando medicao&hellip;</div>
+          <div>&#9201; ~134 s (treino)</div>
           <p>Le o chamado palavra por palavra mantendo uma "memoria" que se atualiza a cada token, com portas que decidem o que guardar ou esquecer. Le nos dois sentidos (BiLSTM) e no fim aplica softmax.</p>
           <div class="eqbox">h<sub>t</sub> = LSTM(h<sub>t&minus;1</sub>, x<sub>t</sub>) &nbsp;|&nbsp; c<sub>t</sub> = f<sub>t</sub>&middot;c<sub>t&minus;1</sub> + i<sub>t</sub>&middot;c&#771;<sub>t</sub></div>
           <div class="xls"><strong>Excel:</strong> uma coluna "memoria" em que cada celula usa a celula da linha anterior: <code>=memoria_anterior*porta_esquecer + nova_info*porta_entrar</code>, varrendo o texto do inicio ao fim e do fim ao inicio.</div>

@@ -6,14 +6,15 @@ Cada execução processa só os chamados PENDENTES (coluna G vazia), em turnos d
 longo do tempo (o workflow roda de tempos em tempos e a base vai sendo
 classificada gradualmente). Segue o roteiro (etapas 3,4,6-16):
 
-- classifica com LSTM primário + RF fallback (faixas: >=95% LSTM / <95% LSTM_BAIXA_CONF);
+- classifica com o modelo de --modelo e marca _BAIXA_CONF no executor abaixo de 95%;
 - grava G:J + fórmula de conferência K (=SE(G="";"";G=C), IA x original);
 - APPEND nas abas LOG_TURNOS_CLASSIFICACAO, LOG_LINHA_A_LINHA, SNAPSHOT_ETAPA_1;
 - atualiza EXPERIMENTO_CONFIG e METRICAS_EXPERIMENTO;
 - todas as taxas/confianças são gravadas como FRAÇÃO 0-1 e formatadas como %.
 
 Sem --aplicar = dry-run. Modelos no escopo: producao (LSTM+RF), baseline (TF-IDF) ou
-hierarquico (src/motor_hierarquico.py). O agendamento usa producao.
+hierarquico (src/motor_hierarquico.py). O agendamento usa hierarquico
+desde 28/12/2026.
 --ensaio N trata os N ultimos chamados como pendentes, sem gravar nada.
 """
 

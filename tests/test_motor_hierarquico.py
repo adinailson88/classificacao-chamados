@@ -74,12 +74,19 @@ class TesteEtapa1(unittest.TestCase):
         self.assertEqual(len(treino), 35)
         self.assertEqual(cats[0], AGUA)
 
-    def test_padrao_continua_lstm_e_ensaio_nao_grava(self):
+    def test_ensaio_nao_grava(self):
         with mock.patch.object(sys, "argv", ["x"]):
             self.assertEqual(e1.parse_args().modelo, "producao")
         with mock.patch.object(sys, "argv", ["x", "--ensaio", "10", "--aplicar"]), mock.patch("sys.stderr"):
             with self.assertRaises(SystemExit):
                 e1.parse_args()
+
+
+class TesteAgendamento(unittest.TestCase):
+    def test_rotina_usa_o_motor_novo(self):
+        t = (RAIZ / ".github/workflows/etapa1_turnos.yml").read_text(encoding="utf-8")
+        self.assertIn("github.event.inputs.modelo || 'hierarquico'", t)
+        self.assertIn("default: hierarquico", t)
 
 
 class TesteComparacao(unittest.TestCase):
