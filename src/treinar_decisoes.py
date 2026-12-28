@@ -37,10 +37,10 @@ JANELAS = ((0.7, 0.8), (0.8, 0.9), (0.9, 1.0))
 MOMENTOS = {"abertura": (ca.BASE, 0), "fechado": (ca.TUDO, None)}
 HOJE, NOVO, REGRAS = "motor de hoje", "treinado com as decisões", "com as decisões e as regras"
 ALVOS, MINIMO, PRECISAO = (0.95, 0.90), 5, 0.90
-CAB_RESUMO = ["Leitura", "Motor", "Teste", "Acerto", "F1 macro", "Acerto sem as preventivas", "Acerto nos rótulos revisados", "Acerto nos que mudam de categoria"]
+CAB_RESUMO = ["Leitura", "Motor", "Teste", "Acerto", "F1 macro", "Acerto sem as preventivas", "Acerto nos rótulos revisados", "Acerto nos que mudam de categoria", "Acerto nos que não mudam"]
 CAB_DUVIDA = ["Leitura", "Teste", "Acerto buscado nos aceitos", "Parte aceita sem conferir", "Acerto nos aceitos", "Vão para você, a cada 100"]
 CAB_F1 = ["Categoria", "Chamados", "Hoje, abertura", "Decisões e regras, abertura", "Decisões e regras, fechado"]
-CAB_LISTA = ["ID Chamado", "Ano", "Título", "Categoria final", "O motor indica", "Confiança", "Leitura"]
+CAB_LISTA = ["ID Chamado", "Ano", "Título", "Categoria final", "O motor indica", "Confiança", "Leitura", "Já avaliado por você", "Concorda com a final"]
 
 
 def resposta_da_equipe(r: dict) -> str:
@@ -141,7 +141,7 @@ def medir(regs, hoje, z, nomes, grupos, revisado, jobs: int = 4) -> dict:
                         continue
                     ok = s[momento, motor][0] == z[b]
                     f1 = f1_score(z[b].astype(str), s[momento, motor][0].astype(str), average="macro", zero_division=0)
-                    L.append([ok.mean(), f1, *(ok[k].mean() if k.any() else np.nan for k in (~prev[b], revisado[b], muda[b]))])
+                    L.append([ok.mean(), f1, *(ok[k].mean() if k.any() else np.nan for k in (~prev[b], revisado[b], muda[b], ~muda[b]))])
                 resumo.append([momento, motor, teste, *(round(float(x), 4) for x in np.nanmean(L, axis=0))])
                 por_parte.append([momento, motor, teste, *(round(float(x[0]), 4) for x in L)])
         for teste in ("sorteio", "chamados novos"):
@@ -163,7 +163,7 @@ def medir(regs, hoje, z, nomes, grupos, revisado, jobs: int = 4) -> dict:
     for b, s in novos:
         for momento in MOMENTOS:
             q, c, cortes = s[momento, REGRAS]
-            lista += [[regs[i]["id"], regs[i]["abertura"].year, str(regs[i]["titulo"])[:150], z[i], q[k], round(float(c[k]), 4), momento] for k, i in enumerate(b) if c[k] < cortes[ALVOS[0]]]
+            lista += [[regs[i]["id"], regs[i]["abertura"].year, str(regs[i]["titulo"])[:150], z[i], q[k], round(float(c[k]), 4), momento, "Sim" if revisado[i] else "Não", "Sim" if q[k] == z[i] else "Não"] for k, i in enumerate(b) if c[k] < cortes[ALVOS[0]]]
     conta = Counter(k for s in S for m in MOMENTOS for k in s[m, "regras"])
     return {"resumo": resumo, "duvida": duvida, "partes": por_parte, "f1": F, "lista": sorted(lista, key=lambda r: (r[6], r[5])),
             "regras": sorted((" ".join(k), v) for k, v in conta.items()), "tamanhos": [(t, len(a), len(b)) for t, a, b, _ in partes]}
@@ -193,11 +193,11 @@ def main() -> int:
     for nome, linhas in (("RESUMO", [CAB_RESUMO] + r["resumo"]), ("DUVIDA", [CAB_DUVIDA] + r["duvida"]), ("PARTES", r["partes"]), ("REGRAS", r["regras"]), ("F1", [CAB_F1] + r["f1"])):
         for x in linhas:
             print(f"{nome} " + json.dumps(x, ensure_ascii=False))
-    print("LISTA " + json.dumps(Counter(x[6] for x in r["lista"]), ensure_ascii=False))
+    print("LISTA " + json.dumps(Counter(" | ".join((x[6], "avaliado " + x[7], "concorda " + x[8])) for x in r["lista"]), ensure_ascii=False))
     if not args.aplicar:
         print("modo=dry-run (nada gravado).")
         return 0
-    ac.gravar(destino, "Treino, resumo", CAB_RESUMO, r["resumo"], [4, 5, 6, 7, 8])
+    ac.gravar(destino, "Treino, resumo", CAB_RESUMO, r["resumo"], [4, 5, 6, 7, 8, 9])
     ac.gravar(destino, "Treino, dúvidas a cada 100", CAB_DUVIDA, r["duvida"], [3, 4, 5])
     ac.gravar(destino, "Treino, categorias", CAB_F1, r["f1"], [3, 4, 5])
     ac.gravar(destino, "Treino, chamados em dúvida", CAB_LISTA, r["lista"], [6])
