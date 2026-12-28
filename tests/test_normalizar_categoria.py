@@ -23,7 +23,7 @@ class TestNormalizarCategoria(unittest.TestCase):
     def test_categoria_ar_condicionado_bare_normaliza_para_split(self):
         self.assertEqual(
             pl.normalizar_categoria("Climatização > Ar condicionado"),
-            "Climatização > Ar condicionado split",
+            "Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)",
         )
 
     def test_categoria_sistemas_incendio_bare_normaliza_para_nome_completo(self):
@@ -34,8 +34,8 @@ class TestNormalizarCategoria(unittest.TestCase):
 
     def test_categoria_ja_canonica_permanece_inalterada(self):
         self.assertEqual(
-            pl.normalizar_categoria("Climatização > Ar condicionado split"),
-            "Climatização > Ar condicionado split",
+            pl.normalizar_categoria("Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)"),
+            "Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)",
         )
 
     def test_categoria_seguranca_incendio_nao_e_afetada(self):
@@ -46,9 +46,33 @@ class TestNormalizarCategoria(unittest.TestCase):
 
     def test_categoria_fora_do_mapa_retorna_inalterada(self):
         self.assertEqual(
-            pl.normalizar_categoria("Elétrica > Instalações elétricas"),
-            "Elétrica > Instalações elétricas",
+            pl.normalizar_categoria("Elétrica > Gerador"),
+            "Elétrica > Gerador",
         )
+
+    def test_nomes_de_28_12_2026(self):
+        casos = {
+            "Climatização > Ar condicionado split":
+                "Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)",
+            "Estrutura Predial > Telhados, calhas, rufos, etc.":
+                "Estrutura Predial > Cobertura e infiltração (goteira, telhado, calha, impermeabilização)",
+            "Estrutura Predial > Infiltração":
+                "Estrutura Predial > Cobertura e infiltração (goteira, telhado, calha, impermeabilização)",
+            "Manutenção Preventiva > Hidráulica": "Manutenção Preventiva > Rede de água e esgoto",
+            "Outros > Outros": "Outros > Chamado de outro setor / erro",
+        }
+        for antigo, novo in casos.items():
+            self.assertEqual(pl.normalizar_categoria(antigo), novo)
+
+    def test_mapa_chega_ao_nome_final_em_um_passo(self):
+        mapa = pl._carregar_mapa_categorias_canonicas()  # noqa: SLF001
+        self.assertEqual(set(mapa) & set(mapa.values()), set())
+
+    def test_preventiva_nunca_troca_de_mae(self):
+        mapa = pl._carregar_mapa_categorias_canonicas()  # noqa: SLF001
+        for antigo, novo in mapa.items():
+            self.assertEqual(antigo.startswith("Manutenção Preventiva >"),
+                             novo.startswith("Manutenção Preventiva >"), antigo)
 
     def test_string_vazia_nao_quebra(self):
         self.assertEqual(pl.normalizar_categoria(""), "")

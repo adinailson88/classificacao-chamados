@@ -64,14 +64,26 @@ TERMOS_EQUIPAMENTO: tuple[tuple[str, str], ...] = (
     ("extintor", f"{FAMILIA} > Sistemas de combate a incêndio (extintores, hidrantes)"),
     ("hidrante", f"{FAMILIA} > Sistemas de combate a incêndio (extintores, hidrantes)"),
     ("combate a incendio", f"{FAMILIA} > Sistemas de combate a incêndio (extintores, hidrantes)"),
-    ("telhado", f"{FAMILIA} > Telhados, calhas, rufos, etc."),
-    ("calha", f"{FAMILIA} > Telhados, calhas, rufos, etc."),
-    ("rufo", f"{FAMILIA} > Telhados, calhas, rufos, etc."),
-    ("esgoto", f"{FAMILIA} > Esgoto"),
-    ("fossa", f"{FAMILIA} > Esgoto"),
-    ("hidraulica", f"{FAMILIA} > Hidráulica"),
+    ("telhado", f"{FAMILIA} > Telhados, calhas e rufos"),
+    ("calha", f"{FAMILIA} > Telhados, calhas e rufos"),
+    ("rufo", f"{FAMILIA} > Telhados, calhas e rufos"),
+    ("esgoto", f"{FAMILIA} > Rede de água e esgoto"),
+    ("fossa", f"{FAMILIA} > Rede de água e esgoto"),
+    ("hidraulica", f"{FAMILIA} > Rede de água e esgoto"),
     ("poco artesiano", f"{FAMILIA} > Poços artesianos"),
 )
+
+
+# Nomes usados ate 28/12/2026. Servem so quando o conjunto avaliado ainda esta
+# nos nomes antigos, como o do artigo congelado.
+NOMES_ANTERIORES: dict[str, str] = {
+    "telhado": f"{FAMILIA} > Telhados, calhas, rufos, etc.",
+    "calha": f"{FAMILIA} > Telhados, calhas, rufos, etc.",
+    "rufo": f"{FAMILIA} > Telhados, calhas, rufos, etc.",
+    "esgoto": f"{FAMILIA} > Esgoto",
+    "fossa": f"{FAMILIA} > Esgoto",
+    "hidraulica": f"{FAMILIA} > Hidráulica",
+}
 
 
 def normalizar(texto: str) -> str:
@@ -127,6 +139,9 @@ def aplicar(texto: str, categorias_permitidas: set[str] | None = None
                 "motivo": ("sem termo de periodicidade" if not termos_p
                            else "sem termo de equipamento")}
     termo_eq, categoria = achado
+    if (categorias_permitidas is not None and categoria not in categorias_permitidas
+            and NOMES_ANTERIORES.get(termo_eq) in categorias_permitidas):
+        categoria = NOMES_ANTERIORES[termo_eq]
     if categorias_permitidas is not None and categoria not in categorias_permitidas:
         return {"categoria": None, "disparou": False,
                 "termos_periodicidade": termos_p, "termo_equipamento": termo_eq,

@@ -44,7 +44,7 @@ class TestRegrasPreventivas(unittest.TestCase):
         # 'calha' não pode casar em 'trabalha'; sem fronteira, casaria.
         r = rp.aplicar("Equipe que trabalha na rotina de limpeza do pátio")
         self.assertNotEqual(r["categoria"],
-                            "Manutenção Preventiva > Telhados, calhas, rufos, etc.")
+                            "Manutenção Preventiva > Telhados, calhas e rufos")
 
     def test_categoria_fora_do_conjunto_avaliado_nao_e_proposta(self):
         texto = "Preventiva mensal do poço artesiano do campus"
@@ -53,6 +53,13 @@ class TestRegrasPreventivas(unittest.TestCase):
         restrito = rp.aplicar(texto, {"Manutenção Preventiva > Gerador"})
         self.assertIsNone(restrito["categoria"])
         self.assertEqual(restrito["motivo"], "categoria fora do conjunto avaliado")
+
+    def test_conjunto_com_nome_antigo_continua_atendido(self):
+        texto = "Preventiva semestral do telhado do bloco"
+        antigo = "Manutenção Preventiva > Telhados, calhas, rufos, etc."
+        self.assertEqual(rp.aplicar(texto)["categoria"],
+                         "Manutenção Preventiva > Telhados, calhas e rufos")
+        self.assertEqual(rp.aplicar(texto, {antigo})["categoria"], antigo)
 
     def test_categorias_alvo_pertencem_a_familia_preventiva(self):
         for categoria in rp.categorias_alvo():

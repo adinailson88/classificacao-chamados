@@ -404,6 +404,46 @@ def normalizar_categoria(categoria: str) -> str:
     return mapa.get(categoria, categoria)
 
 
+ABA_MUDANCA_CATEGORIAS = "MUDANCA_CATEGORIAS"
+
+
+def ler_mudanca_categorias(sh) -> dict[str, str]:
+    """{id_chamado: categoria nova} dos chamados reclassificados um a um.
+
+    Em 28/12/2026 o pesquisador reviu as categorias e trocou 2.858 chamados no
+    GLPI. As conferencias M/N/P e a manual Q desses chamados foram feitas sobre
+    as categorias antigas e ficam como registro do experimento. Para treino e
+    comparacao vale a decisao mais nova, que esta nesta aba.
+
+    Exige os cabecalhos 'ID Chamado' e 'Categoria nova'. Sem a aba, avisa e
+    devolve vazio.
+    """
+    try:
+        bloco = sh.worksheet(ABA_MUDANCA_CATEGORIAS).get_values(
+            "A:H", value_render_option="UNFORMATTED_VALUE")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[aviso] aba {ABA_MUDANCA_CATEGORIAS} indisponivel: {type(exc).__name__}")
+        return {}
+    mapa = mapa_cabecalhos(bloco[0]) if bloco else {}
+    c_id = mapa.get(normalizar_cabecalho("ID Chamado"))
+    c_cat = mapa.get(normalizar_cabecalho("Categoria nova"))
+    if not c_id or not c_cat:
+        return {}
+    out: dict[str, str] = {}
+    for linha in bloco[1:]:
+        if len(linha) < max(c_id, c_cat):
+            continue
+        id_chamado = str(linha[c_id - 1] or "").strip()
+        try:
+            id_chamado = str(int(float(id_chamado)))
+        except (TypeError, ValueError):
+            pass
+        categoria = normalizar_categoria(str(linha[c_cat - 1] or "").strip())
+        if id_chamado and categoria:
+            out[id_chamado] = categoria
+    return out
+
+
 def localizar_coluna(cabecalho: list[Any], nomes: list[str] | tuple[str, ...],
                      default_1based: int) -> int:
     """Localiza a primeira coluna por cabecalho normalizado; usa fallback posicional."""

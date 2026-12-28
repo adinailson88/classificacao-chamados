@@ -57,27 +57,27 @@ class TestCalcularCorrecoes(unittest.TestCase):
     def test_identifica_linhas_com_nome_obsoleto(self):
         ws = self._ws([
             "Climatização > Ar condicionado",
-            "Climatização > Ar condicionado split",
-            "Elétrica > Instalações elétricas",
+            "Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)",
+            "Elétrica > Instalações elétricas (tomada, disjuntor, falta de energia)",
         ])
         config = {"range_leitura": "A:C"}
         col, a_corrigir, contagem = mig.calcular_correcoes(ws, config, self.mapa, "CATEGORIA COMPLETA")
         self.assertEqual(col, 3)
-        self.assertEqual(a_corrigir, {2: "Climatização > Ar condicionado split"})
+        self.assertEqual(a_corrigir, {2: "Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)"})
         self.assertEqual(contagem["Climatização > Ar condicionado"], 1)
 
     def test_coluna_classificacao_ia_e_identificada(self):
         ws = self._ws(
-            ["Climatização > Ar condicionado", "Elétrica > Iluminação"],
+            ["Climatização > Ar condicionado", "Elétrica > Gerador"],
             nome_coluna="Classificação IA",
         )
         config = {"range_leitura": "A:C"}
         col, a_corrigir, _ = mig.calcular_correcoes(ws, config, self.mapa, "Classificação IA")
         self.assertEqual(col, 3)
-        self.assertEqual(a_corrigir, {2: "Climatização > Ar condicionado split"})
+        self.assertEqual(a_corrigir, {2: "Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)"})
 
     def test_categoria_ja_canonica_nao_e_marcada(self):
-        ws = self._ws(["Climatização > Ar condicionado split"] * 3)
+        ws = self._ws(["Climatização > Climatização de ambientes (ar condicionado split, ventilador, exaustor)"] * 3)
         config = {"range_leitura": "A:C"}
         _, a_corrigir, _ = mig.calcular_correcoes(ws, config, self.mapa, "CATEGORIA COMPLETA")
         self.assertEqual(a_corrigir, {})
