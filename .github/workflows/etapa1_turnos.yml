@@ -5,7 +5,8 @@ name: Etapa 1 - classificacao progressiva
 # --max-turnos turnos, e faz APPEND nas abas (LOG_TURNOS_CLASSIFICACAO,
 # LOG_LINHA_A_LINHA, SNAPSHOT_ETAPA_1) alem de G:J + formula K e METRICAS.
 # Assim da para observar a evolucao da concordancia turno a turno ao longo do tempo.
-# Modelo padrao: producao (LSTM primario + RF fallback). Acesso via conta de servico.
+# Modelo padrao desde 28/12/2026: hierarquico (src/motor_hierarquico.py), escolhido pelo
+# autor. O LSTM (producao) continua disponivel na execucao manual. Acesso via conta de servico.
 
 on:
   schedule:
@@ -13,12 +14,13 @@ on:
   workflow_dispatch:
     inputs:
       modelo:
-        description: "Modelo (producao=LSTM+RF; baseline=TF-IDF)"
+        description: "Modelo (hierarquico; producao=LSTM+RF; baseline=TF-IDF)"
         type: choice
-        default: producao
+        default: hierarquico
         options:
           - producao
           - baseline
+          - hierarquico
       max_turnos:
         description: "Turnos de 15 por execucao"
         default: "60"
@@ -50,7 +52,7 @@ jobs:
       - name: Instalar dependencias leves
         run: python -m pip install --retries 5 --timeout 120 -r requirements-leves.txt
       - name: TensorFlow apenas para modelo de producao
-        if: ${{ github.event_name == 'schedule' || github.event.inputs.modelo == 'producao' || github.event.inputs.modelo == '' }}
+        if: ${{ github.event.inputs.modelo == 'producao' }}
         run: python -m pip install --retries 5 --timeout 120 tensorflow==2.17.0
       - name: Recriar chave da conta de servico
         env:
@@ -61,7 +63,7 @@ jobs:
       - name: Classificar proximo lote de turnos
         run: >
           python src/executar_etapa1.py
-          --modelo "${{ github.event.inputs.modelo || 'producao' }}"
+          --modelo "${{ github.event.inputs.modelo || 'hierarquico' }}"
           --max-turnos "${{ github.event.inputs.max_turnos || '60' }}"
           --aplicar
       - name: Remover credenciais

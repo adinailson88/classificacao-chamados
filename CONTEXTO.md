@@ -69,6 +69,12 @@ Os JSONs são dinâmicos e devem ser conferidos por data de geração antes de q
     - `multimodelo_reclassificacao.yml` está desligado. Antes de religar, corrigir `ln` indefinido em `reclassificar_modelo` e a coluna lida por `ids_ja_reclass` (em `RECLASS__*` a coluna C é `linha_planilha` e o `id_chamado` está na D).
     - Toda segunda-feira `arquivar_rodadas.yml` mede o uso e falha acima de 80%.
 
+0.14. **NO AR desde 28/12/2026, por decisão do autor: o motor hierárquico classifica os chamados novos** (`src/motor_hierarquico.py`, `--modelo hierarquico`, padrão de `etapa1_turnos.yml`). O LSTM continua na comparação dos modelos e na execução manual com `producao`.
+    - Escolhe a mãe, depois a filha, e aplica as regras fechadas que acertam pelo menos 90% no treino. Lê só título e descrição do pedido. A confiança é calibrada na parte mais nova do treino.
+    - Medido nos mesmos chamados (run 52395548984). Nos 4.478 mais novos, 92,7% contra 85,0% do LSTM. Em dois sorteios de 30%, 93,3% contra 87,3%. Parte das categorias foi corrigida com sugestão deste motor, o que o favorece um pouco.
+    - As respostas anteriores da coluna G ficaram como estavam. O executor novo é `HIERARQUICO` ou `HIERARQUICO_BAIXA_CONF`.
+    - Para voltar ao LSTM, trocar o modelo padrão em `etapa1_turnos.yml` por `producao` e tirar a condição do passo do TensorFlow.
+
 0.15. **EM USO DE TESTE desde 27/12/2026: assistente de chamados** (`src/assistente_chamados.py`, workflow `assistente_chamados.yml`, manual). Sugere categoria, local, chance de virar ordem e até 10 itens de composição para os chamados abertos, com alertas de risco, repetição e cadastro a conferir. Não participa do experimento dos modelos nem altera a planilha principal.
     - Lê título e descrição do GLPI, a planilha Histórico (chamados, ordens, itens) e a Planilha Orçamentária 2026. Nome de requisitante não é lido. Colunas E e F (O.S.M.) não entram como texto, porque só existem depois da ordem.
     - Grava só na planilha restrita do assistente (secret `ASSISTENTE_SPREADSHEET_ID`), com `aplicar=true`.

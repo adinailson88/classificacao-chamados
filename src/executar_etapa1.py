@@ -6,13 +6,16 @@ Cada execução processa só os chamados PENDENTES (coluna G vazia), em turnos d
 longo do tempo (o workflow roda de tempos em tempos e a base vai sendo
 classificada gradualmente). Segue o roteiro (etapas 3,4,6-16):
 
-- classifica com LSTM primário + RF fallback (faixas: >=95% LSTM / <95% LSTM_BAIXA_CONF);
+- classifica com o modelo de --modelo e marca _BAIXA_CONF no executor abaixo de 95%;
 - grava G:J + fórmula de conferência K (=SE(G="";"";G=C), IA x original);
 - APPEND nas abas LOG_TURNOS_CLASSIFICACAO, LOG_LINHA_A_LINHA, SNAPSHOT_ETAPA_1;
 - atualiza EXPERIMENTO_CONFIG e METRICAS_EXPERIMENTO;
 - todas as taxas/confianças são gravadas como FRAÇÃO 0-1 e formatadas como %.
 
-Sem --aplicar = dry-run. Modelos no escopo: producao (LSTM+RF) ou baseline (TF-IDF).
+Sem --aplicar = dry-run. Modelos no escopo: producao (LSTM+RF), baseline (TF-IDF) ou
+hierarquico (src/motor_hierarquico.py). O agendamento usa hierarquico
+desde 28/12/2026.
+--ensaio N trata os N ultimos chamados como pendentes, sem gravar nada.
 """
 
 from __future__ import annotations
@@ -168,6 +171,20 @@ def treinar_e_prever(modelo, textos_treino, cats_treino, textos_alvo, config=Non
     return clf.classes_[idx], probs[np.arange(len(idx)), idx], False
 
 
+def prever_hierarquico(elegiveis, fora, memoria, lote):
+    """Treina sem os chamados de `fora`, para nao aprender a categoria que vai responder.
+
+    Decisao humana vale mais que a categoria do GLPI. Le so titulo e descricao do pedido.
+    """
+    from motor_hierarquico import MotorHierarquico
+    decidida = {int(m["linha_planilha"]): m["categoria"] for m in memoria}
+    fora = {e["linha"] for e in fora}
+    treino = [e for e in elegiveis if e["linha"] not in fora]
+    motor = MotorHierarquico().fit(treino, [decidida.get(e["linha"], e["categoria_original"]) for e in treino])
+    print(f"hierarquico: treino={len(treino)} | categorias={len(motor.modelo.classes_)} | regras={len(motor.regras)}")
+    return motor.predict_score(lote)
+
+
 def ler_cumulativo_turnos(sh, nome) -> tuple[int, int, int]:
     """Retorna (turnos_existentes, soma_processados, soma_true) do LOG_TURNOS."""
     try:
@@ -243,11 +260,16 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Etapa 1 progressiva (turnos de 15).")
     p.add_argument("--config", type=Path, default=CONFIG_PADRAO)
     p.add_argument("--credenciais", default=None)
-    p.add_argument("--modelo", choices=["producao", "baseline"], default="producao")
+    p.add_argument("--modelo", choices=["producao", "baseline", "hierarquico"], default="producao")
     p.add_argument("--tamanho-turno", type=int, default=15)
     p.add_argument("--max-turnos", type=int, default=40, help="Turnos por execução (0=todos).")
     p.add_argument("--aplicar", action="store_true")
-    return p.parse_args()
+    p.add_argument("--ensaio", type=int, default=0,
+                   help="Trata os N ultimos chamados como pendentes; nunca grava.")
+    args = p.parse_args()
+    if args.ensaio and args.aplicar:
+        p.error("--ensaio nao pode ser usado com --aplicar")
+    return args
 
 
 def main() -> int:
@@ -286,11 +308,14 @@ def main() -> int:
         if not (cat and texto):
             continue
         reg = {"linha": pos, "id": cel(linha, i_id), "titulo": cel(linha, i_tit),
-               "categoria_original": cat, "texto": texto,
+               "descricao": cel(linha, i_dg), "categoria_original": cat, "texto": texto,
                "conferido": cel(linha, i_conf).upper() in {"TRUE", "VERDADEIRO", "SIM"}}
         elegiveis.append(reg)
         if not cel(linha, i_cls) and not reg["conferido"]:
             pendentes.append(reg)
+
+    if args.ensaio:
+        pendentes = elegiveis[-args.ensaio:]
 
     total = len(valores) - 1
     print(f"run_id={run_id} | total={total} | elegiveis={len(elegiveis)} | pendentes={len(pendentes)} | modelo={args.modelo}")
@@ -323,16 +348,22 @@ def main() -> int:
 
     # Treina na base rotulada (todos elegíveis) e prediz só o lote
     print("treinando modelo...")
-    preds, confs, eh_lstm = treinar_e_prever(
-        args.modelo, textos_treino, cats_treino, [e["texto"] for e in lote], config=config)
-    nome_modelo = ("LSTM_Bidirecional" if eh_lstm else
-                   ("RandomForest_Fallback" if args.modelo == "producao" else "Baseline_TFIDF_LogReg"))
+    hierarquico = args.modelo == "hierarquico"
+    if hierarquico:
+        import motor_hierarquico as mh
+        eh_lstm, nome_modelo = False, mh.NOME
+        preds, confs = prever_hierarquico(elegiveis, pendentes, memoria, lote)
+    else:
+        preds, confs, eh_lstm = treinar_e_prever(
+            args.modelo, textos_treino, cats_treino, [e["texto"] for e in lote], config=config)
+        nome_modelo = ("LSTM_Bidirecional" if eh_lstm else
+                       ("RandomForest_Fallback" if args.modelo == "producao" else "Baseline_TFIDF_LogReg"))
 
     for e, p, c in zip(lote, preds, confs):
         conf = round(float(c), 4)
         e["categoria_ia"] = str(p)
         e["confianca"] = conf
-        e["executor"] = cp.nome_executor(conf, eh_lstm)
+        e["executor"] = mh.nome_executor(conf) if hierarquico else cp.nome_executor(conf, eh_lstm)
         e["faixa"] = cp.faixa_confianca(conf)
         e["criticidade"] = cp.estimar_criticidade(e["texto"])
         e["conf_ia"] = (e["categoria_ia"] == e["categoria_original"])
@@ -356,7 +387,7 @@ def main() -> int:
             sum(1 for e in bloco if e["faixa"] == "abaixo_70"),
             sum(1 for e in bloco if e["faixa"] == "entre_70_95"),
             sum(1 for e in bloco if e["faixa"] == "acima_95"),
-            "LSTM" if eh_lstm else "RF_Fallback", gerado,
+            mh.EXECUTOR if hierarquico else ("LSTM" if eh_lstm else "RF_Fallback"), gerado,
         ])
 
     n_true_lote = sum(1 for e in lote if e["conf_ia"])
